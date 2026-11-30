@@ -91,7 +91,7 @@ The v0.2 layout (`00_EMERGENCY/`, `01_LIVING/`, `02_KNOWLEDGE/`, `90_SOFTWARE/`,
 
 ### The scheme (agreed 21 Nov 2026)
 
-**Subjects** (main menu; stable; plain labels) → **topics** (the areas in `catalog/coverage.csv`, 35 on 21 Nov 2026, 60 on 30 Nov 2026; the table below lists the first ones and the 30 Nov additions, `coverage.csv` has them all) → **items**. Big topics are split into **sections** (a 4th level, owner 21 Nov 2026): Animals has Poultry, Small animals, Sheep and goats, Pigs, Cattle, Bees, Animal health; each section has its own "start here" items. The owner expects more depth over time, so new levels go in as sections first.
+**Subjects** (main menu; stable; plain labels) → **topics** (the areas in `catalog/coverage.csv`; the table below shows the first ones, `coverage.csv` has them all) → **items**. Big topics are split into **sections** (a 4th level, owner 21 Nov 2026): Animals has Poultry, Small animals, Sheep and goats, Pigs, Cattle, Bees, Animal health; each section has its own "start here" items. The owner expects more depth over time, so new levels go in as sections first.
 
 | Subject | Topics today (coverage ids) | Room for later |
 |---|---|---|
@@ -170,10 +170,10 @@ Scanned-image PDFs are only accepted when nothing better exists, and are flagged
 
 | Edition | Size | Holds | For |
 |---|---|---|---|
-| **pocket** | ~24.5 GB (32 GB card or stick; limit 29 GB) | the website, every document (all PDFs, every layer, except a few big books the owner placed in core), the medical encyclopedia, repairs (iFixit, CD3WD), Wikipedia (the 50,000 most important articles in full and the opening of the 1 million most-read, no pictures), Shakespeare (Folger, 42 PDFs), classic literature in translation (Greek and Latin, Slavic, German and Scandinavian, Middle Eastern, Indian and Persian, East Asian; 1.8 GB), Blender Studio's open movies, all the programs | phones, small sticks, passing on |
-| **core** | ~262 GB | adds the full Wikipedia with pictures, the France map, Wikibooks, Gutenberg children's books, English literature and French, Italian, Spanish and Portuguese literature in English, OpenStax textbooks (biology, the human body, algebra, statistics, chemistry, astronomy), Crash Course videos, more medical and energy references | the everyday copy |
-| **standard** | ~360 GB | adds community answers, Gutenberg subject sets, courses and textbooks, picture books, Wiktionary | the main copy |
-| **full** | ~730 GB | adds all of Gutenberg, Khan Academy, Wikisource, Europe maps | the master and the station |
+| **pocket** | ~25 GB (32 GB card or stick; limit 29 GB) | the website, every document (all PDFs, every layer, except a few big books the owner placed in core), the medical encyclopedia, repairs (iFixit, CD3WD), Wikipedia (the 50,000 most important articles in full and the opening of the 1 million most-read, no pictures), Shakespeare (Folger, 42 PDFs), classic literature in translation (Greek and Latin, Slavic, German and Scandinavian, Middle Eastern, Indian and Persian, East Asian; 1.8 GB), Blender Studio's open movies, all the programs | phones, small sticks, passing on |
+| **core** | ~264 GB | adds the full Wikipedia with pictures, the France map, Wikibooks, Gutenberg children's books, English literature and French, Italian, Spanish and Portuguese literature in English, OpenStax textbooks (biology, the human body, algebra, statistics, chemistry, astronomy), Crash Course videos, more medical and energy references | the everyday copy |
+| **standard** | ~362 GB | adds community answers, Gutenberg subject sets, courses and textbooks, picture books, Wiktionary | the main copy |
+| **full** | ~732 GB | adds all of Gutenberg, Khan Academy, Wikisource, Europe maps | the master and the station |
 
 Each edition includes the one before. Since phase 5 (21 Nov 2026) every document is in every edition, because documents are small (exceptions, decided by the owner one by one so pocket keeps its room: the OpenStax textbooks *Anatomy and Physiology* and *Concepts of Biology*, 22 Nov 2026; *Elementary Algebra*, *Introductory Statistics*, *Chemistry* and *Astronomy*, NIST's *From Sundials to Atomic Clocks* and the EU soil biodiversity atlas, 23 Nov 2026; more from the history, languages and arts reviews, among them a college music theory textbook and Smarthistory's two art history volumes, 24 Nov 2026; all start in core and are listed in the catalog test. Pocket must stay under 29 GB on the drive); the editions differ in their collections. Survive, sustain and rebuild size the collections; they are not the navigation. Each copy says which edition it is (home page and About, with what the bigger editions add).
 

@@ -378,14 +378,8 @@ class Selection(unittest.TestCase):
                      "T3-127", "T3-128", "T3-129", "T3-130", "T3-134", "T3-135", "T3-136", "T3-137", "T3-138",
                      "T3-139", "T3-140", "T3-141", "T3-149", "T3-150", "T3-151", "T3-152", "T3-153", "T3-154",
                      "T2-292", "T2-293", "T3-167",
-                     # growing the library (30 Nov 2026): OpenStax Calculus 1 and
-                     # Microbiology, Shepherd's Historical Atlas, Culin's Games of
-                     # the North American Indians (big scans and textbooks).
-                     "T3-180", "T3-182", "T3-183", "T2-399",
-                     # and the Sikh scriptures (6 volumes) and Siyavula school science (12 books)
-                     "T3-184", "T3-185",
-                     # and the Human Nutrition textbook (1,208 pages)
-                     "T3-186"}
+                     # 30 Nov 2026 (growing the library): the reason is in each row's notes
+                     "T3-180", "T3-183", "T2-399", "T3-184", "T3-185", "T3-186"}
         self.assertNotIn("pocket", {r["bundle"] for r in rows if r["id"] in big_books})
         docs = [r["id"] for r in rows if not r["format"].startswith("zim") and r["bundle"] != "decision"
                 and r["id"] not in big_books]
