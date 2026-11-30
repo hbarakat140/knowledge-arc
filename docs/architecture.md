@@ -91,19 +91,19 @@ The v0.2 layout (`00_EMERGENCY/`, `01_LIVING/`, `02_KNOWLEDGE/`, `90_SOFTWARE/`,
 
 ### The scheme (agreed 21 Nov 2026)
 
-**Subjects** (main menu; stable; plain labels) → **topics** (the areas in `catalog/coverage.csv`, 35 today) → **items**. Big topics are split into **sections** (a 4th level, owner 21 Nov 2026): Animals has Poultry, Small animals, Sheep and goats, Pigs, Cattle, Bees, Animal health; each section has its own "start here" items. The owner expects more depth over time, so new levels go in as sections first.
+**Subjects** (main menu; stable; plain labels) → **topics** (the areas in `catalog/coverage.csv`, 35 on 21 Nov 2026, 60 on 30 Nov 2026; the table below lists the first ones and the 30 Nov additions, `coverage.csv` has them all) → **items**. Big topics are split into **sections** (a 4th level, owner 21 Nov 2026): Animals has Poultry, Small animals, Sheep and goats, Pigs, Cattle, Bees, Animal health; each section has its own "start here" items. The owner expects more depth over time, so new levels go in as sections first.
 
 | Subject | Topics today (coverage ids) | Room for later |
 |---|---|---|
-| Health & medicine | S1 first aid and emergency care, H1 medicine and diagnosis, H2 medicines, H3 pregnancy, birth and children's health, H4 dental, mental health, disability, H5 nutrition | |
+| Health & medicine | S1 first aid and emergency care, H1 medicine and diagnosis, H2 medicines, H3 pregnancy, birth and children's health, H4 dental, mental health, disability, H5 nutrition and fitness (renamed 30 Nov 2026) | |
 | Food & farming | F1 growing food, F2 animals and livestock, F3 cooking, preserving and storing, F4 wild plants, fungi, hunting and fishing, B6 farming at scale | forestry, fishing |
 | Home, water & energy | S2 drinking water and sanitation, S3 shelter and warmth, S4 preparedness, E1 energy off the grid | household skills |
 | Making & repairing | R1 repair, R2 building, B1 tools and metalwork, B2 woodworking and crafts, B3 textiles and leather, B4 practical chemistry and materials, B5 electricity and electronics, B7 engineering and machines | vehicles, computers |
 | Maps, radio & travel | C1 communication and radio, N1 maps, navigation, weather, time | transport |
 | Science, maths & nature | U2 science, U3 mathematics | ecology, astronomy, nature |
 | History, society & ideas | U4 history, geography, law and society | philosophy, religion, economics |
-| Languages & reference | U1 encyclopedias and reference, U5 languages and dictionaries | other-language editions |
-| Learning & teaching | T1 school curriculum, T2 children's reading, T3 teaching others | |
+| Languages & reference | U1 encyclopedias and reference, U5 languages and dictionaries, U23 keeping knowledge alive: archives, books and records (30 Nov 2026) | other-language editions |
+| Learning & teaching | T1 school curriculum, T2 children's reading, T3 teaching others, T7 family life (30 Nov 2026) | |
 | Stories & literature | K1 literature and books | poetry, plays, children's stories |
 | Arts, music, films & games | K2 arts, music and play | films, sport, games |
 
@@ -170,10 +170,10 @@ Scanned-image PDFs are only accepted when nothing better exists, and are flagged
 
 | Edition | Size | Holds | For |
 |---|---|---|---|
-| **pocket** | ~24 GB (32 GB card or stick; limit 29 GB) | the website, every document (all PDFs, every layer, except a few big books the owner placed in core), the medical encyclopedia, repairs (iFixit, CD3WD), Wikipedia (the 50,000 most important articles in full and the opening of the 1 million most-read, no pictures), Shakespeare (Folger, 42 PDFs), classic literature in translation (Greek and Latin, Slavic, German and Scandinavian, Middle Eastern, Indian and Persian, East Asian; 1.8 GB), Blender Studio's open movies, all the programs | phones, small sticks, passing on |
-| **core** | ~259 GB | adds the full Wikipedia with pictures, the France map, Wikibooks, Gutenberg children's books, English literature and French, Italian, Spanish and Portuguese literature in English, OpenStax textbooks (biology, the human body, algebra, statistics, chemistry, astronomy), Crash Course videos, more medical and energy references | the everyday copy |
-| **standard** | ~357 GB | adds community answers, Gutenberg subject sets, courses and textbooks, picture books, Wiktionary | the main copy |
-| **full** | ~727 GB | adds all of Gutenberg, Khan Academy, Wikisource, Europe maps | the master and the station |
+| **pocket** | ~24.5 GB (32 GB card or stick; limit 29 GB) | the website, every document (all PDFs, every layer, except a few big books the owner placed in core), the medical encyclopedia, repairs (iFixit, CD3WD), Wikipedia (the 50,000 most important articles in full and the opening of the 1 million most-read, no pictures), Shakespeare (Folger, 42 PDFs), classic literature in translation (Greek and Latin, Slavic, German and Scandinavian, Middle Eastern, Indian and Persian, East Asian; 1.8 GB), Blender Studio's open movies, all the programs | phones, small sticks, passing on |
+| **core** | ~262 GB | adds the full Wikipedia with pictures, the France map, Wikibooks, Gutenberg children's books, English literature and French, Italian, Spanish and Portuguese literature in English, OpenStax textbooks (biology, the human body, algebra, statistics, chemistry, astronomy), Crash Course videos, more medical and energy references | the everyday copy |
+| **standard** | ~360 GB | adds community answers, Gutenberg subject sets, courses and textbooks, picture books, Wiktionary | the main copy |
+| **full** | ~730 GB | adds all of Gutenberg, Khan Academy, Wikisource, Europe maps | the master and the station |
 
 Each edition includes the one before. Since phase 5 (21 Nov 2026) every document is in every edition, because documents are small (exceptions, decided by the owner one by one so pocket keeps its room: the OpenStax textbooks *Anatomy and Physiology* and *Concepts of Biology*, 22 Nov 2026; *Elementary Algebra*, *Introductory Statistics*, *Chemistry* and *Astronomy*, NIST's *From Sundials to Atomic Clocks* and the EU soil biodiversity atlas, 23 Nov 2026; more from the history, languages and arts reviews, among them a college music theory textbook and Smarthistory's two art history volumes, 24 Nov 2026; all start in core and are listed in the catalog test. Pocket must stay under 29 GB on the drive); the editions differ in their collections. Survive, sustain and rebuild size the collections; they are not the navigation. Each copy says which edition it is (home page and About, with what the bigger editions add).
 

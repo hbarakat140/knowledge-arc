@@ -6,7 +6,7 @@ Columns: *Edition* = the smallest edition that carries it (each edition holds th
 
 ## 1. Health & medicine
 
-First aid, illness, medicines, pregnancy and birth, teeth, mental health, disability, food for health.
+First aid, illness, medicines, pregnancy and birth, teeth, mental health, disability, food and fitness.
 
 ### S1 First aid and emergency care (good)
 
@@ -37,6 +37,10 @@ Coverage notes: 22 Nov 2026: cut CDC Travelers' Health (T2-005: written for trav
 | T2-001 MDWiki Medical Encyclopedia [encyclopedias] | MDWiki / WikiMed, 2025-11-12 | 2.3 GB | pocket | go deeper | About 70 thousand health articles curated by doctors, with pictures. | |
 | T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | ? | pocket | start here | The complete book, with the Green Pages on medicines, an index and a glossary. | |
 | T2-035 MSF clinical guidelines: diagnosis and treatment | Médecins Sans Frontières, December 2024 (PDF exported 30 | 7 MB | pocket | go deeper | Diagnosing and treating common diseases in clinics and small hospitals. Written for medical professionals. 409 pages. | |
+| T2-350 Primary Eye Care Training Manual | World Health Organization, 2018 | 5 MB | pocket | fills a gap | Flowcharts for loss of vision, red eye, lumps, eye injuries and young children; vision tests, eye drops, eye pads, removing a speck. 108 pages. | |
+| T2-351 Primary ear and hearing care: training manual | World Health Organization, 2023 | 8 MB | pocket | fills a gap | How the ear works, ear checks, outer ear problems, middle ear infections, glue ear, hearing loss in children and adults, hearing aids. 147 pages. | |
+| T2-352 Surgical care when there is no hospital to send people to (WHO) | World Health Organization, 2003 (no newer edition found) | 7 MB | pocket | go deeper | Sterilising, wounds, burns, abdominal surgery, hernias, emergency obstetrics, resuscitation, anaesthesia, fractures, casts and splints. 514 pages. | |
+| T2-400 Health and safety at work: machines, chemicals, dust, noise, fire (Hesperian) | Hesperian Health Guides, 2015 | 14 MB | pocket | fills a gap | Safety with machines, chemicals, dust, noise, heat, fire and electricity at work, injuries, and how workers organise for safer workplaces. | |
 | T2-002 MedlinePlus [encyclopedias] | MedlinePlus, 2025-01-04 | 1.9 GB | core | cross-check | A health encyclopedia for the public, with drugs, herbs and supplements, from the US National Library of Medicine. | |
 | T2-153 Anatomy and Physiology (OpenStax) | OpenStax, 2nd edition (PDF of 20 Apr 202 | 0.5 GB | core | go deeper | How the human body works, system by system: cells, skin, bones, muscles, nerves, hormones, heart, lungs, digestion, kidneys. 1,347 pages. | |
 | T3-016 Medicine LibreTexts | LibreTexts, 2025-01-16 | 1.2 GB | standard | go deeper | Medicine and nursing textbooks. | |
@@ -73,6 +77,9 @@ Coverage notes: 22 Nov 2026: added the WHO Europe children's pocket book (T2-150
 | T2-021 Where Women Have No Doctor (2024) | Hesperian Health Guides, 2024 | ? | pocket | start here | Women's health through life: the body, pregnancy and birth, breastfeeding, family planning, infections, violence, older age, medicines. | |
 | T2-023 A Book for Midwives (2026) | Hesperian Health Guides, 2026 | ? | pocket | go deeper | Pregnancy, birth and caring for the newborn. | |
 | T2-150 Children's health care pocket book (WHO Europe) | World Health Organization, 2022 (ISBN 978-92-890-5762-2) | 9 MB | pocket | go deeper | Children's health from newborn to teenager: prevention, common complaints, treatment, emergencies. For doctors and nurses. 940 pages. | |
+| T2-345 Family planning: a handbook for health workers (WHO) | World Health Organization, 4th ed. 2022 | 10 MB | pocket | cross-check | Who can use each contraceptive and how: pills, injectables, implants, IUDs, sterilisation, condoms, fertility awareness, plus STIs and HIV. 486 pages. | |
+| T2-346 Pregnancy, birth and newborn care for health workers (MSF) | Médecins Sans Frontières, 2019 (file Apr 2025) | 5 MB | pocket | cross-check | Pregnancy checks, bleeding, eclampsia and other disorders, normal and difficult births, newborn care, after the birth, ending a pregnancy. 279 pages. | |
+| T2-347 Facts for Life: what every family should know about health (UNICEF, WHO) | UNICEF, 4th ed. 2010 (latest) | 4 MB | pocket | fills a gap | For families: pregnancy, child development, breastfeeding, nutrition, vaccines, diarrhoea, coughs, hygiene, malaria, HIV, injuries. 216 pages. | |
 
 **Missing / to add:**
 
@@ -92,20 +99,25 @@ Coverage notes: 22 Nov 2026: added WHO Doing What Matters in Times of Stress (T2
 | T2-032 Helping Children Who Are Blind (2000) | Hesperian Health Guides, 2000 | ? | pocket | fills a gap | Helping a child who cannot see well: early activities, communication, movement, finding the way, everyday skills, toys to make. | |
 | T2-034 A Health Handbook for Women with Disabilities (2008) | Hesperian Health Guides, 2008 | ? | pocket | fills a gap | Health for women with disabilities: the body, health exams, sexual health, family planning, pregnancy and birth, abuse, carers. | |
 | T2-151 Doing What Matters in Times of Stress (WHO) | World Health Organization, 2020 (ISBN 978-92-4-000391-0) | 3 MB | pocket | start here | Self-help for stress, with drawings: grounding, unhooking from hard thoughts, acting on your values, being kind. For anyone. 132 pages. | |
+| T2-348 Mental health care without a specialist: mhGAP guide (WHO) | World Health Organization, v2.0 2016 (current) | 4 MB | pocket | cross-check | Essential care, then flowcharts for depression, psychosis, epilepsy, child disorders, dementia, substance use, self-harm and suicide. 174 pages. | |
+| T2-349 Problem Management Plus: helping adults in distress (WHO) | World Health Organization, v1.1 2018 | 1 MB | pocket | go deeper | Basic helping skills, assessment, managing stress, managing problems, getting going, social support, staying well, suicide risk, handouts. 140 pages. | |
 
 **Missing / to add:**
 
-### H5 Nutrition (good)
+### H5 Nutrition and fitness (good)
 
-What it should answer: Balanced diet on limited food, malnutrition, infant feeding.
+What it should answer: Balanced diet on limited food, malnutrition, infant feeding; exercise, strength, mobility and sleep.
 
-Coverage notes: Covered inside medical sources only. 22 Nov 2026: added the FAO Family Nutrition Guide (T2-152) as start here.
+Coverage notes: Covered inside medical sources only. 22 Nov 2026: added the FAO Family Nutrition Guide (T2-152) as start here. 30 Nov 2026 (owner): renamed Nutrition and fitness, with sections Eating well and Fitness and exercise; added FM 7-22 (T2-353, start here for fitness), its drills and exercises ATP 7-22.02 (T2-413), and the Human Nutrition textbook (T3-186, core).
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-001 MDWiki Medical Encyclopedia [encyclopedias] | MDWiki / WikiMed, 2025-11-12 | 2.3 GB | pocket | go deeper (also here) | About 70 thousand health articles curated by doctors, with pictures. | |
 | T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | ? | pocket | start here (also here) | The complete book, with the Green Pages on medicines, an index and a glossary. | |
 | T2-152 Family Nutrition Guide (FAO) | Food and Agriculture Organization of the United Nations, 2004 (ISBN 92-5-105233-6) | 2 MB | pocket | start here | Eating well on limited food: meals, food safety, and feeding babies, children, pregnant women, older people and the sick. 126 pages. | |
+| T2-353 Fitness, strength, sleep and food: the US Army's health and fitness manual | US Army Publishing Directorate, Oct 2020, Change 2 Aug 2025 | 4 MB | pocket | start here | Training principles, physiology, periodisation, program design, physical, nutrition, mental and sleep readiness, rehab, pregnancy. 240 pages. | |
+| T2-413 Exercises and drills, with pictures: the US Army's fitness companion | US Army Publishing Directorate, 1 October 2020, Change 1 16 Se | 16 MB | pocket | go deeper | Preparation, conditioning, strength and recovery drills, each exercise step by step, with positions and grips. 254 pages. | |
+| T3-186 Human nutrition: a university textbook (University of Hawai'i) | University of Hawai'i at Manoa, Food Science and Human Nutrition Program, 2020 Edition | 27 MB | core | go deeper | Water, carbohydrates, fats, protein, energy, vitamins and minerals, eating at every age, sport, food safety, nutrition problems. 1,208 pages. | |
 
 **Missing / to add:**
 
@@ -130,6 +142,11 @@ Coverage notes: Temperate handbook (T2-073), FAO home gardens (T2-113), Peace Co
 | T2-181 Lifting water by hand or with animals (Practical Action) | Practical Action, 2008 | 1 MB | pocket | go deeper (also here) | Shadoof, swing basket, Archimedes screw, chain and rope pumps, Persian wheel and others, with what each can lift. 14 pages. | |
 | T2-182 Treadle pump: a foot-powered pump you can build (Practical Action) | Practical Action, 2018 | 2 MB | pocket | go deeper (also here) | How a treadle pump works, how much it lifts, and a materials list to build one. 6 pages. | |
 | T2-209 Testing soil in the field: texture, pH, earthworms (FAO) | Food and Agriculture Organization of the United Nations, 2020 | 22 MB | pocket | start here (also here) | Simple soil tests for farmers: texture by feel, density, moisture, pH with vinegar and baking soda, salt, earthworms, the tea-bag test. 100 pages. | |
+| T2-354 Building healthy soil without bought fertiliser (SARE) | SARE, 4th ed. 2021 | 14 MB | pocket | go deeper | Organic matter, soil life, erosion and compaction, cover crops, rotations, crops with livestock, compost, tillage, nutrients, soil tests. 410 pages. | |
+| T2-355 Managing insect pests without sprays (SARE) | SARE, 2005, updated 2014 | 4 MB | pocket | fills a gap | How ecological pest control works, flowering plants for beneficial insects, soil health and pests, predators, parasitoids, pathogens. 146 pages. | |
+| T2-357 Pruning and training fruit trees | Pacific Northwest Extension, revised Feb 2025 | 2 MB | pocket | go deeper | Pruning rules, open-center, central-leader and espalier training, fruiting habits, tools, each fruit and nut tree, old neglected trees. 19 pages. | |
+| T2-358 Grafting fruit trees: the basic methods | Mississippi State University Extension, 2026 | 1 MB | pocket | fills a gap | Why graft, tools, collecting scion wood, rootstocks, whip and tongue, cleft and bark grafts, T-budding and its timing, why grafts fail. 8 pages. | |
+| T3-187 How plants work: a horticulture textbook (University of Minnesota) | University of Minnesota Libraries Publishing, 2022 | 38 MB | pocket | start here (also here) | How plants grow, their cells and tissues, flowers, fruit and seeds, grafting, water and light, soils, breeding, invasive plants. 579 pages. | |
 | T2-051 Gardening & Landscaping Q&A [community] | Stack Exchange, 2026-10-19 | 0.9 GB | standard | go deeper | Questions and answers on gardening and landscaping, written by members of the public. | |
 | T3-030 Gutenberg: farming and agriculture books | Project Gutenberg, 2026-11-13 | 3.4 GB | standard | go deeper (also here) | Old public-domain books on farming, gardening, keeping animals and forestry. Mostly before 1930: practical but dated. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
@@ -184,6 +201,10 @@ Coverage notes: Cooking from scratch: the Wikibooks Cookbook inside Wikibooks (T
 | T2-159 Making butter, yoghurt and cheese (Agrodok 36) | Agromisa Foundation, 2006 (ISBN 90-8573-062-7) | 1 MB | pocket | fills a gap | Milk hygiene, pasteurising, keeping your own starter cultures, cream, butter, yoghurt, kefir and cheese, with recipes. 87 pages. | |
 | T2-161 Making bread, including sourdough (Kentucky Extension) | University of Kentucky Cooperative Extension Service, Revised June 2003 | 0 MB | pocket | fills a gap | Flour, yeast and the sponge method, kneading, rising, shaping and baking, what went wrong; how to start and keep a sourdough. 12 pages. | |
 | T2-170 Smoking fish at home | University of Wisconsin Sea Grant Institute, with University of Minnesota Extension, 2014 update | 1 MB | pocket | fills a gap | Brining, drying and hot or cold smoking fish safely at home, and storing it; the temperatures that matter. 5 pages. | |
+| T2-359 Five keys to safer food (WHO) | World Health Organization, 2006 | 4 MB | pocket | fills a gap | How germs make food unsafe; the five keys: keep clean, separate raw and cooked, cook thoroughly, safe temperatures, safe water and food. 30 pages. | |
+| T2-360 Storing garden fruit and vegetables through the winter | University of Wisconsin-Madison Division of Extension, 2006 | 1 MB | pocket | fills a gap | Cool and cold storage conditions, which crops store together, ethylene, chilling injury, crop-by-crop storage, pits and trenches. 8 pages. | |
+| T2-361 Root cellars: storing vegetables cold | University of Alaska Fairbanks Cooperative Extension Service, revised June 2020 | 0 MB | pocket | fills a gap | Temperature, humidity and ventilation, harvest and curing, building a root cellar, a storage table for 15 vegetables. 4 pages. | |
+| T2-362 Keeping food cool without power: evaporative coolers (Practical Action) | Practical Action, 2003 | 1 MB | pocket | fills a gap | How evaporative coolers keep food cool without power: pot-in-pot coolers and larger designs, and when they work. 5 pages. | |
 | T3-003 Wikibooks | Wikimedia projects, 2026-10-25 | 4.7 GB | core | fills a gap | Open textbooks and manuals, including a cookbook. | |
 | T2-052 Cooking Q&A (Seasoned Advice) [community] | Stack Exchange, 2026-10-19 | 0.2 GB | standard | go deeper | Questions and answers on cooking, written by members of the public. | |
 | T2-059 Homebrewing Q&A [community] | Stack Exchange, 2026-10-20 | 37 MB | standard | go deeper | Questions and answers on home brewing, written by members of the public. | |
@@ -224,6 +245,8 @@ Coverage notes: Peace Corps soils, irrigation, field crops (1980s, T2-120..122) 
 | T2-122 Traditional field crops (Peace Corps) | US Peace Corps, Information Collection & Exchange, 1981 | 1 MB | pocket | go deeper | Cereals, pulses and root crops. 1980s, with tropical examples; the methods are general. 217 pages. | |
 | T2-132 Animal Traction (Peace Corps manual M-12) | US Peace Corps, Information Collection & Exchange, 1981 manual, ERIC distribution | 3 MB | pocket | start here | Choosing, training and harnessing draught animals, mainly oxen, plus field work and their health. Scanned 1981 manual for West Africa. | |
 | T2-142 4-H Working Steer Manual | University of New Hampshire Cooperative Extension, 01/00, reprinted May 2007 | 3 MB | pocket | start here | Choosing, feeding, training and yoking oxen, with driving commands and yoke making. Written for youth projects. 46 pages. | |
+| T2-354 Building healthy soil without bought fertiliser (SARE) | SARE, 4th ed. 2021 | 14 MB | pocket | go deeper (also here) | Organic matter, soil life, erosion and compaction, cover crops, rotations, crops with livestock, compost, tillage, nutrients, soil tests. 410 pages. | |
+| T2-356 Planning crop rotations (SARE) | SARE, 2009, reprinted 2020 | 2 MB | pocket | go deeper | How expert organic farmers plan rotations; soil, nutrients, disease, pests, weeds; real crop sequences, a planning method, intercropping. 163 pages. | |
 | T2-013 Appropedia [encyclopedias] | Appropedia Foundation, 2026-02-26 | 0.6 GB | core | go deeper (also here) | A wiki on appropriate technology and sustainability: water, energy, building and food projects. | |
 | T3-030 Gutenberg: farming and agriculture books | Project Gutenberg, 2026-11-13 | 3.4 GB | standard | go deeper | Old public-domain books on farming, gardening, keeping animals and forestry. Mostly before 1930: practical but dated. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
@@ -252,6 +275,8 @@ Coverage notes: CD3WD also has Peace Corps hand-dug wells and wind pumps. Metric
 | T2-177 Build a household sand filter for drinking water (CAWST) | CAWST, Centre for Affordable Water and Sanitation Technology, August 2012 (Version 10 filter | 6 MB | pocket | go deeper | How a biosand filter cleans water, finding and sieving sand, casting the concrete box, installing, using and cleaning it. 190 pages. | |
 | T2-178 Dry toilets, and using urine and compost in the garden (WECF) | WECF, Women in Europe for a Common Future, 2nd revised edition, 2015 (fir | 9 MB | pocket | fills a gap | How a dry toilet that keeps urine apart works, how to build and run one, and how to use the urine and compost safely as fertiliser. 44 pages. | |
 | T2-180 Hydraulic ram pump: lifting stream water with no fuel (Practical Action) | Practical Action, 2010 | 0 MB | pocket | go deeper (also here) | How a ram pump uses a stream's own flow to push water uphill, what site it needs, sizing, building and upkeep. 7 pages. | |
+| T2-365 Every kind of toilet and sewage system, compared (Eawag) | Eawag, 2nd ed. 2014 | 9 MB | pocket | go deeper | Nine sanitation system templates and 57 technology sheets: toilets, pits, septic tanks, sewers, ponds, wetlands, composting, biogas, reuse. 180 pages. | |
+| T2-386 Groundwater: how water moves underground (USGS) | US Geological Survey, revised 2004 | 14 MB | pocket | fills a gap (also here) | Aquifers, porosity, groundwater flow, cones of depression, aquifer tests, well construction and design, water quality, pollution, saltwater. 91 pages. | |
 
 **Missing / to add:**
 
@@ -269,6 +294,7 @@ Coverage notes: Insulating and draughtproofing a house: NRCan Keeping the Heat I
 | T2-100 Survival (US Army manual) | US Army Publishing Directorate, 2018 | 24 MB | pocket | start here | Survival medicine, shelter, water, fire, food, finding your way, knots and crossing rivers. Military in places. 229 pages. | |
 | T2-128 Keeping the Heat In: insulating and draughtproofing a house | Natural Resources Canada, 2012 edition (M144-41/2012E-PD | 10 MB | pocket | start here | How a house loses heat, finding draughts, air sealing, insulating, windows and doors, and moisture. For Canadian houses. 137 pages. | |
 | T2-129 A Guide to Residential Wood Heating | Canada Mortgage and Housing Corporation, 2008 (NH15-436/2008E-PDF); bas | 1 MB | pocket | start here | Wood stoves and fireplaces, safe installation, chimneys and chimney fires, firewood, burning with little smoke, carbon monoxide. 82 pages. | |
+| T2-366 Passive solar homes: heat from the sun by design (US DOE) | US Department of Energy, 2010 | 2 MB | pocket | fills a gap | The five elements of passive solar design (windows, absorber, thermal mass, heat distribution, control) and how heat moves and is stored. 2 pages. | |
 | T2-053 The Great Outdoors Q&A [community] | Stack Exchange, 2026-10-20 | 0.1 GB | standard | go deeper | Questions and answers on the great outdoors, written by members of the public. | |
 | T2-093 Low-tech Magazine (solar-powered edition) [community] | Low-tech Magazine, 2025-01 | 0.7 GB | standard | go deeper (also here) | About 1,470 articles by Kris De Decker on low-tech energy, heating, old technologies and off-grid power. | |
 
@@ -283,6 +309,8 @@ Coverage notes: Primary: MCF In case of crisis or war (T2-146, core, June 2026):
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-146 In case of crisis or war (Swedish preparedness brochure) | Swedish Civil Defence and Resilience Agency, June 2026 (Publ. nr MCF0180, I | 4 MB | pocket | start here | Coping on your own for a week: water, warmth in a power cut, radio, food, cash, emergency toilet, stopping bleeding. 32 pages. | |
+| T2-363 After a disaster: the basic standards for water, food, shelter and health (Sphere) | Sphere Association, 2026 | 6 MB | pocket | start here | Humanitarian Charter, protection, minimum standards for water and sanitation, food and nutrition, shelter and health after disasters. 25 pages. | |
+| T2-364 Caring for the dead after a disaster (PAHO, ICRC, WHO, IFRC) | World Health Organization, 2nd revised ed. 2016 | 3 MB | pocket | fills a gap | Planning, body codes, photos and records, recovery, storage, burial, support for families, missing persons, disease risk myths, forms. 78 pages. | |
 | T2-010 Ready.gov | FEMA / Ready.gov, 2026-10-14 | 2.1 GB | standard | go deeper | US government advice on preparing for disasters: plans, emergency kits and hazards. Written for the US. | |
 
 **Missing / to add:**
@@ -300,6 +328,9 @@ Coverage notes: Solar electricity and batteries: Cabin Solar guide (T2-143, core
 | T2-143 Installing off-grid solar power (Cabin Solar guide) | Arctic Renewables Society, Version 1.0, 9 June 2025 | 14 MB | pocket | start here | Step by step to a small off-grid solar system: panels, batteries, controller, inverter, sizing, cables, mounting, upkeep. 61 pages. | |
 | T2-144 Stand-Alone Wind Energy Systems: A Buyer's Guide | Natural Resources Canada, 2004 edition (Cat. No. M144-50 | 1 MB | pocket | go deeper | Planning a small wind power system: turbines, towers, batteries, water pumping, costs. A planning guide, not a how-to. 50 pages. | |
 | T2-145 Micro-Hydropower Systems: A Buyer's Guide | Natural Resources Canada, 2004 (Cat. No. M144-29/2004E) | 4 MB | pocket | go deeper | Is your stream worth it, measuring head and flow, intakes, turbines, controllers, costs, safety and upkeep. 54 pages. | |
+| T2-366 Passive solar homes: heat from the sun by design (US DOE) | US Department of Energy, 2010 | 2 MB | pocket | fills a gap (also here) | The five elements of passive solar design (windows, absorber, thermal mass, heat distribution, control) and how heat moves and is stored. 2 pages. | |
+| T2-401 Build a small wind turbine: the generator and the blades (Practical Action) | Practical Action, PMG manual 2001 (Hugh Piggott) | 5 MB | pocket | fills a gap | Building the permanent-magnet generator of a small battery-charging wind turbine, and making its fibreglass blades. 94 pages. | |
+| T2-402 Build a small water turbine: axial and cross-flow designs (Practical Action) | Practical Action, 2011 (both) | 1 MB | pocket | fills a gap | Making a small axial water turbine from manufacturing plans, and how the cross-flow (Michell-Banki) turbine works. 29 pages. | |
 | T2-013 Appropedia [encyclopedias] | Appropedia Foundation, 2026-02-26 | 0.6 GB | core | go deeper | A wiki on appropriate technology and sustainability: water, energy, building and food projects. | |
 | T2-014 energypedia [encyclopedias] | energypedia, 2026-06-20 | 0.8 GB | core | go deeper | A practical wiki on renewable energy: solar, biogas, hydro and cooking stoves. | |
 | T2-060 Sustainable Living Q&A [community] | Stack Exchange, 2026-10-20 | 28 MB | standard | go deeper | Questions and answers on sustainable living, written by members of the public. | |
@@ -322,6 +353,7 @@ Coverage notes: Stack Exchange rows are an owner decision. 23 Nov 2026 (review w
 | T2-012 iFixit in English | iFixit, 2025-12-21 | 3.6 GB | pocket | start here | Illustrated repair guides for devices, appliances, vehicles and tools. | |
 | T2-193 Bicycle repair manual (UC Santa Barbara student bike shop) | Associated Students Bike Shop, University of California, Santa Barbara, 2021-2022 | 21 MB | pocket | go deeper | Tyres and tubes, chains, brakes of every common kind, truing wheels, spokes, hubs, cranks, bottom brackets, gears, cables, headsets. 77 pages. | |
 | T2-194 Small petrol engines: how they work and how to repair them (US vocational course) | Mid-America Vocational Curriculum Consortium, Revised edition, 1985 (ERIC ED | 9 MB | pocket | go deeper | Safety, tools, how engines work, ignition, starting, lubrication, cooling, fuel and carburettors, troubleshooting, overhaul. 695 pages. | |
+| T2-382 How cars and trucks work: engines, fuel, brakes, electrics (US Army) | US Army Publishing Directorate, 1985, Change 1 1988 | 18 MB | pocket | fills a gap | Engines, petrol and diesel fuel, cooling, lubrication, electrics and ignition, clutches, gearboxes, axles, suspension, steering, brakes. 780 pages. | |
 | T3-084 How things work and how to fix them (Restart Project wiki) [community] | The Restart Project, 2026-10-22 | 17 MB | pocket | go deeper (also here) | Repair know-how from community repair events: laptops, phones, small appliances, safety, diagnosing faults. | |
 | T2-054 Motor Vehicle Mechanics [community] | Stack Exchange, 2026-10-20 | 0.3 GB | standard | go deeper | Questions and answers on motor vehicle mechanics, written by members of the public. | |
 | T2-055 Bicycles Q&A [community] | Stack Exchange, 2026-10-19 | 0.5 GB | standard | go deeper | Questions and answers on bicycles, written by members of the public. | |
@@ -348,6 +380,7 @@ Coverage notes: Army Carpentry (T2-101), Concrete and Masonry (T2-102), Wood Han
 | T2-186 Repairing slate, tile and stone roofs (Irish government guide) | Department of Housing, Local Government and Heritage, 2010 (ISBN 0-7557-7540-6) | 5 MB | pocket | go deeper | Roof structures, slate, stone and clay tile, lead and other metals, inspecting, rot, nail failure, ventilation, repair. 110 pages. | |
 | T2-187 Repointing a stone wall (Historic Environment Scotland) | Historic Environment Scotland, January 2007 | 1 MB | pocket | go deeper | Step by step: when to repoint, raking out, choosing and mixing lime mortar, filling and finishing the joints, aftercare. 8 pages. | |
 | T2-188 Repairing wooden and metal windows (Irish government guide) | Department of Housing, Local Government and Heritage, 2007 (ISBN 0-7557-7538-4) | 1 MB | pocket | go deeper | Paint, putty, glass, fittings, draughts, timber sash and casement repairs, metal windows, a checklist of common faults. 54 pages. | |
+| T2-404 Building with earth: soil blocks, mud plasters and clay (Practical Action) | Practical Action, 2007; 2009; 2008 | 5 MB | pocket | fills a gap | Making stabilised soil blocks, mud plasters and renders, and clay as a binder: three technical briefs. | |
 | T2-050 Home Improvement Q&A [community] | Stack Exchange, 2026-10-19 | 2.1 GB | standard | go deeper | Questions and answers on home improvement, written by members of the public. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
 | T2-016 US Army publications library | US Army Publishing Directorate, 2024-12-06 | 8.2 GB | full | go deeper (also here) | The full US Army library (2024): field manuals on survival, water, building, vehicles and medicine, but mostly forms and military doctrine. | |
@@ -366,6 +399,8 @@ Coverage notes: Machining: US Army TC 9-524 Fundamentals of Machine Tools (T2-13
 | T2-015 CD3WD Project | CD3WD Project, 2026-11-07 | 0.6 GB | pocket | start here (also here) | About 13,000 pages and 77 PDFs on biogas, building with earth and stone, water, farming and small industry. Mostly 1980s-2000s. | |
 | T2-127 Metals and welding (US Navy Steelworker Basic) | US Navy, Naval Education and Training Command, Revision A; date not printed i | 4 MB | pocket | start here | Identifying metals, heat treatment, gas cutting and welding, soldering, brazing and stick welding. No MIG or TIG welding. 449 pages. | |
 | T2-131 Machine tools: lathes, mills and grinders (US Army manual) | US Army Publishing Directorate, 29 Oct 1996 (status ACTIVE on  | 7 MB | pocket | start here | Measuring and layout, metals, drills, grinders, saws, lathes and milling machines. US inch units. 312 pages. | |
+| T2-367 Hand tools, power tools and measuring tools, and how to use them (US Navy) | US Navy, Naval Education and Training Command, 1992, errata 1993 | 19 MB | pocket | start here | Measuring tools (rules, calipers, micrometers, gauges, levels, squares), pliers, vises, hammers, wrenches, chisels, files, saws, planes. 368 pages. | |
+| T2-374 Casting iron in a small foundry (Practical Action) | Practical Action, 1975 | 1 MB | pocket | fills a gap | Crucible and cupolette furnaces, charging and melting, pouring, safety, cleaning castings, sand moulding in boxes, green sand, cores. 15 pages. | |
 | T2-092 WikiCiv: the wiki manual for building civilization from scratch [community] | WikiCiv, 2025-11 | 5 MB | standard | go deeper | A community wiki, authors unknown: metals, lime, cement, glass, kilns, charcoal, batteries, knots, farming, food preservation. 400 pages. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
@@ -382,6 +417,11 @@ Coverage notes: Carpentry manual (T2-101); old Gutenberg technology books (T3-03
 |---|---|---|---|---|---|---|
 | T2-101 Carpentry (US Army manual) | US Army Publishing Directorate, July 2022 | 19 MB | pocket | start here (also here) | Tools, timber, framing, roofs, floors, stairs, doors and windows. US units. 282 pages. | |
 | T2-195 Woodworking with hand tools: saws, planes, chisels, joints (school textbook, 1908) | The Manual Arts Press, Peoria, 1908 (Ira S. Griffith) | 12 MB | pocket | start here | Caring for and sharpening tools, sawing, planing true, chiselling, curved work, joints incl. mortise and tenon and dovetail, finishes. 196 pages. | |
+| T2-376 How to make baskets (Mary White, 1901) | Doubleday, Page & Company, New York, 1901 | 22 MB | pocket | fills a gap | Materials, raffia, mats, simple baskets, covers, handles, work and oval baskets, finishing, chair caning, Native American stitches. 258 pages. | |
+| T2-377 How to make pottery by hand (Mary White, 1904) | Doubleday, Page & Company, New York, 1904 | 7 MB | pocket | go deeper | Clays and tools, coil building, the wheel, decoration, glazes, plaster moulds, tiles, kilns, basket-covered pots, Native American pottery. 230 pages. | |
+| T2-378 A better bonfire kiln for firing pottery (Practical Action) | Practical Action, 1996 | 2 MB | pocket | go deeper | How firing turns clay into pottery, the kiln's design, building it from bricks step by step, loading and firing pots, troubleshooting. 24 pages. | |
+| T2-379 Air-drying timber (US Forest Products Laboratory) | US Department of Agriculture, 1999 | 5 MB | pocket | fills a gap | Why dry lumber, wood and moisture, shrinkage, drying times, yard layout, stacking and stickering, drying defects with causes and remedies. 66 pages. | |
+| T2-383 A woodworking bench with no steel parts (Practical Action) | Practical Action, 2006 | 0 MB | pocket | go deeper | Cutting lists and drawings for a hardwood bench with end frames, glued or bolted, and a wooden wedge-tightened carpentry vice. 5 pages. | |
 | T2-058 Woodworking Q&A [community] | Stack Exchange, 2026-10-20 | 0.1 GB | standard | go deeper | Questions and answers on woodworking, written by members of the public. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper | Old books on technology, engineering, building, crafts and home economics. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
@@ -401,6 +441,7 @@ Coverage notes: Checked 21 Nov 2026 by searching and reading inside the ZIMs (Ki
 | T2-190 Mending guide with photos: darning, patching, buttons, hems (Aalto University) | Aalto University, 2024 (online version, by Thekl | 5 MB | pocket | go deeper | Knit and woven fabric, tools, starting and finishing a thread, darning knitwear, patching, sewing a button, hemming by hand. 25 pages. | |
 | T2-191 Learning to knit, step by step (Utah State University Extension) | Utah State University Extension, 2012 (Debra Proctor and Susan  | 7 MB | pocket | fills a gap | Tools, yarn and gauge, casting on, knit and purl, increasing and decreasing, binding off, seams, weaving in ends, first patterns. 40 pages. | |
 | T2-192 Repairing canvas, tents, webbing and clothing (US Army) | US Army Publishing Directorate, 24 May 2000 (reissued unchange | 43 MB | pocket | go deeper | Hand stitches, darns and patches, buttons and zips, sewing canvas and webbing with palm and awl, repairing tents and tarps. 171 pages. | |
+| T2-375 Tanning leather and furs at home (USDA) | US Department of Agriculture, revised 1962 | 1 MB | pocket | fills a gap | Liming and unhairing hides, bark-tanned sole and harness leather, chrome and alum tanning, oiling and finishing, tanning small fur skins. 29 pages. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
@@ -417,6 +458,8 @@ Coverage notes: Checked 21 Nov 2026 by reading inside the ZIMs. Soap: VITA Home 
 | T2-015 CD3WD Project | CD3WD Project, 2026-11-07 | 0.6 GB | pocket | start here | About 13,000 pages and 77 PDFs on biogas, building with earth and stone, water, farming and small industry. Mostly 1980s-2000s. | |
 | T2-124 Small-scale charcoal making (Peace Corps) | US Peace Corps, Information Collection & Exchange, 1982 | 3 MB | pocket | fills a gap (also here) | Earth kilns, drum kilns and using charcoal. A scanned 1980s manual for trainers. 129 pages. | |
 | T2-185 Making lime mortar from quicklime on site (Historic Environment Scotland) | Historic Environment Scotland, 2nd edition, February 2016 | 5 MB | pocket | fills a gap (also here) | Making mortar straight from quicklime, sand and water, with no bought mortar: what happens, how to mix, safety. 8 pages. | |
+| T2-380 Making paper by hand (Practical Action) | Practical Action, 2013 | 1 MB | pocket | fills a gap | Raw materials (straw, rags, jute, waste paper), pulping and cooking, chemicals, sheet forming, pressing, drying, sizing, machinery. 13 pages. | |
+| T2-381 Making candles (Practical Action) | Practical Action, 2008 | 0 MB | pocket | fills a gap | How a candle works, paraffin, stearine, beeswax and plant waxes, wicks, dyes, heating wax safely, dipping, pouring, moulding. 10 pages. | |
 | T3-014 Chemistry LibreTexts | LibreTexts, 2025-01-16 | 2.2 GB | standard | go deeper (also here) | Chemistry textbooks. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
@@ -432,6 +475,9 @@ Coverage notes: Lessons in Electric Circuits, 6 volumes (T3-050..055, CC BY). Ar
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-126 Building wiring (US Navy Construction Electrician Basic) | US Navy, Naval Education and Training Command, January 1998 | 5 MB | pocket | go deeper (also here) | Generating and distributing power, house wiring, lighting and motors. US practice (120/240 V): French homes are 230 V. 346 pages. | |
+| T2-371 Using a multimeter: measuring voltage, current and resistance safely | BCcampus, 2015 | 4 MB | pocket | start here | Digital and analogue meters, safe handling, measuring voltage, current and resistance, continuity tests, tracing faults, self-tests. 36 pages. | |
+| T2-372 Wiring connections: wires, splices, terminals and soldering | BCcampus, 2015 | 7 MB | pocket | go deeper | Stripping wire, Western Union splice, twist joints, twist-on and crimp connectors, solder, soldering irons and technique, self-tests. 36 pages. | |
+| T2-403 Electricity and radio, Navy course: motors, antennas, test equipment, radio, technician's handbook (US Navy) | US Navy, Naval Education and Training Command, September 1998 editions (NAVED | 13 MB | pocket | go deeper | Generators and motors, wave propagation, transmission lines and antennas, test equipment, radio-frequency communications, the technician's handbook. | |
 | T3-050 Lessons in Electric Circuits, Volume I – DC | Tony R. Kuphaldt, Lessons in Electric Circuits, 5th edition (last update 2021; | 5 MB | pocket | start here | Part of a free textbook series on electricity and electronics, from the basics to motors and power. This volume: DC (direct current). 557 pages. | |
 | T3-051 Lessons in Electric Circuits, Volume II – AC | Tony R. Kuphaldt, Lessons in Electric Circuits, 5th edition (last update 2021; | 5 MB | pocket | go deeper | Part of a free textbook series on electricity and electronics, from the basics to motors and power. This volume: AC (alternating current). | |
 | T3-052 Lessons in Electric Circuits, Volume III – Semiconductors | Tony R. Kuphaldt, Lessons in Electric Circuits, 5th edition (last update 2021; | 4 MB | pocket | go deeper | Part of a free textbook series on electricity and electronics, from the basics to motors and power. This volume: semiconductors. | |
@@ -466,7 +512,7 @@ Coverage notes: New topic, owner 23 Nov 2026 ("add a topic on computers"). Resea
 | T3-084 How things work and how to fix them (Restart Project wiki) [community] | The Restart Project, 2026-10-22 | 17 MB | pocket | go deeper | Repair know-how from community repair events: laptops, phones, small appliances, safety, diagnosing faults. | |
 | T3-085 Learning web programming, with exercises that run in the browser (freeCodeCamp) [courses] | freeCodeCamp, 2026-11-19 | 12 MB | pocket | go deeper | JavaScript, HTML and CSS lessons with exercises you can run in the browser, nothing to install. | |
 | T2-240 Programming small electronics with MicroPython (Raspberry Pi) | Raspberry Pi Ltd and the Raspberry Pi Foundation, June 2024 (2nd edition; Januar | 62 MB | core | go deeper | Programming a small microcontroller board: lights, buttons, sensors, motors and displays, with MicroPython. 193 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-083 Introduction to computer science (OpenStax) | OpenStax, 1st edition (2024; PDF of Apri | 56 MB | core | go deeper | University-level overview: algorithms, programming, how hardware works, operating systems, networks, software engineering. 939 pages. | |
 | T3-086 Linux reference: ArchWiki | Arch Linux, 2026-10-21 | 38 MB | core | go deeper | The most complete Linux how-to wiki: installing, hardware, networking, every common program; most of it applies to any Linux. | |
 | T3-087 Python language reference (DevDocs) | DevDocs, 2026-10-31 | 5 MB | core | go deeper | The official Python documentation: the language and its standard library, for looking things up. | |
@@ -496,6 +542,11 @@ Coverage notes: 23 Nov 2026 (review with the owner): added US Navy Basic Machine
 | T2-181 Lifting water by hand or with animals (Practical Action) | Practical Action, 2008 | 1 MB | pocket | go deeper | Shadoof, swing basket, Archimedes screw, chain and rope pumps, Persian wheel and others, with what each can lift. 14 pages. | |
 | T2-182 Treadle pump: a foot-powered pump you can build (Practical Action) | Practical Action, 2018 | 2 MB | pocket | go deeper | How a treadle pump works, how much it lifts, and a materials list to build one. 6 pages. | |
 | T2-194 Small petrol engines: how they work and how to repair them (US vocational course) | Mid-America Vocational Curriculum Consortium, Revised edition, 1985 (ERIC ED | 9 MB | pocket | go deeper (also here) | Safety, tools, how engines work, ignition, starting, lubrication, cooling, fuel and carburettors, troubleshooting, overhaul. 695 pages. | |
+| T2-368 Rigging: ropes, knots, hoists and moving heavy loads (US Army) | US Army Publishing Directorate, 1995, Change 1 2001 | 4 MB | pocket | start here | Fibre and wire rope, knots, hitches, lashings, splices, chains, slings, blocks and tackle, anchors, gin poles, derricks, scaffolds. 169 pages. | |
+| T2-369 Surveying and levelling land (USDA NRCS) | US Department of Agriculture, 2nd ed., Jan 2022 | 11 MB | pocket | fills a gap | Taping, levelling, transit and total station, traverses, topographic grid surveys, field notes, survey maths, GPS methods, route surveys. 153 pages. | |
+| T2-370 Reading and sketching technical drawings (US Navy) | US Navy, Naval Education and Training Command, 1994, errata 1998 | 6 MB | pocket | fills a gap | Lines and title blocks, sketching, projections and views, machine, piping and electrical drawings, buildings, sheet-metal patterns. 200 pages. | |
+| T2-373 Hydraulics and pneumatics: pumps, valves, cylinders (US Navy) | US Navy, Naval Education and Training Command, 1990, errata 1999 | 4 MB | pocket | go deeper | Fluid physics, hydraulic fluids, pumps, lines and fittings, valves, seals, gauges, filters, accumulators, actuators, pneumatics. 248 pages. | |
+| T2-384 Building small wooden boats: V-bottom designs (FAO) | Food and Agriculture Organization of the United Nations, Rev. 2 | 3 MB | pocket | fills a gap | Four wooden fishing boats of 5.2 to 8.5 m: frames, scantlings, planked and plywood building step by step, oars, mast, sail, rudder. 73 pages. | |
 | T3-017 Engineering LibreTexts | LibreTexts, 2025-01-16 | 0.7 GB | standard | go deeper | Engineering textbooks. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
 | T2-016 US Army publications library | US Army Publishing Directorate, 2024-12-06 | 8.2 GB | full | go deeper | The full US Army library (2024): field manuals on survival, water, building, vehicles and medicine, but mostly forms and military doctrine. | |
@@ -518,6 +569,9 @@ Coverage notes: Radio how-to: US Army FM 24-18 (T2-135, standard, 1987): propaga
 | T2-135 Radio communication in the field (US Army FM 24-18) | US Army Publishing Directorate, 30 Sep 1987 (superseded; its c | 11 MB | pocket | start here | Radio basics, antennas (including home-made wire ones), siting, operating and power sources. Based on 1980s military radios. 322 pages. | |
 | T2-287 Morse code: the official international standard (ITU) | International Telecommunication Union, October 2009 (in force) | 1 MB | pocket | start here (also here) | The official Morse code: letters, figures, punctuation, the signals for starting, ending and errors, and spacing. 7 pages. | |
 | T2-310 International Code of Signals: flags, Morse, phonetic alphabet, distress signals | US National Geospatial-Intelligence Agency, 1969 edition, revised 2020 | 2 MB | pocket | go deeper (also here) | How ships signal across languages: flags, lights, sound and radio, the signal code, a medical code, distress and lifesaving signals. 159 pages. | |
+| T2-385 Emergency radio nets: a guide for volunteers (IARU) | International Amateur Radio Union, 2016 | 1 MB | pocket | go deeper | Working with relief agencies and the public, running a net, net control, message handling, deployment, radios, power, safety. 94 pages. | |
+| T2-403 Electricity and radio, Navy course: motors, antennas, test equipment, radio, technician's handbook (US Navy) | US Navy, Naval Education and Training Command, September 1998 editions (NAVED | 13 MB | pocket | go deeper (also here) | Generators and motors, wave propagation, transmission lines and antennas, test equipment, radio-frequency communications, the technician's handbook. | |
+| T2-406 Build a crystal radio from scratch (US National Bureau of Standards, 1922) | National Institute of Standards and Technology, Circular 120: 24 April 1922; C | 3 MB | pocket | fills a gap | How to build and use a simple home-made radio receiver with a crystal detector, and a two-circuit version: parts, winding coils, aerial. | |
 | T2-057 Amateur Radio Q&A [community] | Stack Exchange, 2026-10-20 | 77 MB | standard | go deeper | Questions and answers on amateur radio, written by members of the public. | |
 | T2-016 US Army publications library | US Army Publishing Directorate, 2024-12-06 | 8.2 GB | full | go deeper (also here) | The full US Army library (2024): field manuals on survival, water, building, vehicles and medicine, but mostly forms and military doctrine. | |
 
@@ -537,6 +591,8 @@ Coverage notes: Survival manual covers field navigation. TC 3-25.26 (land naviga
 | T2-198 Reading the sky: cloud types (Met Office) | Met Office, Revised 2014 | 5 MB | pocket | start here | Every type of cloud, with photos: how to tell them apart, their height and what weather comes with them. 45 pages. | |
 | T2-199 Weather fronts: how the weather changes as they pass (Met Office) | Met Office, 2023 | 4 MB | pocket | go deeper | Air masses, warm and cold fronts, and the order in which cloud, wind, pressure and rain change as a front passes. 34 pages. | |
 | T2-200 Judging wind strength without instruments: the Beaufort scale (Met Office) | Met Office, 2023 | 8 MB | pocket | fills a gap | The 0-12 wind scale: what each force looks like on land and at sea, its speed, and the scale's history. 20 pages. | |
+| T2-405 Reading the weather: water in the air, weather charts, microclimates, world climates (Met Office) | Met Office, 2023 | 29 MB | pocket | go deeper | Water in the atmosphere, interpreting weather charts, microclimates, world climates, weather observations over land: five fact sheets. | |
+| T2-407 Star charts of all 88 constellations (IAU and Sky & Telescope) [maps] | NASE, Current set on astro4edu.org ( | 16 MB | pocket | go deeper (also here) | One chart for each of the 88 constellations, with its stars, their names and its borders. Serpens comes in two parts. | |
 | T3-040 Map of France [maps] | OpenStreetMap, 2026-06-10 | 5.8 GB | core | start here | A detailed OpenStreetMap map of France. This map format was still being tested (beta) in 2026. | |
 | T3-041 Map of Europe [maps] | OpenStreetMap, 2026-08-20 | 26.7 GB | full | go deeper | An OpenStreetMap map of Europe. This map format was still being tested (beta). | |
 
@@ -556,8 +612,9 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split Science into four
 |---|---|---|---|---|---|---|
 | T2-201 Metric and imperial units: conversion tables (NIST) | National Institute of Standards and Technology, May 2006 | 1 MB | pocket | start here | The metric system's units, how to round, and tables to convert inches, pounds, gallons, degrees and more to metric. 27 pages. | |
 | T2-306 Science experiments with simple materials (UNESCO Source Book for Science Teaching) | UNESCO, 1973 (new edition; ISBN 92-3-1 | 5 MB | pocket | fills a gap | Science teaching with home-made equipment: tools, lab safety, physics, chemistry, biology, earth and sky experiments for schools. 269 pages. | |
+| T2-388 The SI Brochure: the official definition of the metric units (BIPM) | BIPM, 9th ed. V4.01, June 2026 | 2 MB | pocket | go deeper | The seven base units and their definitions, derived units, prefixes, non-SI units, rules for writing units and numbers, history. 102 pages. | |
 | T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-08-25 | 0.1 GB | pocket | start here (also here) | Interactive science and maths simulations from the University of Colorado. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 
 **Missing / to add:**
 
@@ -572,7 +629,7 @@ Coverage notes: 23 Nov 2026: Science split into four topics (owner); U2 keeps ph
 | T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-08-25 | 0.1 GB | pocket | start here | Interactive science and maths simulations from the University of Colorado. | |
 | T3-011 School textbooks: maths and science (LibreTexts K-12) [courses] | LibreTexts, 2026-01-16 | 0.4 GB | pocket | go deeper (also here) | School-level books (many from CK-12): algebra, geometry, trigonometry, statistics, biology, earth science, physics, measurement. | |
 | T3-077 Physics, high-school level (OpenStax) | OpenStax, 1st edition (PDF of 11 Jun 202 | 57 MB | pocket | start here | Motion, forces, gravity, energy and simple machines, heat, waves, sound, light, electricity, magnetism, the atom. 875 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-080 Chemistry (OpenStax) | OpenStax, 2nd edition (PDF of 22 Apr 202 | 0.2 GB | core | start here | Atoms and the periodic table, reactions, gases, solutions, acids and bases, electrochemistry, metals, organic and nuclear chemistry. 1203 pages. | |
 | T3-013 Physics LibreTexts | LibreTexts, 2026-01-16 | 0.6 GB | standard | go deeper | Physics textbooks. | |
 | T3-014 Chemistry LibreTexts | LibreTexts, 2025-01-16 | 2.2 GB | standard | go deeper | Chemistry textbooks. | |
@@ -590,10 +647,13 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split Science into four
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T3-011 School textbooks: maths and science (LibreTexts K-12) [courses] | LibreTexts, 2026-01-16 | 0.4 GB | pocket | go deeper (also here) | School-level books (many from CK-12): algebra, geometry, trigonometry, statistics, biology, earth science, physics, measurement. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-181 Introduction to Botany (Shipunov, open textbook) | Alexey Shipunov, 2021 | 12 MB | pocket | go deeper | Photosynthesis, plant cells, life cycles, leaf, stem and root, mosses, ferns, seed and flowering plants, plant geography, keys. 192 pages. | |
+| T3-187 How plants work: a horticulture textbook (University of Minnesota) | University of Minnesota Libraries Publishing, 2022 | 38 MB | pocket | start here | How plants grow, their cells and tissues, flowers, fruit and seeds, grafting, water and light, soils, breeding, invasive plants. 579 pages. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-075 Concepts of Biology (OpenStax) | OpenStax, 1st edition (PDF of 11 Jun 202 | 0.2 GB | core | start here | Life from the start: cells, heredity and DNA, evolution, microbes, plants, animals, the immune system, ecosystems. For non-specialists. 613 pages. | |
 | T3-015 Biology LibreTexts | LibreTexts, 2025-01-16 | 2.2 GB | standard | go deeper | Biology textbooks. | |
 | T3-032 Gutenberg: science books | Project Gutenberg, 2026-11-13 | 12.9 GB | standard | go deeper (also here) |  | |
+| T3-182 Microbiology (OpenStax textbook) | OpenStax, current | 0.3 GB | standard | go deeper | Microbes and cells, microscopy, metabolism, genetics, disinfection and sterilising, antibiotics, immunity, infections of each body system. 1221 pages. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
 **Missing / to add:**
@@ -615,10 +675,14 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split Science into four
 | T2-209 Testing soil in the field: texture, pH, earthworms (FAO) | Food and Agriculture Organization of the United Nations, 2020 | 22 MB | pocket | start here | Simple soil tests for farmers: texture by feel, density, moisture, pH with vinegar and baking soda, salt, earthworms, the tea-bag test. 100 pages. | |
 | T2-210 The sky, sundials and seasons, hands-on (International Astronomical Union) | NASE, December 2017 (2nd edition) | 59 MB | pocket | start here | Hands-on astronomy: find north and south, build sundials, models of the seasons, the Sun, Moon and stars, phases and eclipses, observing. 180 pages. | |
 | T2-211 Star charts for each season, and finding north (South Downs National Park) | South Downs National Park Authority, 2020 | 3 MB | pocket | go deeper | Finding north from the Plough and the Pole Star; star charts looking north and south for each season at about 51 degrees north; moon phases. 20 pages. | |
+| T2-386 Groundwater: how water moves underground (USGS) | US Geological Survey, revised 2004 | 14 MB | pocket | fills a gap | Aquifers, porosity, groundwater flow, cones of depression, aquifer tests, well construction and design, water quality, pollution, saltwater. 91 pages. | |
+| T2-387 Climate change: 20 questions answered (Royal Society and US National Academy of Sciences) | The Royal Society, 2020 (2026 update announced) | 4 MB | pocket | start here | Twenty questions on warming and its causes, CO2, the Sun, sea ice, extreme weather, sea level, ocean acidification and the future. 36 pages. | |
+| T2-405 Reading the weather: water in the air, weather charts, microclimates, world climates (Met Office) | Met Office, 2023 | 29 MB | pocket | go deeper (also here) | Water in the atmosphere, interpreting weather charts, microclimates, world climates, weather observations over land: five fact sheets. | |
+| T2-407 Star charts of all 88 constellations (IAU and Sky & Telescope) [maps] | NASE, Current set on astro4edu.org ( | 16 MB | pocket | go deeper | One chart for each of the 88 constellations, with its stars, their names and its borders. Serpens comes in two parts. | |
 | T3-011 School textbooks: maths and science (LibreTexts K-12) [courses] | LibreTexts, 2026-01-16 | 0.4 GB | pocket | go deeper (also here) | School-level books (many from CK-12): algebra, geometry, trigonometry, statistics, biology, earth science, physics, measurement. | |
 | T2-212 Time and clocks explained, from sundials on (NIST) | National Institute of Standards and Technology, 1999 edition | 24 MB | core | go deeper | Keeping time by the Sun and Moon, the calendar, solar and star days, early clocks, time zones; later chapters on atomic clocks. 320 pages. | |
 | T2-230 Life in the soil: atlas of Europe's soil creatures (EU Joint Research Centre) | Joint Research Centre, 2010 | 0.2 GB | core | go deeper (also here) | Illustrated atlas of life in Europe's soils (bacteria, fungi, nematodes, earthworms, insects), what it does for the soil, threats, maps. 130 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-081 Astronomy (OpenStax) | OpenStax, 2nd edition (PDF of 21 Apr 202 | 0.2 GB | core | go deeper | Observing the sky, orbits, Earth, Moon and seasons, the planets, the Sun, stars, galaxies and the universe. 1151 pages. | |
 | T3-018 Geosciences LibreTexts | LibreTexts, 2026-01-16 | 1.2 GB | standard | go deeper | Earth science textbooks. | |
 | T3-032 Gutenberg: science books | Project Gutenberg, 2026-11-13 | 12.9 GB | standard | go deeper (also here) |  | |
@@ -642,8 +706,10 @@ Coverage notes: 23 Nov 2026: status set to partial (owner review): nothing below
 | T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-08-25 | 0.1 GB | pocket | start here (also here) | Interactive science and maths simulations from the University of Colorado. | |
 | T3-011 School textbooks: maths and science (LibreTexts K-12) [courses] | LibreTexts, 2026-01-16 | 0.4 GB | pocket | go deeper (also here) | School-level books (many from CK-12): algebra, geometry, trigonometry, statistics, biology, earth science, physics, measurement. | |
 | T3-076 Prealgebra: arithmetic, fractions, percentages, first algebra (OpenStax) | OpenStax, 2nd edition (PDF of 26 May 202 | 63 MB | pocket | start here | Whole numbers, fractions, decimals, percentages, measurement and geometry formulas, first equations; worked examples and answers. 1074 pages. | |
+| T3-179 Calculus Made Easy (S. P. Thompson) | Project Gutenberg, 2nd ed. 1914 | 1 MB | pocket | start here | Differentiation from first principles, rates of change, maxima and minima, compound interest and e, sines and cosines, integration, areas. 292 pages. | |
 | T3-078 Algebra, step by step (OpenStax) | OpenStax, 2nd edition (PDF of 26 May 202 | 57 MB | core | go deeper | Equations and inequalities, graphs, systems of equations, polynomials, factoring, roots, quadratic equations; answers included. 1290 pages. | |
 | T3-079 Statistics and probability (OpenStax) | OpenStax, 2nd edition (PDF of 21 Apr 202 | 24 MB | core | go deeper | Collecting data, averages and spread, probability, the normal distribution, sampling, tests and regression; tables included. 847 pages. | |
+| T3-180 Calculus, volume 1 (OpenStax textbook) | OpenStax, 2016 (OpenStax; PDF generated  | 52 MB | core | go deeper | Functions, limits, derivatives and their uses, integration and its applications, tables of integrals, exercises with answers. 769 pages. | |
 | T3-012 Mathematics LibreTexts | LibreTexts, 2026-01-16 | 0.8 GB | standard | go deeper | University maths textbooks. | |
 | T3-019 Khan Academy (US school curriculum) [courses] | Khan Academy, 2023-03-01 | 180.0 GB | full | start here (also here) | Videos and exercises for the US school curriculum, as they were in March 2023. | |
 
@@ -696,9 +762,10 @@ Coverage notes: 23 Nov 2026: History, society & ideas split into eight topics (o
 | T3-070 Wikipedia, short version: the opening of the 1 million most-read articles, no pictures [encyclopedias] | Wikimedia projects, 2026-11 | 5.2 GB | pocket | start here (also here) | The opening section of the 1 million most-read English Wikipedia articles, no pictures, with a search index. | |
 | T3-178 Wikipedia, full articles: the 50,000 most important, no pictures [encyclopedias] | Wikimedia projects, 2026-09 | 2.7 GB | pocket | go deeper (also here) | The full text of the 50,000 most important English Wikipedia articles, no pictures, with a search index. | |
 | T3-001 Wikipedia [encyclopedias] | Wikimedia projects, 2026-08-25 | 127.4 GB | core | start here (also here) | Every English Wikipedia article, with pictures. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-098 World history to 1500 (OpenStax) | OpenStax, 1st edition (PDF of April 2026 | 0.2 GB | core | start here | From the first humans and early farming to ancient civilisations, empires, religions and trade across the world up to 1500. 791 pages. | |
 | T3-099 World history from 1400 (OpenStax) | OpenStax, 1st edition (PDF of April 2026 | 0.1 GB | core | go deeper | From 1400 to today: exploration and empires, revolutions, industry, the world wars, decolonisation and the present. 723 pages. | |
+| T3-183 Historical Atlas (W. R. Shepherd, 1926) [maps] | Henry Holt and Company, New York, 1926 | 36 MB | core | fills a gap | Historical maps from the ancient Near East, Greece and Rome through medieval Europe and colonial empires to the 1920s, with a place index. 344 pages. | |
 | T3-100 Humanities textbooks: history, philosophy, religions (LibreTexts) | LibreTexts, 2026-07-03 | 4.4 GB | standard | go deeper | University textbooks in the humanities: history, philosophy, logic, religious studies, world religions, mythology, art and literature. | |
 | T3-005 Wikisource | Wikimedia projects, 2026-09-08 | 8.6 GB | full | go deeper (also here) | A library of original texts: historical documents and literature. | |
 
@@ -713,7 +780,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-242 Let's explore Europe! (for children, European Commission) | European Union, 2026 | 36 MB | core | go deeper | For children: Europe's countries, landscapes, history, languages and how the European Union works, with pictures and games. 64 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-101 Wikivoyage: countries, regions and cities of the world [encyclopedias] | Wikimedia projects, 2026-09-13 | 0.3 GB | core | start here | Travel guide to every country and region: how to understand the place, its people, languages and history; phrasebooks. | |
 | T3-007 CIA World Factbook (2020) [encyclopedias] | CIA World Factbook, 2026-02-06 | 0.4 GB | standard | go deeper (also here) | Facts about the world's countries, from the 2020 edition, the last one made. | |
 | T3-102 Social science textbooks: psychology, sociology, geography, politics (LibreTexts) | LibreTexts, 2025-01-16 | 2.0 GB | standard | go deeper (also here) | University textbooks: psychology, sociology, anthropology, human geography, political science, economics, communication, conflict. | |
@@ -739,9 +806,11 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T2-251 The laws of war: answers to your questions (Red Cross) | International Committee of the Red Cross, June 2026 (0703/002) | 4 MB | pocket | fills a gap | What the Geneva Conventions and the laws of war say: protecting civilians, the wounded, prisoners; the Red Cross emblem. 120 pages. | |
 | T2-252 The European Union in brief (European Commission) | European Union, 2026 | 5 MB | pocket | go deeper | What the European Union is, what it does, its institutions, how decisions are made, and what it means for people. 36 pages. | |
 | T2-253 Human rights activities for groups and young people (Council of Europe, Compass) | Council of Europe, 2nd edition, updated 2020 | 9 MB | pocket | go deeper | Human rights explained, with activities for groups on democracy, peace, discrimination, participation and living together. 486 pages. | |
+| T2-389 The Charter of the United Nations | United Nations, 2015 edition, amended text | 2 MB | pocket | go deeper | The UN Charter as amended (purposes, organs, Security Council, settling disputes) and the Statute of the International Court of Justice. 129 pages. | |
+| T2-408 The rights of the child: the UN Convention, in full and for children (UNICEF) | UNICEF, Convention adopted 20 Nov 1989 | 1 MB | pocket | go deeper | The full text of the UN Convention on the Rights of the Child, and a short version written for children. 18 pages. | |
 | T2-242 Let's explore Europe! (for children, European Commission) | European Union, 2026 | 36 MB | core | go deeper (also here) | For children: Europe's countries, landscapes, history, languages and how the European Union works, with pictures and games. 64 pages. | |
 | T2-254 Human rights for children: activities (Council of Europe, Compasito) | Council of Europe, 3rd edition, updated 2023 (PDF | 23 MB | core | go deeper | Games and activities that teach children aged 5 to 13 about rights, fairness, respect and getting along. 360 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-103 Introduction to political science (OpenStax) | OpenStax, 1st edition (PDF of April 2026 | 78 MB | core | start here | How politics and government work: states, constitutions, democracy and other systems, elections, parties, rights, international relations. 643 pages. | |
 | T3-102 Social science textbooks: psychology, sociology, geography, politics (LibreTexts) | LibreTexts, 2025-01-16 | 2.0 GB | standard | go deeper (also here) | University textbooks: psychology, sociology, anthropology, human geography, political science, economics, communication, conflict. | |
 
@@ -765,7 +834,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T2-259 Selling: marketing for a small business (ILO) | International Labour Organization, 2015 | 22 MB | core | go deeper | Knowing customers and competitors, the right product, price, place and promotion. 112 pages. | |
 | T2-260 Working with people in a small business (ILO) | International Labour Organization, 2015 | 14 MB | core | go deeper | Employing and managing people, wages, safety at work, and getting more done. 122 pages. | |
 | T2-261 Planning a small business (ILO) | International Labour Organization, 2015 | 16 MB | core | go deeper | Making plans for sales, costs and cash, and checking how the business is doing. 113 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-104 Economics (OpenStax) | OpenStax, 3rd edition (PDF of April 2026 | 49 MB | core | start here | How economies work: supply and demand, markets, money and banks, work and wages, government, trade, growth and crises. 995 pages. | |
 | T3-105 Accounting (OpenStax) | OpenStax, 2019 text (PDF of April 2026) | 0.2 GB | core | go deeper | Bookkeeping and financial accounting: transactions, the accounting cycle, statements, cash, stock, assets and liabilities. 973 pages. | |
 | T3-106 Entrepreneurship (OpenStax) | OpenStax, 1st edition (PDF of April 2026 | 0.1 GB | core | go deeper | Starting and growing an enterprise: ideas, opportunities, business models, planning, money, marketing, and the law. 631 pages. | |
@@ -786,7 +855,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T2-264 Ethics: right and wrong, the main theories (Open Book Publishers) | Open Book Publishers, 2017 | 3 MB | pocket | start here | The main theories of right and wrong (consequences, duties, virtues), what morality is, and applied questions. 264 pages. | |
 | T2-265 Correcting false information (The Debunking Handbook) | The Debunking and Conspiracy Theory Handbooks, 2020 | 1 MB | pocket | fills a gap | How false information spreads and sticks, and how to correct it so the correction works. 19 pages. | |
 | T2-266 Recognising conspiracy thinking (The Conspiracy Theory Handbook) | The Debunking and Conspiracy Theory Handbooks, 2020 | 1 MB | pocket | fills a gap | Why conspiracy theories appeal, the seven traits of conspiracy thinking, and how to talk with people who believe them. 12 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-108 Introduction to philosophy (OpenStax) | OpenStax, 1st edition (2022; PDF of 20 A | 48 MB | core | go deeper | The big questions: knowledge, mind, being, ethics, politics and beauty, and the philosophers of many traditions who asked them. 421 pages. | |
 | T3-109 Internet Encyclopedia of Philosophy [encyclopedias] | Internet Encyclopedia of Philosophy, 2026-05-28 | 0.1 GB | core | go deeper | A peer-reviewed encyclopedia of philosophy: thinkers, ideas and traditions, written by specialists. | |
 | T3-100 Humanities textbooks: history, philosophy, religions (LibreTexts) | LibreTexts, 2026-07-03 | 4.4 GB | standard | go deeper (also here) | University textbooks in the humanities: history, philosophy, logic, religious studies, world religions, mythology, art and literature. | |
@@ -812,8 +881,9 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T3-118 The Tao Te Ching and Zhuangzi (Legge, 1891) | Global Grey, 1891 translation | 3 MB | pocket | start here | The founding texts of Taoism: Laozi's Tao Te Ching and the first books of the Zhuangzi, in James Legge's translation. 181 pages. | |
 | T3-119 The Analects of Confucius (Legge, 1893) | Global Grey, 1893 translation | 1 MB | pocket | start here | The sayings of Confucius on how to live, govern and treat others, in James Legge's translation. 65 pages. | |
 | T3-120 Greek, Roman and Norse myths (Bulfinch, 1855) | Global Grey, 1855 | 2 MB | pocket | start here | The classic retelling of the myths of Greece and Rome, with Norse and other legends, that English readers grew up with. 241 pages. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-112 The Bible, King James Version (1769 text) | eBible.org, 1769 text (PDF built 14 Novemb | 11 MB | core | go deeper | The King James Bible, the classic English translation that shaped English literature: Old and New Testaments. | |
+| T3-184 The Sikh religion and its scriptures (Macauliffe, 1909) | Clarendon Press, Oxford, Oxford, Clarendon Press, 1909 | 0.1 GB | core | fills a gap | Lives of the ten Gurus with translations from the Granth Sahib and the other Sikh writings, in six volumes. | |
 | T3-100 Humanities textbooks: history, philosophy, religions (LibreTexts) | LibreTexts, 2026-07-03 | 4.4 GB | standard | go deeper (also here) | University textbooks in the humanities: history, philosophy, logic, religious studies, world religions, mythology, art and literature. | |
 | T3-121 Gutenberg: philosophy and religion books | Project Gutenberg, 2026-11-13 | 5.4 GB | standard | go deeper | Thousands of free classic books on philosophy, psychology and religion, including scriptures and their translations. | |
 | T3-005 Wikisource | Wikimedia projects, 2026-09-08 | 8.6 GB | full | go deeper (also here) | A library of original texts: historical documents and literature. | |
@@ -828,7 +898,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-122 Psychology (OpenStax) | OpenStax, PDF of April 2026 | 58 MB | core | start here | How the mind works: the brain, senses, learning, memory, emotion, development, personality, stress and mental illness. 755 pages. | |
 | T3-123 Sociology (OpenStax) | OpenStax, PDF of April 2026 | 48 MB | core | start here | How societies work: culture, groups, families, inequality, religion, education, work, health and social change. 664 pages. | |
 | T3-124 Anthropology: peoples and cultures (OpenStax) | OpenStax, PDF of April 2026 | 0.1 GB | core | start here | Human origins and the variety of human cultures: language, kinship, food, beliefs, art, work and change. 627 pages. | |
@@ -864,7 +934,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 
 ## 8. Languages & reference
 
-Encyclopedias and dictionaries, English grammar and writing, learning French, English and other languages, and signs, codes and braille.
+Encyclopedias and dictionaries, English grammar and writing, learning French, English and other languages, signs, codes and braille, and keeping books and records alive.
 
 ### U1 Encyclopedias and reference (good)
 
@@ -1027,9 +1097,23 @@ Coverage notes: Topic created 23 Nov 2026 when the owner expanded Languages & re
 
 **Missing / to add:**
 
+### U23 Keeping knowledge alive: archives, books and records (partial)
+
+What it should answer: How to store, care for, repair and save books, papers and records; how archives and libraries keep knowledge for later.
+
+Coverage notes: Topic created 30 Nov 2026 (owner, growing the library: 'Keeping knowledge alive'). Placed under Languages & reference, like library science in Dewey (000s, general works). Added the same day: UK National Archives' Archive Principles and Practice (T2-391, start here), Dartmouth's book repair manual (T2-392) and 35 NEDCC preservation leaflets (T2-409). Still to add: IFLA care and handling (hosted, batch 2); about 20 NEDCC leaflets exist only as web pages.
+
+| Item | Publisher, year | Size | Edition | Role | About | Decision |
+|---|---|---|---|---|---|---|
+| T2-391 Looking after archives: an introduction for non-archivists (UK National Archives) | The National Archives, 2016 | 1 MB | pocket | start here | What archives are, main risks (fire, flood, theft), safe storage and access, cataloguing, records management, preservation, case studies. 24 pages. | |
+| T2-392 Repairing books by hand (Dartmouth College Library) | Dartmouth College Library, 1996 | 0 MB | pocket | start here | Parts of a book, tools, tapes and glues, torn pages, tipping in a page, hinges, corners, pamphlet binding, new spine, drying wet books. 31 pages. | |
+| T2-409 Caring for books, papers and photographs: preservation leaflets (NEDCC) | Northeast Document Conservation Center, Leaflets dated 2017-2026 (each | 19 MB | pocket | go deeper | Storage, handling, mould, pests, saving wet books and papers, emergency planning, photographs, digital files, binding: 35 leaflets. | |
+
+**Missing / to add:**
+
 ## 9. Learning & teaching
 
-School subjects with exercises, learning to read, early childhood, how to learn, teaching others and inclusive learning.
+School subjects with exercises, learning to read, early childhood, family life, how to learn, teaching others and inclusive learning.
 
 ### T1 School subjects by age (good)
 
@@ -1039,12 +1123,14 @@ Coverage notes: Khan Academy only in the full bundle. 23 Nov 2026: Learning & te
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
+| T2-393 What children learn at each age: England's national curriculum | Department for Education, 2014 (statutory; new one due 2 | 3 MB | pocket | go deeper | What to teach each year from age 5 to 16: English with spelling lists, maths, science, history, geography, languages, music, PE. 264 pages. | |
 | T3-011 School textbooks: maths and science (LibreTexts K-12) [courses] | LibreTexts, 2026-01-16 | 0.4 GB | pocket | go deeper | School-level books (many from CK-12): algebra, geometry, trigonometry, statistics, biology, earth science, physics, measurement. | |
 | T3-164 Primary maths, Reception to Year 6 (MEP) | Centre for Innovation in Mathematics Teaching, Files dated 2024 on CIMT's ser | 0.1 GB | pocket | start here | A complete primary maths course, age 4 to 11: practice books with answers, lesson plans and copymasters for every year. | |
 | T3-165 Secondary maths, Years 7-9 (MEP) | Centre for Innovation in Mathematics Teaching, Files dated 2024 on CIMT's ser | 13 MB | pocket | go deeper | Maths for age 11 to 14: practice books unit by unit, with teaching notes, lesson plans, activities, slides and mental tests. | |
 | T3-166 GCSE maths, Years 10-11 (MEP) | Centre for Innovation in Mathematics Teaching, Files dated 2024 on CIMT's ser | 12 MB | pocket | go deeper | Maths for age 14 to 16: pupil text books for 20 units, practice books at two levels, teaching notes, lesson plans. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-167 English workbooks, Grades 1-6 (Rainbow Workbooks, South Africa) | Department of Basic Education, Republic of South Africa, 16th edition, 2026 | 1.1 GB | core | start here | Colour English workbooks for each school year from Grade 1 to Grade 6 (age 6 to 12), two books a year. | |
+| T3-185 School science, ages 9 to 15 (Siyavula, South Africa) | Siyavula Education, CAPS editions (no date printed | 0.3 GB | core | start here | Science for grades 4 to 9: living things, matter, energy, the Earth and space, and technology projects. 12 learner's books. | |
 | T3-019 Khan Academy (US school curriculum) [courses] | Khan Academy, 2023-03-01 | 180.0 GB | full | start here | Videos and exercises for the US school curriculum, as they were in March 2023. | |
 
 **Missing / to add:**
@@ -1057,6 +1143,7 @@ Coverage notes: Book Dash picture books (T3-056, standard, CC BY 4.0, read-aloud
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
+| T2-411 Stories to read and tell aloud: Aesop, Perrault, fairy tales, Just So Stories, rhymes | Project Gutenberg, Project Gutenberg HTML edition | 3 MB | pocket | start here (also here) | Aesop's fables, Perrault, English fairy tales, the Blue Fairy Book, Just So Stories, A Child's Garden of Verses, nursery rhymes, how to tell stories. | |
 | T3-057 Letters and Sounds: the parent's guide to teaching phonics | Department for Education, 2007 (DfES 00281-2007BKT-EN, P | 10 MB | pocket | start here | A step-by-step phonics programme for teaching a child to read, used in English schools from 2007. Goes with the 12 readers. 209 pages. | |
 | T3-058 Learning to read, book 1 of 12: Kit | Core Knowledge Foundation, 2013 (web PDF posted Dec 2016) | 3 MB | pocket | start here | Stories for the child to read, using only spellings already taught. The first book. Start after Letters and Sounds Phase Three, sets 6 and 7. | |
 | T3-059 Learning to read, book 2 of 12: Seth | Core Knowledge Foundation, 2013 (web PDF posted Dec 2016) | 2 MB | pocket | start here | Stories for the child to read, using only spellings already taught. Use with Letters and Sounds Phase Three (sh, ch, th, ng). | |
@@ -1135,6 +1222,20 @@ Coverage notes: Topic created 23 Nov 2026 when the owner expanded Learning & tea
 | T2-032 Helping Children Who Are Blind (2000) | Hesperian Health Guides, 2000 | ? | pocket | fills a gap (also here) | Helping a child who cannot see well: early activities, communication, movement, finding the way, everyday skills, toys to make. | |
 | T2-301 Teaching children with disabilities in an ordinary class (UNESCO) | UNESCO, 2015 | 2 MB | pocket | start here | How to include children with disabilities in an ordinary class: attitudes, removing barriers, teaching methods and support. 118 pages. | |
 | T2-302 Dyslexia: signs and support in class (Dyslexia Scotland) | Dyslexia Scotland, 2025 | 0 MB | pocket | fills a gap | Signs that a learner may be dyslexic, and practical ways a teacher can support them. 6 pages. | |
+| T2-394 Supporting autistic children at school (Ireland) | Department of Education, 2022 | 7 MB | pocket | fills a gap | Understanding autism; needs and support for language, social, emotional, sensory, daily living, schoolwork, behaviour, anxiety. 250 pages. | |
+
+**Missing / to add:**
+
+### T7 Family life: raising children and teenagers (partial)
+
+What it should answer: Raising children and teenagers with warmth and without violence; talking, routines, rules, stress at home; what every family should know about health.
+
+Coverage notes: Topic created 30 Nov 2026 (owner, growing the library: 'Family life'). Picks up where Early childhood (T4, ages 0-6) stops. Parenting for Lifelong Health (T2-410) is its start-here item; UNICEF Facts for Life (T2-347, home H3) also sits here.
+
+| Item | Publisher, year | Size | Edition | Role | About | Decision |
+|---|---|---|---|---|---|---|
+| T2-347 Facts for Life: what every family should know about health (UNICEF, WHO) | UNICEF, 4th ed. 2010 (latest) | 4 MB | pocket | fills a gap (also here) | For families: pregnancy, child development, breastfeeding, nutrition, vaccines, diarrhoea, coughs, hygiene, malaria, HIV, injuries. 216 pages. | |
+| T2-410 Parenting without violence: handbooks for parents of young children and teenagers (WHO, UNICEF) | World Health Organization, Parent Handbook 5th edition, M | 7 MB | pocket | start here | Illustrated handbooks for the Parenting for Lifelong Health programmes: one for parents of young children, one for families with teens. 170 pages. | |
 
 **Missing / to add:**
 
@@ -1153,13 +1254,14 @@ Coverage notes: 24 Nov 2026 (review with the owner): pocket had no literature wr
 | T2-312 Shakespeare: all the plays, sonnets and poems (Folger) | Folger Shakespeare Library, Folger Shakespeare digital tex | 30 MB | pocket | start here | Every play, the sonnets and the poems in the Folger Shakespeare Library's edition, with act, scene and line numbers. 42 documents. | |
 | T2-343 Classic novels and poems in English: 50 books to read in any browser | Project Gutenberg, Project Gutenberg HTML edition | 33 MB | pocket | start here | Austen, the Brontes, Dickens, Eliot, Hardy, Stevenson, Doyle, Wilde, Twain, Melville, Alcott, London, poets from Milton to Dickinson. 50 books. | |
 | T2-344 Voices from around the world: books by Indigenous American, African, Asian and Latin American writers | Project Gutenberg, Project Gutenberg HTML edition | 12 MB | pocket | start here | Eastman, Zitkala-Sa, the Popol Vuh, Equiano, Douglass, Du Bois, Plaatje, Bengali, Korean and Japanese tales, Rizal, Machado de Assis. 29 books. | |
+| T2-411 Stories to read and tell aloud: Aesop, Perrault, fairy tales, Just So Stories, rhymes | Project Gutenberg, Project Gutenberg HTML edition | 3 MB | pocket | start here | Aesop's fables, Perrault, English fairy tales, the Blue Fairy Book, Just So Stories, A Child's Garden of Verses, nursery rhymes, how to tell stories. | |
 | T3-071 Gutenberg: Greek and Latin classics in English | Project Gutenberg, 2026-11-13 | 0.5 GB | pocket | fills a gap | Greek and Latin literature in English: Homer's Odyssey, Ovid, Aesop's fables, Plutarch, Lucian, and studies of them. 309 books. | |
 | T3-072 Gutenberg: Russian and other Slavic literature in English | Project Gutenberg, 2026-11-13 | 0.2 GB | pocket | fills a gap | Russian, Polish and other Slavic literature in English: Tolstoy, Chekhov, Gogol, Quo Vadis, with studies of them. 276 books. | |
 | T3-073 Gutenberg: German, Dutch and Scandinavian literature in English | Project Gutenberg, 2026-11-13 | 0.6 GB | pocket | fills a gap | German, Dutch and Scandinavian literature in English: novels, plays such as Ibsen's The Wild Duck, ballads and tales. 794 volumes. | |
 | T3-169 Gutenberg: Arabic, Persian, Hebrew and other Middle Eastern literature in English | Project Gutenberg, 2026-11-13 | 0.2 GB | pocket | fills a gap | The Arabian Nights (Burton's and Payne's translations), Persian and Arabic poetry and tales, Egyptian and Babylonian texts. 115 books. | |
 | T3-170 Gutenberg: Indian and Persian literature in English | Project Gutenberg, 2026-11-13 | 78 MB | pocket | fills a gap | The Ramayana and Mahabharata, Tagore, Kalidasa, Rumi, Hafiz and the Rubaiyat of Omar Khayyam, in English. 78 books. | |
 | T3-171 Gutenberg: Chinese, Japanese, Korean and Pacific literature in English | Project Gutenberg, 2026-11-13 | 0.1 GB | pocket | fills a gap | The Tale of Genji, Dream of the Red Chamber, Confucius, Chinese poems, No plays, Sei Shonagon, Hawaiian and Maori tales. 71 books. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-033 Gutenberg: children's books | Project Gutenberg, 2026-11-13 | 14.5 GB | core | go deeper |  | |
 | T3-034 Gutenberg: English literature | Project Gutenberg, 2026-11-13 | 13.0 GB | core | start here | English literature: Shakespeare, Austen, Dickens, the Brontes, Stevenson, Kipling, Conan Doyle, Trollope, and poetry. About 10,000 books. | |
 | T3-172 Gutenberg: French, Italian, Spanish and Portuguese literature in English | Project Gutenberg, 2026-11-13 | 2.8 GB | core | go deeper | Hugo, Dumas, Verne, Balzac, Zola, Maupassant, Moliere, Montaigne, Dante and Cervantes in English. 1,431 books. | |
@@ -1188,6 +1290,9 @@ Coverage notes: Checked 21 Nov 2026: Wikibooks (T3-003, core) covers it: instrum
 | T2-316 Reading music on the guitar (Rebus) | Rebus Community, Pressbooks edition (current on | 4 MB | pocket | go deeper | Learning to read notes on the guitar step by step, with exercises across the fingerboard. 190 pages. | |
 | T2-317 Music around the world: Africa, the Arab world, India, China (CUNY) | City University of New York, 2023 | 1 MB | pocket | start here | A short introduction to music traditions outside Europe: Africa, the Arab world, India, China and more, for beginners. 199 pages. | |
 | T2-318 Music in world cultures: case studies (University of Arkansas) | University of Arkansas Libraries, 2021 | 5 MB | pocket | go deeper | Case studies of music in its culture, such as bhangra, capoeira, the Sufi sema and Zimbabwean bira. 91 pages. | |
+| T2-396 English country dances: steps and figures (Cecil Sharp, 1909) | Novello & Co., London, 1909 | 3 MB | pocket | go deeper | English country dances: whole-set and minor-set dances, steps and figures, then 18 village dances step by step, e.g. Pop Goes the Weasel. 72 pages. | |
+| T2-412 Old nursery songs with their music: The Baby's Opera and The Baby's Bouquet | Project Gutenberg, Gutenberg #25418 (10 May 2008) | 2 MB | pocket | fills a gap | Nursery rhymes and old songs with their tunes, one score per song: 37 from The Baby's Opera, 37 from The Baby's Bouquet. | |
+| T3-189 Dance: its kinds and history, from ballet to hip-hop (LOUIS) | LOUIS: The Louisiana Library Network, 2022 | 8 MB | pocket | start here | What dance is, its elements, ballet, modern dance, tap, jazz and musicals, religious and social dances, hip-hop, current trends. 270 pages. | |
 | T2-319 Music theory in depth: harmony and form (SUNY) | SUNY Geneseo, Milne Library, 2020 | 22 MB | core | go deeper | A full college course in music theory: notation, scales, chords, harmony, counterpoint, phrase and form in Western music. 820 pages. | |
 | T3-003 Wikibooks | Wikimedia projects, 2026-10-25 | 4.7 GB | core | fills a gap (also here) | Open textbooks and manuals, including a cookbook. | |
 | T3-174 Music Q&A [community] [community] | Stack Exchange, 2026-10 | 0.3 GB | standard | go deeper | Questions and answers on playing, reading and writing music, written by members of the public. | |
@@ -1213,10 +1318,11 @@ Coverage notes: Topic created 24 Nov 2026 when the owner split Arts, music and p
 | T2-328 The art of the Islamic world, in eight units (The Met) | The Metropolitan Museum of Art, New York, 2012 | 20 MB | pocket | go deeper | Religious art, Arabic calligraphy, geometric design, science, court art, trade and everyday art across the Islamic world. 8 documents. | |
 | T2-331 Photography: exposure, light, colour and composition (North Idaho College) | North Idaho College, Pressbooks edition (current on | 26 MB | pocket | start here | How a camera works and how to use one: exposure, light, colour, composition, editing and looking at photographs. 184 pages. | |
 | T3-074 Blender Studio open movies [films] | Blender Foundation, 2026-09-26 | 0.4 GB | pocket | go deeper | Short animated films made by Blender Studio and free to share: Big Buck Bunny, Agent 327, Caminandes and more. | |
+| T3-188 How films work: an introduction to cinema (University of Arkansas) | University of Arkansas Libraries, 2020 | 23 MB | pocket | start here | Film history and how to watch a film: setting, lighting, story, genre, cinematography, framing, camera movement, editing. 138 pages. | |
 | T2-329 Art history: the Americas, Africa, West and Central Asia (Smarthistory) | Smarthistory, January 2020 | 0.2 GB | core | go deeper | Scholar-written essays on great works of the Indigenous Americas, Africa, and West and Central Asia, with pictures. 243 pages. | |
 | T2-330 Art history: Asia, the Pacific and today (Smarthistory) | Smarthistory, January 2020 | 0.2 GB | core | go deeper | Scholar-written essays on great works of South, East and Southeast Asia, the Pacific, and art since 1980, with pictures. 213 pages. | |
 | T3-003 Wikibooks | Wikimedia projects, 2026-10-25 | 4.7 GB | core | fills a gap (also here) | Open textbooks and manuals, including a cookbook. | |
-| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-05-28 | 23.0 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
+| T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-177 Photography Q&A [community] [community] | Stack Exchange, 2026-10 | 0.5 GB | standard | go deeper | Questions and answers on cameras, exposure and taking photographs, written by members of the public. | |
 
 **Missing / to add:**
@@ -1239,6 +1345,9 @@ Coverage notes: Topic created 24 Nov 2026 when the owner split Arts, music and p
 | T2-339 Mancala, the African counting game (Stewart Culin, 1896) | Smithsonian Institution, 1896 (Report of the US Nationa | 2 MB | pocket | fills a gap | Mancala, the sowing and counting game played across Africa and beyond: the boards, how it is played, its variants. 34 pages. | |
 | T2-340 Learning games for children, little or no equipment (Right To Play) | Right To Play, May 2021 | 27 MB | pocket | start here | Games for children by age, most needing little or no equipment, each with what it teaches and how to lead it. 125 pages. | |
 | T2-341 Puzzles: Dudeney's Amusements in Mathematics (1917) | Thomas Nelson and Sons, 1917 | 25 MB | pocket | start here | Over 400 puzzles with answers: arithmetic, geometry, chessboard, crossing and route puzzles, by England's great puzzle-maker. 276 pages. | |
+| T2-397 String figures and cat's cradle from around the world (Jayne, 1906) | Charles Scribner's Sons, New York, 1906 | 31 MB | pocket | start here | How string figures are made, openings and moves, about 100 figures step by step with drawings, tricks and catches, from many lands. 480 pages. | |
+| T2-398 Korean games, with Chinese and Japanese ones (Culin, 1895) | University of Pennsylvania, 1895 | 7 MB | pocket | go deeper | Toys, kites, tops, children's and outdoor games, wrestling, dice, backgammon, chess, go, dominoes and cards of Korea, China and Japan. 268 pages. | |
+| T2-399 Games of the North American Indians (Culin, 1907) | Smithsonian Institution, 1907 | 73 MB | core | go deeper | Dice, stick and hand games, moccasin, archery, snow-snake, hoop and pole, ball games, shinny, tops, cat's cradle, races, by tribe. 864 pages. | |
 | T3-003 Wikibooks | Wikimedia projects, 2026-10-25 | 4.7 GB | core | fills a gap (also here) | Open textbooks and manuals, including a cookbook. | |
 | T3-173 Playable explanations: trust, cooperation, anxiety (Nicky Case) [courses] | Nicky Case, 2026-11 | 1.9 GB | standard | go deeper | Small games that explain big ideas: why people trust or cheat, how segregation grows, how anxiety works. Public domain. | |
 | T3-175 Chess Q&A [community] [community] | Stack Exchange, 2026-10 | 82 MB | standard | go deeper | Questions and answers on chess rules, openings and play, written by members of the public. | |
