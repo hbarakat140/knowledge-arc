@@ -81,10 +81,10 @@ EDITIONS = {
                "translation from Europe and Asia, short films and the programs to open them"),
     "core": ("Core edition", "about 266 GB: adds the full Wikipedia with pictures, the map of France, Wikibooks, "
              "children's books and stories, English and European literature, textbooks on biology, the human body, algebra, statistics, chemistry and astronomy, "
-             "Crash Course videos, and more medical and energy references"),
-    "standard": ("Standard edition", "about 364 GB: adds the rebuild layer (trades, materials, farming), "
+             "Crash Course videos, the classic books of government and law, and more medical and energy references"),
+    "standard": ("Standard edition", "about 377 GB: adds the rebuild layer (trades, materials, farming), "
                  "Project Gutenberg subject sets, courses and children's reading"),
-    "full": ("Full edition", "about 735 GB: adds all of Project Gutenberg, Khan Academy, Wikisource and "
+    "full": ("Full edition", "about 736 GB: adds all of Project Gutenberg, Khan Academy, Wikisource and "
              "maps of Europe"),
 }
 

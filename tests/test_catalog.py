@@ -380,7 +380,9 @@ class Selection(unittest.TestCase):
                      "T2-292", "T2-293", "T3-167",
                      # 30 Nov 2026 (growing the library): the reason is in each row's notes
                      "T3-180", "T3-183", "T2-399", "T3-184", "T3-185", "T3-186",
-                     "T3-190", "T3-191", "T3-192", "T3-193", "T3-194", "T2-422", "T3-196"}
+                     "T3-190", "T3-191", "T3-192", "T3-193", "T3-194", "T2-422", "T3-196",
+                     # 2 Dec 2026 (batch 3): the Practical Action briefs, standard
+                     "T2-425"}
         self.assertNotIn("pocket", {r["bundle"] for r in rows if r["id"] in big_books})
         docs = [r["id"] for r in rows if not r["format"].startswith("zim") and r["bundle"] != "decision"
                 and r["id"] not in big_books]

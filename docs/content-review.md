@@ -148,6 +148,7 @@ Coverage notes: Temperate handbook (T2-073), FAO home gardens (T2-113), Peace Co
 | T2-358 Grafting fruit trees: the basic methods | Mississippi State University Extension, 2026 | 1 MB | pocket | fills a gap | Why graft, tools, collecting scion wood, rootstocks, whip and tongue, cleft and bark grafts, T-budding and its timing, why grafts fail. 8 pages. | |
 | T3-187 How plants work: a horticulture textbook (University of Minnesota) | University of Minnesota Libraries Publishing, 2022 | 38 MB | pocket | start here (also here) | How plants grow, their cells and tissues, flowers, fruit and seeds, grafting, water and light, soils, breeding, invasive plants. 579 pages. | |
 | T2-051 Gardening & Landscaping Q&A [community] | Stack Exchange, 2026-10-19 | 0.9 GB | standard | go deeper | Questions and answers on gardening and landscaping, written by members of the public. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 | T3-030 Gutenberg: farming and agriculture books | Project Gutenberg, 2026-11-13 | 3.4 GB | standard | go deeper (also here) | Old public-domain books on farming, gardening, keeping animals and forestry. Mostly before 1930: practical but dated. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
@@ -182,6 +183,7 @@ Coverage notes: FAO booklets: poultry (T2-110), small animals (T2-111), sheep an
 | T2-169 Raising carp in ponds (FAO) | Food and Agriculture Organization of the United Nations, 2010 (Technical Paper 554) | 1 MB | pocket | fills a gap | Pond water and its life, fish species, stocking, manuring and liming, feeding, harvesting and wintering, fish health. Our climate. 84 pages. | |
 | T2-175 Keeping sheep: getting started (AHDB) | Agriculture and Horticulture Development Board, 2019 | 4 MB | pocket | start here | Starting a flock, fencing, medicines, routine jobs, choosing rams and ewes, sick sheep, worms, lameness, feeding, lambing. 34 pages. | |
 | T2-176 Lambing and keeping lambs alive (AHDB) | Agriculture and Horticulture Development Board, 2020 | 3 MB | pocket | go deeper | When and why lambs die, abortion, the first hours of life, lambing snares, newborn and older lamb diseases, ewe problems. 28 pages. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 | T3-030 Gutenberg: farming and agriculture books | Project Gutenberg, 2026-11-13 | 3.4 GB | standard | go deeper (also here) | Old public-domain books on farming, gardening, keeping animals and forestry. Mostly before 1930: practical but dated. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
@@ -208,7 +210,9 @@ Coverage notes: Cooking from scratch: the Wikibooks Cookbook inside Wikibooks (T
 | T3-003 Wikibooks | Wikimedia projects, 2026-10-25 | 4.7 GB | core | fills a gap | Open textbooks and manuals, including a cookbook. | |
 | T2-052 Cooking Q&A (Seasoned Advice) [community] | Stack Exchange, 2026-10-19 | 0.2 GB | standard | go deeper | Questions and answers on cooking, written by members of the public. | |
 | T2-059 Homebrewing Q&A [community] | Stack Exchange, 2026-10-20 | 37 MB | standard | go deeper | Questions and answers on home brewing, written by members of the public. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
+| T3-197 Trades textbooks: water works, HVAC, building, machining, cooking (LibreTexts) | LibreTexts, 2026-01-16 | 0.5 GB | standard | go deeper (also here) | College courses for trades: water and wastewater operators, HVAC, building maintenance, blueprints, metal layout, motors, baking and meat cutting. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
 **Missing / to add:**
@@ -277,6 +281,8 @@ Coverage notes: CD3WD also has Peace Corps hand-dug wells and wind pumps. Metric
 | T2-180 Hydraulic ram pump: lifting stream water with no fuel (Practical Action) | Practical Action, 2010 | 0 MB | pocket | go deeper (also here) | How a ram pump uses a stream's own flow to push water uphill, what site it needs, sizing, building and upkeep. 7 pages. | |
 | T2-365 Every kind of toilet and sewage system, compared (Eawag) | Eawag, 2nd ed. 2014 | 9 MB | pocket | go deeper | Nine sanitation system templates and 57 technology sheets: toilets, pits, septic tanks, sewers, ponds, wetlands, composting, biogas, reuse. 180 pages. | |
 | T2-386 Groundwater: how water moves underground (USGS) | US Geological Survey, revised 2004 | 14 MB | pocket | fills a gap (also here) | Aquifers, porosity, groundwater flow, cones of depression, aquifer tests, well construction and design, water quality, pollution, saltwater. 91 pages. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
+| T3-197 Trades textbooks: water works, HVAC, building, machining, cooking (LibreTexts) | LibreTexts, 2026-01-16 | 0.5 GB | standard | go deeper | College courses for trades: water and wastewater operators, HVAC, building maintenance, blueprints, metal layout, motors, baking and meat cutting. | |
 
 **Missing / to add:**
 
@@ -315,6 +321,7 @@ Coverage notes: Primary: MCF In case of crisis or war (T2-146, core, June 2026):
 | T2-415 The Sphere Handbook: minimum standards after a disaster, in full | Sphere Association, Fourth edition, 2018 | 6 MB | pocket | go deeper | Humanitarian Charter, protection, core standard, minimum standards for water and sanitation, food and nutrition, shelter, health. 458 pages. | |
 | T2-416 Repairing your home after a flood (FEMA and American Red Cross) | FEMA / Ready.gov, 1990s printing (PDF of 1997);  | 1 MB | pocket | fills a gap | Drying out, cleaning, mould, repairs after a flood. Do not reuse flooded sockets or switches: have them replaced. 56 pages. | |
 | T2-010 Ready.gov | FEMA / Ready.gov, 2026-10-14 | 2.1 GB | standard | go deeper | US government advice on preparing for disasters: plans, emergency kits and hazards. Written for the US. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 
 **Missing / to add:**
 
@@ -338,6 +345,7 @@ Coverage notes: Solar electricity and batteries: Cabin Solar guide (T2-143, core
 | T2-014 energypedia [encyclopedias] | energypedia, 2026-06-20 | 0.8 GB | core | go deeper | A practical wiki on renewable energy: solar, biogas, hydro and cooking stoves. | |
 | T2-060 Sustainable Living Q&A [community] | Stack Exchange, 2026-10-20 | 28 MB | standard | go deeper | Questions and answers on sustainable living, written by members of the public. | |
 | T2-093 Low-tech Magazine (solar-powered edition) [community] | Low-tech Magazine, 2025-01 | 0.7 GB | standard | go deeper | About 1,470 articles by Kris De Decker on low-tech energy, heating, old technologies and off-grid power. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 
 **Missing / to add:**
 
@@ -385,7 +393,9 @@ Coverage notes: Army Carpentry (T2-101), Concrete and Masonry (T2-102), Wood Han
 | T2-188 Repairing wooden and metal windows (Irish government guide) | Department of Housing, Local Government and Heritage, 2007 (ISBN 0-7557-7538-4) | 1 MB | pocket | go deeper | Paint, putty, glass, fittings, draughts, timber sash and casement repairs, metal windows, a checklist of common faults. 54 pages. | |
 | T2-404 Building with earth: soil blocks, mud plasters and clay (Practical Action) | Practical Action, 2007; 2009; 2008 | 5 MB | pocket | fills a gap | Making stabilised soil blocks, mud plasters and renders, and clay as a binder: three technical briefs. | |
 | T2-050 Home Improvement Q&A [community] | Stack Exchange, 2026-10-19 | 2.1 GB | standard | go deeper | Questions and answers on home improvement, written by members of the public. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
+| T3-197 Trades textbooks: water works, HVAC, building, machining, cooking (LibreTexts) | LibreTexts, 2026-01-16 | 0.5 GB | standard | go deeper (also here) | College courses for trades: water and wastewater operators, HVAC, building maintenance, blueprints, metal layout, motors, baking and meat cutting. | |
 | T2-016 US Army publications library | US Army Publishing Directorate, 2024-12-06 | 8.2 GB | full | go deeper (also here) | The full US Army library (2024): field manuals on survival, water, building, vehicles and medicine, but mostly forms and military doctrine. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
@@ -405,7 +415,9 @@ Coverage notes: Machining: US Army TC 9-524 Fundamentals of Machine Tools (T2-13
 | T2-367 Hand tools, power tools and measuring tools, and how to use them (US Navy) | US Navy, Naval Education and Training Command, 1992, errata 1993 | 19 MB | pocket | start here | Measuring tools (rules, calipers, micrometers, gauges, levels, squares), pliers, vises, hammers, wrenches, chisels, files, saws, planes. 368 pages. | |
 | T2-374 Casting iron in a small foundry (Practical Action) | Practical Action, 1975 | 1 MB | pocket | fills a gap | Crucible and cupolette furnaces, charging and melting, pouring, safety, cleaning castings, sand moulding in boxes, green sand, cores. 15 pages. | |
 | T2-092 WikiCiv: the wiki manual for building civilization from scratch [community] | WikiCiv, 2025-11 | 5 MB | standard | go deeper | A community wiki, authors unknown: metals, lime, cement, glass, kilns, charcoal, batteries, knots, farming, food preservation. 400 pages. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
+| T3-197 Trades textbooks: water works, HVAC, building, machining, cooking (LibreTexts) | LibreTexts, 2026-01-16 | 0.5 GB | standard | go deeper (also here) | College courses for trades: water and wastewater operators, HVAC, building maintenance, blueprints, metal layout, motors, baking and meat cutting. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
 **Missing / to add:**
@@ -463,6 +475,7 @@ Coverage notes: Checked 21 Nov 2026 by reading inside the ZIMs. Soap: VITA Home 
 | T2-185 Making lime mortar from quicklime on site (Historic Environment Scotland) | Historic Environment Scotland, 2nd edition, February 2016 | 5 MB | pocket | fills a gap (also here) | Making mortar straight from quicklime, sand and water, with no bought mortar: what happens, how to mix, safety. 8 pages. | |
 | T2-380 Making paper by hand (Practical Action) | Practical Action, 2013 | 1 MB | pocket | fills a gap | Straw, rags and waste paper, pulping, sheet forming, pressing, drying. Caustic soda and bleach burn: wear gloves and goggles. 13 pages. | |
 | T2-381 Making candles (Practical Action) | Practical Action, 2008 | 0 MB | pocket | fills a gap | How a candle works, paraffin, stearine, beeswax and plant waxes, wicks, dyes, heating wax safely, dipping, pouring, moulding. 10 pages. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 | T3-014 Chemistry LibreTexts | LibreTexts, 2025-01-16 | 2.2 GB | standard | go deeper (also here) | Chemistry textbooks. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
@@ -490,6 +503,7 @@ Coverage notes: Lessons in Electric Circuits, 6 volumes (T3-050..055, CC BY). Ar
 | T2-240 Programming small electronics with MicroPython (Raspberry Pi) | Raspberry Pi Ltd and the Raspberry Pi Foundation, June 2024 (2nd edition; Januar | 62 MB | core | go deeper (also here) | Programming a small microcontroller board: lights, buttons, sensors, motors and displays, with MicroPython. 193 pages. | |
 | T2-056 Electronics Q&A [community] | Stack Exchange, 2026-10-19 | 4.3 GB | standard | go deeper | Questions and answers on electronics, written by members of the public. | |
 | T3-017 Engineering LibreTexts | LibreTexts, 2025-01-16 | 0.7 GB | standard | go deeper (also here) | Engineering textbooks. | |
+| T3-197 Trades textbooks: water works, HVAC, building, machining, cooking (LibreTexts) | LibreTexts, 2026-01-16 | 0.5 GB | standard | go deeper (also here) | College courses for trades: water and wastewater operators, HVAC, building maintenance, blueprints, metal layout, motors, baking and meat cutting. | |
 | T2-016 US Army publications library | US Army Publishing Directorate, 2024-12-06 | 8.2 GB | full | go deeper (also here) | The full US Army library (2024): field manuals on survival, water, building, vehicles and medicine, but mostly forms and military doctrine. | |
 
 **Missing / to add:**
@@ -550,8 +564,10 @@ Coverage notes: 23 Nov 2026 (review with the owner): added US Navy Basic Machine
 | T2-370 Reading and sketching technical drawings (US Navy) | US Navy, Naval Education and Training Command, 1994, errata 1998 | 6 MB | pocket | fills a gap | Lines and title blocks, sketching, projections and views, machine, piping and electrical drawings, buildings, sheet-metal patterns. 200 pages. | |
 | T2-373 Hydraulics and pneumatics: pumps, valves, cylinders (US Navy) | US Navy, Naval Education and Training Command, 1990, errata 1999 | 4 MB | pocket | go deeper | Fluid physics, hydraulic fluids, pumps, lines and fittings, valves, seals, gauges, filters, accumulators, actuators, pneumatics. 248 pages. | |
 | T2-384 Building small wooden boats: V-bottom designs (FAO) | Food and Agriculture Organization of the United Nations, Rev. 2 | 3 MB | pocket | fills a gap | Four wooden fishing boats of 5.2 to 8.5 m: frames, scantlings, planked and plywood building step by step, oars, mast, sail, rudder. 73 pages. | |
+| T2-425 Small-scale technology: Practical Action's technical briefs | Practical Action, Briefs from 1975 to 2015; the  | 0.3 GB | standard | go deeper (also here) | How-to briefs for small workshops and farms: food processing, energy, building, water, crafts, transport. Mostly for warm countries. 4,348 pages. | |
 | T3-017 Engineering LibreTexts | LibreTexts, 2025-01-16 | 0.7 GB | standard | go deeper | Engineering textbooks. | |
 | T3-031 Gutenberg: technology and crafts books | Project Gutenberg, 2026-11-13 | 9.6 GB | standard | go deeper (also here) | Old books on technology, engineering, building, crafts and home economics. | |
+| T3-197 Trades textbooks: water works, HVAC, building, machining, cooking (LibreTexts) | LibreTexts, 2026-01-16 | 0.5 GB | standard | go deeper (also here) | College courses for trades: water and wastewater operators, HVAC, building maintenance, blueprints, metal layout, motors, baking and meat cutting. | |
 | T2-016 US Army publications library | US Army Publishing Directorate, 2024-12-06 | 8.2 GB | full | go deeper | The full US Army library (2024): field manuals on survival, water, building, vehicles and medicine, but mostly forms and military doctrine. | |
 | T3-036 Gutenberg: all books | Project Gutenberg, 2025-11-25 | 221.3 GB | full | go deeper (also here) |  | |
 
@@ -792,6 +808,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T3-192 World regional geography: the regions of the world and their peoples | University of Mary Washington, No edition printed (PDF of Sep | 56 MB | core | start here | Europe, Russia, the Americas, sub-Saharan Africa, North Africa and Southwest Asia, South, East and Southeast Asia, Oceania, glossary. 224 pages. | |
 | T3-007 CIA World Factbook (2020) [encyclopedias] | CIA World Factbook, 2026-02-06 | 0.4 GB | standard | go deeper (also here) | Facts about the world's countries, from the 2020 edition, the last one made. | |
 | T3-102 Social science textbooks: psychology, sociology, geography, politics (LibreTexts) | LibreTexts, 2025-01-16 | 2.0 GB | standard | go deeper (also here) | University textbooks: psychology, sociology, anthropology, human geography, political science, economics, communication, conflict. | |
+| T3-198 Gutenberg: travel, folklore, customs, games and sport | Project Gutenberg, 2026-11-13 | 6.3 GB | standard | go deeper | Old books (mostly before 1930) on exploration, folklore and myths, customs, games and sport. Some carry the prejudices of their time. | |
 
 **Missing / to add:**
 
@@ -820,6 +837,8 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T2-254 Human rights for children: activities (Council of Europe, Compasito) | Council of Europe, 3rd edition, updated 2023 (PDF | 23 MB | core | go deeper | Games and activities that teach children aged 5 to 13 about rights, fairness, respect and getting along. 360 pages. | |
 | T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-103 Introduction to political science (OpenStax) | OpenStax, 1st edition (PDF of April 2026 | 78 MB | core | start here | How politics and government work: states, constitutions, democracy and other systems, elections, parties, rights, international relations. 643 pages. | |
+| T3-200 Gutenberg: government and political ideas | Project Gutenberg, 2026-11-13 | 0.5 GB | core | go deeper | Classic books on government: Plato's Republic, Machiavelli, Hobbes, Rousseau, Mill's On Liberty, the Federalist, Tocqueville, Robert's Rules of Order. | |
+| T3-201 Gutenberg: law | Project Gutenberg, 2026-11-13 | 0.2 GB | core | go deeper | Classic law texts: Hammurabi's code, Justinian's Institutes, Magna Carta, Blackstone, Holmes's Common Law, the Nuremberg trial records. | |
 | T3-102 Social science textbooks: psychology, sociology, geography, politics (LibreTexts) | LibreTexts, 2025-01-16 | 2.0 GB | standard | go deeper (also here) | University textbooks: psychology, sociology, anthropology, human geography, political science, economics, communication, conflict. | |
 
 **Missing / to add:**
@@ -848,6 +867,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T3-106 Entrepreneurship (OpenStax) | OpenStax, 1st edition (PDF of April 2026 | 0.1 GB | core | go deeper | Starting and growing an enterprise: ideas, opportunities, business models, planning, money, marketing, and the law. 631 pages. | |
 | T3-102 Social science textbooks: psychology, sociology, geography, politics (LibreTexts) | LibreTexts, 2025-01-16 | 2.0 GB | standard | go deeper (also here) | University textbooks: psychology, sociology, anthropology, human geography, political science, economics, communication, conflict. | |
 | T3-107 Business textbooks (LibreTexts) | LibreTexts, 2026-01-16 | 0.8 GB | standard | go deeper | University textbooks on business: management, accounting, marketing, finance, law and ethics. | |
+| T3-199 Gutenberg: economics and society | Project Gutenberg, 2026-11-13 | 4.1 GB | standard | go deeper | Old books on economics, work, family and reform: Adam Smith, Malthus, Mill, Wollstonecraft, Marx. Some carry the prejudices of their time. | |
 
 **Missing / to add:**
 
@@ -894,6 +914,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T3-184 The Sikh religion and its scriptures (Macauliffe, 1909) | Public-domain books, read from library scans, Oxford, Clarendon Press, 1909 | 0.1 GB | core | fills a gap | Lives of the ten Gurus with translations from the Granth Sahib and the other Sikh writings, in six volumes. | |
 | T3-100 Humanities textbooks: history, philosophy, religions (LibreTexts) | LibreTexts, 2026-07-03 | 4.4 GB | standard | go deeper (also here) | University textbooks in the humanities: history, philosophy, logic, religious studies, world religions, mythology, art and literature. | |
 | T3-121 Gutenberg: philosophy and religion books | Project Gutenberg, 2026-11-13 | 5.4 GB | standard | go deeper | Thousands of free classic books on philosophy, psychology and religion, including scriptures and their translations. | |
+| T3-198 Gutenberg: travel, folklore, customs, games and sport | Project Gutenberg, 2026-11-13 | 6.3 GB | standard | go deeper (also here) | Old books (mostly before 1930) on exploration, folklore and myths, customs, games and sport. Some carry the prejudices of their time. | |
 | T3-005 Wikisource | Wikimedia projects, 2026-09-08 | 8.6 GB | full | go deeper (also here) | A library of original texts: historical documents and literature. | |
 
 **Missing / to add:**
@@ -913,6 +934,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T3-124 Anthropology: peoples and cultures (OpenStax) | OpenStax, PDF of April 2026 | 0.1 GB | core | start here | Human origins and the variety of human cultures: language, kinship, food, beliefs, art, work and change. 627 pages. | |
 | T3-125 Human development from birth to old age (OpenStax) | OpenStax, PDF of April 2026 | 75 MB | core | go deeper | How people grow and change through life: infancy, childhood, adolescence, adulthood, old age and death. 961 pages. | |
 | T3-102 Social science textbooks: psychology, sociology, geography, politics (LibreTexts) | LibreTexts, 2025-01-16 | 2.0 GB | standard | go deeper | University textbooks: psychology, sociology, anthropology, human geography, political science, economics, communication, conflict. | |
+| T3-199 Gutenberg: economics and society | Project Gutenberg, 2026-11-13 | 4.1 GB | standard | go deeper (also here) | Old books on economics, work, family and reform: Adam Smith, Malthus, Mill, Wollstonecraft, Marx. Some carry the prejudices of their time. | |
 
 **Missing / to add:**
 
@@ -937,6 +959,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T2-276 The co-operative principles explained (International Co-operative Alliance) | International Co-operative Alliance, 2015 | 1 MB | pocket | go deeper | The seven principles that define a co-operative, explained one by one: membership, democratic control, money, independence, education. 120 pages. | |
 | T2-277 Organising a whole community: mapping needs and acting together (Peace Corps) | US Peace Corps, Information Collection & Exchange, September 2025 (M0127) | 14 MB | pocket | go deeper | Ways for a whole community to map its resources, see its needs, agree priorities and plan action together. 132 pages. | |
 | T2-254 Human rights for children: activities (Council of Europe, Compasito) | Council of Europe, 3rd edition, updated 2023 (PDF | 23 MB | core | go deeper (also here) | Games and activities that teach children aged 5 to 13 about rights, fairness, respect and getting along. 360 pages. | |
+| T3-200 Gutenberg: government and political ideas | Project Gutenberg, 2026-11-13 | 0.5 GB | core | go deeper (also here) | Classic books on government: Plato's Republic, Machiavelli, Hobbes, Rousseau, Mill's On Liberty, the Federalist, Tocqueville, Robert's Rules of Order. | |
 | T3-102 Social science textbooks: psychology, sociology, geography, politics (LibreTexts) | LibreTexts, 2025-01-16 | 2.0 GB | standard | go deeper (also here) | University textbooks: psychology, sociology, anthropology, human geography, political science, economics, communication, conflict. | |
 
 **Missing / to add:**
@@ -1371,5 +1394,6 @@ Coverage notes: Topic created 24 Nov 2026 when the owner split Arts, music and p
 | T3-173 Playable explanations: trust, cooperation, anxiety (Nicky Case) [courses] | Nicky Case, 2026-11 | 1.9 GB | standard | go deeper | Small games that explain big ideas: why people trust or cheat, how segregation grows, how anxiety works. Public domain. | |
 | T3-175 Chess Q&A [community] [community] | Stack Exchange, 2026-10 | 82 MB | standard | go deeper | Questions and answers on chess rules, openings and play, written by members of the public. | |
 | T3-176 Board and card games Q&A [community] [community] | Stack Exchange, 2026-10 | 0.1 GB | standard | go deeper | Questions and answers on the rules of board and card games, written by members of the public. | |
+| T3-198 Gutenberg: travel, folklore, customs, games and sport | Project Gutenberg, 2026-11-13 | 6.3 GB | standard | go deeper (also here) | Old books (mostly before 1930) on exploration, folklore and myths, customs, games and sport. Some carry the prejudices of their time. | |
 
 **Missing / to add:**
