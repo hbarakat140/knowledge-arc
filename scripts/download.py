@@ -478,6 +478,13 @@ def check_md5(url, target):
 
 HESPERIAN_LINK = 'href="(https://hesperian\\.org/wp-content/uploads/pdf/{p}/{p}_[A-Za-z0-9_]+\\.pdf)"'
 
+# Files Hesperian's page links to that its server does not have (HTTP 404,
+# no Internet Archive capture; checked 3 Dec 2026). Both are only lists of
+# addresses ("Other resources from Hesperian", "Where to get more
+# information"), so the books are complete without them; the catalog's file
+# counts leave them out.
+HESPERIAN_GONE = {"en_midw_2026_bm.pdf", "en_hcwd_2026_bm.pdf"}
+
 
 def hesperian_urls(row, timeout=TIMEOUT):
     """The chapter PDFs a Hesperian book's page lists, checked against the
@@ -488,6 +495,7 @@ def hesperian_urls(row, timeout=TIMEOUT):
     except urllib.error.URLError as e:
         raise Failed(f"could not read {row['source_url']}: {e}")
     urls = sorted(set(re.findall(HESPERIAN_LINK.format(p=re.escape(prefix)), page, re.IGNORECASE)))
+    urls = [u for u in urls if u.rsplit("/", 1)[1].lower() not in HESPERIAN_GONE]
     want = cl.file_count(row)
     if len(urls) != want:
         raise Failed(f"page lists {len(urls)} files for {prefix}, catalog expects {want} "

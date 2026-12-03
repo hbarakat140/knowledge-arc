@@ -81,14 +81,35 @@ def html_text(path):
     return " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", raw)).split())
 
 
-def build(out, pages, files, title, description, date, guide_page=None, part_page=None):
+MACHINE = " (text read by machine)"   # ends the title of a page whose text came from OCR
+
+
+def sha256(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def build(out, pages, files, title, description, date, guide_page=None, part_page=None,
+          ocr=None, notes=None):
     """Write the ZIM to `out`.
     pages: {zim path: (title, html)}; "index.html" is the main page.
     files: [(zim path, source file, title)].
-    guide_page(title, pdf_name, text) -> html: for each PDF, a small page at
+    guide_page(title, pdf_name, text, machine) -> html: for each PDF, a small page at
     <pdf path>.html that links to it and carries its text in the search index,
     so a search result is a readable page (kiwix shows snippets from the stored
-    item, and a PDF's bytes are not readable). Returns the number of entries."""
+    item, and a PDF's bytes are not readable).
+    ocr: {zim path: {"sha256", "pages": {n: text}}}, scanned pages read by
+    machine (catalog/ocr): used for pages with no text of their own, if the
+    file's sha-256 matches. notes: a list that gets a line for each PDF with
+    no searchable text and each file whose machine-read text no longer
+    matches. Returns the number of entries."""
+    ocr = ocr or {}
+    notes = notes if notes is not None else []
+    no_text, changed = [], []
     from libzim.writer import Creator, FileProvider, Hint, IndexData, Item, StringProvider
 
     class Index(IndexData):
@@ -161,6 +182,18 @@ def build(out, pages, files, title, description, date, guide_page=None, part_pag
             self.path, self.src, self.title = path, Path(src), title
             self.mime = MIMETYPES.get(self.src.suffix.lower(), "application/octet-stream")
             self.pages = pdf_pages(self.src) if self.mime == "application/pdf" else []
+            self.machine = set()   # page numbers whose text was read by machine
+            read = ocr.get(path) if self.mime == "application/pdf" else None
+            if read and sha256(self.src) != read["sha256"]:
+                changed.append(path)
+            elif read:
+                for n, text in sorted(read["pages"].items()):
+                    self.pages += [""] * (n - len(self.pages))
+                    if len(self.pages[n - 1]) < PAGE_TEXT_MIN:   # the PDF's own text wins
+                        self.pages[n - 1] = text
+                        self.machine.add(n)
+            if self.mime == "application/pdf" and not any(len(t) >= PAGE_TEXT_MIN for t in self.pages):
+                no_text.append(path)
             self.text = " ".join(self.pages)
             self.book = self.mime == "text/html"   # a book saved as one HTML page: searched itself
 
@@ -213,15 +246,25 @@ def build(out, pages, files, title, description, date, guide_page=None, part_pag
                 # only its title and opening, so a search lists the guide once,
                 # through its best pages, and its name still finds it.
                 index_text = " ".join(item.text.split()[:120]) if parts else item.text
-                c.add_item(GuidePage(path + ".html", file_title, guide_page(file_title, name, item.text), index_text))
+                c.add_item(GuidePage(path + ".html", file_title,
+                                     guide_page(file_title, name, item.text, bool(item.machine)), index_text))
                 guides += 1
                 for n, text in parts:
-                    c.add_item(PagePart(f"{path}.p{n}.html", f"{file_title}, page {n}",
-                                        part_page(file_title, name, n, text), text))
+                    machine = n in item.machine
+                    c.add_item(PagePart(f"{path}.p{n}.html", f"{file_title}, page {n}" + (MACHINE if machine else ""),
+                                        part_page(file_title, name, n, text, machine), text))
                     guides += 1
     os.replace(tmp, out)
     # libzim (on Windows at least) leaves its working index files next to the
     # .part file; they must not land on the drive.
     for left in out.parent.glob(glob.escape(tmp.name) + "_*"):
         shutil.rmtree(left, ignore_errors=True) if left.is_dir() else left.unlink(missing_ok=True)
+
+    def some(paths):
+        return ", ".join(sorted(paths)[:12]) + (" ..." if len(paths) > 12 else "")
+    if changed:
+        notes.append(f"{len(changed)} guide(s) changed since their scanned pages were read by machine, so those "
+                     f"pages are not searchable (read them again with scripts/ocr_scans.py): {some(changed)}")
+    if no_text:
+        notes.append(f"{len(no_text)} guide(s) have no searchable text (scanned, or unreadable): {some(no_text)}")
     return len(pages) + len(files) + guides

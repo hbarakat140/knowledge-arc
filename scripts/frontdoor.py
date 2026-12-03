@@ -1633,8 +1633,9 @@ SERVED_SEARCH_SCRIPT = r"""
           continue;
         }
         var w = D.where[decodeURIComponent(part[1]) + ".html"] || "";
-        item(guides.list, it.title.replace(/, page \d+$/, ""), arcPrefix + part[1] + "#page=" + part[2], snippet(it.desc),
-             "Guide · page " + part[2] + (w ? " · " + w : ""));
+        var machine = / \(text read by machine\)$/.test(it.title);
+        item(guides.list, it.title.replace(/, page \d+( \(text read by machine\))?$/, ""), arcPrefix + part[1] + "#page=" + part[2], snippet(it.desc),
+             "Guide · page " + part[2] + (machine ? " · text read by machine" : "") + (w ? " · " + w : ""));
         var li = guides.list.lastChild, also = el("div", "where", "");
         li.appendChild(also);
         shownGuide[part[1]] = { pages: [part[2]], also: also, linked: true };
@@ -2144,29 +2145,36 @@ def build_served(drive, placed, all_ids, arc_zim, version_line="", folder=FRONTD
     return pages, sorted(t for t in site.linked if t not in site.pages)
 
 
-def guide_part_page(title, pdf_name, n, text):
+MACHINE_NOTE = ("<b>Text read by machine</b> from a scanned page, so it may have mistakes. "
+                "The PDF shows the real page.")
+
+
+def guide_part_page(title, pdf_name, n, text, machine=False):
     """Served mode: one page of a guide, as a search result opens it in the
     Kiwix app or reader (the arc's search page links straight to the PDF at
     that page): the guide's name, the page number, a button to open the guide
-    there, and that page's text."""
+    there, and that page's text (machine: read from a scan by OCR, said so)."""
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<title>{esc(title)}, page {n} · Knowledge Arc</title>\n<style>\n{CSS}</style>\n</head>\n<body>\n'
             '<nav class="crumbs"><a href="/">Home</a></nav>\n'
             f'<h1>{esc(title)}</h1>\n<p><b>Page {n}</b></p>\n'
             f'<p><a class="chip" href="{quote(pdf_name)}#page={n}">Open the guide at page {n} (PDF)</a></p>\n'
-            f'<p class="small">{esc(text[:3000])}</p>\n</body>\n</html>\n')
+            + (f'<p class="small">{MACHINE_NOTE}</p>\n' if machine else '')
+            + f'<p class="small">{esc(text[:3000])}</p>\n</body>\n</html>\n')
 
 
-def guide_page(title, pdf_name, text):
+def guide_page(title, pdf_name, text, machine=False):
     """Served mode: the readable page a search result opens for a guide (PDF):
-    its name, a button to open it, and the start of its text."""
+    its name, a button to open it, and the start of its text (machine: some
+    of its pages were read from scans by OCR, said so)."""
     excerpt = " ".join(text.split()[:120])
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<title>{esc(title)} · Knowledge Arc</title>\n<style>\n{CSS}</style>\n</head>\n<body>\n'
             '<nav class="crumbs"><a href="/">Home</a></nav>\n'
             f'<h1>{esc(title)}</h1>\n<p><a class="chip" href="{quote(pdf_name)}">Open the guide (PDF)</a></p>\n'
+            + (f'<p class="small">{MACHINE_NOTE}</p>\n' if machine and excerpt else '')
             + (f'<p class="small">How it begins: {esc(excerpt)}…</p>\n' if excerpt else '')
             + '</body>\n</html>\n')
 

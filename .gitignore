@@ -8,6 +8,7 @@
 /drive/
 /cache/
 /.venv-build/
+/.venv-ocr/
 *.part
 *.tmp
 

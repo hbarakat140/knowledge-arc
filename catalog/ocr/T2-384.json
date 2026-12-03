@@ -1,0 +1,382 @@
+{
+ "id": "T2-384",
+ "read": "2026-12-03",
+ "engine": "RapidOCR 3.10.0 (default detection, PP-OCRv5 English recognition, mobile), onnxruntime 1.32.0, pages rendered at 200 dpi",
+ "check": "lines under 0.75 confidence dropped; a page is kept with at least 80 characters, mean confidence 0.85 and 70% real English words",
+ "files": {
+  "arc/guides/making/fishing-boat-designs-v-bottom_fao.pdf": {
+   "sha256": "889357c66f6aa9fe2ea360e6b5447dda0719900f731c91f44279101971b4f911",
+   "pages": {
+    "1": "ISSN 0429-9345 FAO FISHERIES TECHNICAL PAPER 134 Fishing boat designs: 2 Rev. 2 V-bottom boats of planked plywood construction",
+    "2": "Fishing boat designs: 2 V-bottom boats of planked plywood construction by yvind Gulbrandsen Grimstad Norway FOOD AND AGRICULTURE ORGANIZATION OF THE UNITED NATIONS Rome, 2004 FAO FISHERIES TECHNICAL PAPER 134 Rev. 2",
+    "3": "The designations employed and the presentation of material in this information product do not imply the expression of any opinion whatsoever on the part of the Food and Agriculture Organization of the United Nations concerning the legal or development status of any country, territory, city or area dr of its authorities, or concerning the delimitation of its frontiers or boundaries. ISBN 92-5-1052C1-8 All rights reserved. Reproduction and dissemination of material in this information product for educational or other non-commercial purposes are authorized without any prior written permission from the copyright holders provided the source is fully acknowledged. Reproduction of material in this information product for resale or other commercial purposes is prohibited without written permission of the copyright holders. Applications for such permission should be addressed to: Chief Publishing Management Service Information Division FAO Viale delle Terme di Caracalla, O010o Rome, Italy or by e-mail to: copyright@fao.org © FAO 2004",
+    "4": "iii PREPARATION OF THIS DOCUMENT The first edition of V-bottom boats (FAO Fisheries Technical Paper 134 - Fishing boat design: which was published in 1997. It follows an exhaustive study by the author in collaboration with research institutions and engineers on structural timber design applied to wooden boat construction. The designs included are appropriate for inshore and coastal fisheries and timber. Distribution: FAO Regional and Subregional Offices Selected Naval Architects and Boatbuilders",
+    "5": "Gulbrandsen, . Fishing boat designs: 2. V-bottom boats of planked and plywood construction. ABSTRACT Timber remains the most common material for the construction of boats under most developed countries and some developing countries but, in Africa, Asia and the Pacific, probably more than 90 percent of small fishing vessels are built of wood. The cost advantage of timber versus other materials is still sufficient to ensure that it will remain the dominant boatbuilding material for a long time to come in developing countries. However, unrestricted or illicit access to forest resources and the introduction of rational forestry management policies have caused and will continue to cause a scarcity of the sections of timbers traditionally favoured by boatbuilders. The resultant scarcity and high cost of rather that vessel quality has deteriorated through the use of inferior timber and inadequate design strength. This updated and completely revised publication supersedes Revision 1 of FAO Fisheries Technical Paper 134 published in 1997. It follows an exhaustive study on structural timber design applied to wooden boat construction. The publication comprehensive material specifications and lists, and provides detailed instructions for their construction, both planked and of plywood. The designs are appropriate for inshore and coastal fisheries and emphasis has been placed on relative ease of construction and minimum wastage of timber.",
+    "6": "INTRODUCTION DESIGNS Boats in this publication 5.2 mboat 6.3 m boat 7.4mboat 8.5 mboat FRAMES Frame dimensions Drawing frames in full size Modifying the beam SCANTLINGS PLANKED CONSTRUCTION Materials Transom Frames Stem Building jig Fixing frames to building jig Fairing for hog Hog Bevelling of sides Cutout for chine Bolting of chine Bevelling of chine and hog Intermediate frames and side planking Bottom battens and keel Bottom battens and planking Caulking planking - rubbing strips Marking the waterline Rail Outboard engine well Floorboards Page 1 3 4 5 6 7 8 13 15 17 18 22 25 28 30 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47",
+    "7": "PLYWOOD CONSTRUCTION Plywood boats - Selection of materials Plywood boats - Timber Plywood boats - Materials Frames Laminated stem Scarfing battens and hog Scarfing plywood Hog and chine Side and bottom Rail, deck and floorboards EQUIPMENT Mooring bitt and fairlead Oars and mast Sailling rudder Emergency sail Crew shelter Page 48 50 51 52 54 55 56 57 58 59 60 61 62 63 64",
+    "8": "INTRODUCTION The first FAO publication on V-bottom boats was issued in 1 974. The purpose was to present a series of The main features of the design are: Construction of planks or plywood on the same building jig and with the same construction procedure. ii Utilizing local timber of standard commercial sizes. iii Shape of the boat given by a few main frames. iv Planking done with boards of uniform width to simplify building and reduce wastage. V Hull shape well adapted to economical, low powered engines. This new issue of the V-bottom boat publication maintains the basic principles of the first issue as outlined above. However, more than 20 years' development in the field of boatbuilding in developing countries has shown the need for a change in several aspects and with a greater emphasis on the use of illustrations rather than words. Construction methods Plywood has maintained its role as a material well adapted to use in small scale boatbuilding. Because of the sheet construction, it is relatively easy for carpenters without boatbuilding skills to achieve a watertight boat. For boats that are frequently hauled out on the beach, plywood gives a light boat without planking seams that open when the timber dries out. The service life of a plywood boat is determined by the quality of the plywood and dry timber is required to obtain a good glue bond. Traditional boat construction with nails and bolts has the advantage of being able to use cheaper local timber and often timber of better rot resistance than the low grade interior veneers used in plywood. Traditional construction, where each plank has to be sawn and planed to the correct shape, requires great skill to obtain a watertight and strong boat. There is a need to simplify the construction method as much as possible to bring it within the reach of people with little boatbuilding experience. In this new issue of the V-bottom boat publication, only the V-version with the bottom planked transversely or cross planked has been maintained. A longitudinal planked bottom requires closely spaced transverse frames. In temperate climates, oak has been used traditionaly for steamed frames together with copper fastenings. Most of the tropical hard woods do not steambend well and imported copper fastenings are expensive. Bolted frames for small V-bottom boats are expensive and time consuming to make and they clutter up the interior of the boat. In the construction of small flatbottom boats, the cross planked bottom is widely accepted as the simplest way to build a boat and it is a method used by boatbuilders in countries as wide apart as Bangladesh and the UsA. The cross planked V-bottom boat is little known outside the UsA and Australia, but it has the same advantages as cross planking in a flatbottom boat: the reduction in the number of transverse bottom frames. The bottom planking carries the load to the sides and the keel. The bottom framing can be longitudinal, mainly serving to hold the planks together to avoid leaks. This longitudinal bottom framing is similar to the system used in plywood boats which permits the same main frame system to be used whether the boats are built of planks or plywood, as shown in this publication. Longitudinal planks on the side demand intermediate frames but these can be simply boited to the chine and do not require much bevelling for the planking. Types of boats The previous issue had V-bottom designs of typical \"Western\" proportions with a rather wide beam in relation to the length. In most developing countries fishermen prefer long and slender, canoeshaped boats and for very good reasons. The longer boats will give a better speed with a small engine than a short, fat boat. A certain beam is required for a satisfactary stability. For open boats a",
+    "9": "2 INTRODUCTION (cont) waterline beam of around 1.5 m (5 ft) will ensure sufficient stability. The boats in this publication maintain this waterline beam with an over all beam of 1.9 m (6 ft). The advantage of the longer boats in terms of speed is clearly demonstrated in that the 8.5 m boat will achieve 7 knots versus 5.5 knots for the 5.2 m boat using the same 8 Hp engine. Because of the sharp bow, the longer hulls have very low resistance in waves. Engine installation The cost of operating a small fishing boat is to a far greater extent influenced by the choice of engine type and power than by the construction material in the boat. It is known that for the same power, diesel engines consume only half the fuel of the outboard engine. The previous publication therefore the cost of these engines, in spite of all their advantages, has effectively excluded them from use by fishermen in developing countries. Here the market for boat engines below 15 Hp is dominated by reduction/reverse gear. This latter type of engine is now the dominant small boat engine in Indonesia, without reduction to the propeller which means a fairly small propeller tuming at the same rpm as the is fitted with a \"long tail\" and sits on the stern of the boat like an outboard motor with the shaft extending down into the water aft of the boat. Lifting the propeller out of the water acts as a neutral position in a gearbox. In condition with waves there is the disadvantage that the propeller operates near the surface of the water. To overcome some of these disadvantages, the FAO/SIDA \"Bay of Bengal Programme\" developed a new installation suitable for beachlanding craft on the East Coast of India. The engine is installed inside the boat and is mounted together with the propeller shaft in such a way that the whole unit can be tilted and the propeller and rudder lifted out of the water. A rubber bellow ensures watertightness between the pivoting sterntube and the hull. There is a belt drive between the engine and the propeller shaft giving a 2: 1 reduction and thereby a larger and more efficient propeller. As for the long tail, there is a \"neutral\" posltion when the propeller is lifted out of the water. This is also required for beachlanding and convenient for clearing fishing nets entangled in the propeller. The 9 Hp engine utilized is the horizontal cylinder, watercooled diesel engine widely used for pumping water, generating sets and small tractors. It is produced in large series and therefore at a fraction of the cost of the specially built small marine diesel engine. in 1996 this engine with the complete liftable propeller Installation cost us$ 1 150 which was less than the Imported 8 Hp kerosene outboard engine. The liftable propulsion unit can be made in a workshop with tathe and welding machine. A detailed description of how to make this unit is given in the technical report: BOBP/MAG/14 \"Building a liftable propulsion system for small fishing craft - The BOB drive\" published bythe Bay of Bengal Programme and obtainable from: Fishing Technology Service Fishery Industries Division FAO Viale delle Terme di Caracalla 00100 Rome, Italy e-mail: Fl-Inquiries@fao.org In this publication the liftable propuision system is shown on the two larger craft. It must be stressed that the designs and the construction shown in this publication are intended for low powered engines giving speeds of up to 7 knots. More powerful engines and higher speed will give high slamming load on the hul and the scantlings are not designed for this.",
+    "10": "BOATS IN THIS PUBLICATION 3 All the boats can be built of plywood or of planked construction. The frame are designed for use with outboard engines below 10 Hp. The two larger boats can also be fitted with an agricultural, one cylinder diesel engine of 6 - 8 Hp and a liftable propulsion system developed by FAO for beachlanding on the East Coast of India. 5.2 M BOAT 6.3 M BOAT 7.4 M BOAT 8.5 M BOAT",
+    "11": "4 5.2 M BOAT Depth moulded DMD = 0.72 m (2ft 4 in ) Length over all LOA = 5.2 m ( 17 ft ) Beam moulded BMD = 1.85 m ( 6 ft ) MAIN DIMENSIONS Recommended engine 4-6 Hp 400 kg 300 kg 700 kg Scrvice speed 5.5 knots Weight empty Weight loaded Load 4",
+    "12": "6.3 M BOAT 5 LOA = 6.3 m ( 20 ft 8 in ) Depth moulded DMD = 0.72 m ( 2ft 4 in ) BMD= 1.85 m(6 ft) Recommended engine : 5 - 8 Hp MAIN DIMENSIONS 490 kg 350 kg 840 kg Service speed : 6 knots Length over all Beam moulded Weight empty Weight loaded Load 3 2 O",
+    "13": "6 7.4 M BOAT Length over all LOA = 7.4 m ( 24 ft 4 in ) Depth moulded DMD = 0.72 m ( 2ft 4 in ) Beam moulded BMD = 1.85 m ( 6 ft ) Recommended engine : 6 - 8 Hp MAIN DIMENSIONS Service speed : 6.5 knots 400 kg Weight loaded 1100 kg Load 5 0 0.5 2 the East Coast of India. The diesel engine is a single, contact Fishery Industries Division, F.A.O,",
+    "14": "8.5 M BOAT 7 Depth moulded DMD = 0.72 m ( 2ft 4 in ) 3 Length over all LOA = 8. 5 m ( 28 ft ) Beam moulded BMD = 1.85 m ( 6 ft ) dH 8 MAIN DIMENSIONS 6009 Weight loaded: 1300 kg Recommended engine : Service speed : 7 knots Load 3 2 0",
+    "15": "5.2 M BOAT - FRAME DIMENSIONS 8 700 280 175 T 882 272 534 900 2 748 A 230 704 485 4 938 15 431 264 NOTE THE CHANGE IN THE BOTTOM FRAME FOR PLYWOOD CONSTRUCTION = PIW. 853 1 767 Plw. 155 A A 246 220 664 167 K Y 778 3 807 Plw. 100 A Plw. 98 300 563 Plw. 210 A 210",
+    "16": "6.3 M BOAT - FRAME DIMENSIONS TRANSOM IS SAME AS FOR 5.2 M BOAT. 833 1 776 248 646 867 A 3 254 662 414 5 15 954 A 440 205 9 NOTE THE CHANGE IN THE BOTTOM FRAME FOR PLYWOOD CONSTRUCTION = PIW. 905 K A 2 747 Plw. 155 100 Plw. 230 708 701 4 835 Plw. 98 Piw. 98 343 $ 492 R Plw. 210 A 210",
+    "17": "7.4 M BOAT - FRAME DIMENSIONS 10 TRANSOM IS SAME AS FOR 5.2 M BOAT 817 1 783 257 627 901 3 750 237 694 636 5 865 A 438 NOTE THE CHANGE IN THE BOTTOM FRAME FOR PLYWOOD CONSTRUCTION = PIW. 900 A 2 750 Plw. 155 100 Plw. 233 3 700 R 818 4 784 Plw. 98 Plw. 98 A 286 610 363 6 15 973 A Plw. 98 Plw. 210 009 210 195",
+    "18": "8.5 M BOAT - FRAME DIMENSIONS TRANSOM IS SAME AS FOR 5.2 M BOAT. 788 260 A 755 ↑ 237 A A 746 231 v 11 NOTE THE CHANGE IN THE BOTTOM FRAME FOR PLYWOOD CONSTRUCTION = PIW. 806 Plw. 155 ↑ 167 615 133 886 2 Plw. 100 688 911 3 Plw. 98 705",
+    "19": "12 8.5 M BOAT - FRAME DIMENSIONS NOTE THE CHANGE IN THE BOTTOM FRAME FOR PLYWOOD CONSTRUCTION = PIw. 874 A 4 759 580 886 420 Plw. 98 A 255 665 A 766 5 807 A Plw. 98 314 564 323 7 6 686 Plw. 210 460 Plw. 98 A ↑ 210 400 154",
+    "20": "DRAWING FRAMES IN FULL SIZE 13 Use a sheet of ordinary plywood, thickness = 9 mm or 12 mm and cut as shown. 2400 ↑ ↑ ↑ Straight edge ↑ Ruler 1200 ← Straight edge Spare Ruler FOR FRAMES 2000 100 1000 Building base A 4 Centerline Base line Y 1000 EXAMPLE : TRANSOM = T Ruler ↑ ↑ ↑ Mark line Mark line 882 882",
+    "21": "14 DRAWING FRAMES IN FULL SIZE 700 700 Sheer 2 Do the same for the chine 7 534 272 220 3 Construction base for tranom 4 715 5 4. 4 3 K T K2 T. T ↑ 21 1",
+    "22": "2 D 3 MODIFYING THE BEAM 15 The beam of the various boats can be modified on the basis of the frame 1.2xA dimensions given in pages 6 to 10. The maximum increase in the beam is A 20 % which means that the moulded > beam increase from 1.85 m to 2.20 m. As an example how this is done is taken the frames from midship and forward. Start with the widest frame and multiply the half beam with the chosen factor of increase, in this case = 1.2. Draw a line parallel with the base line and mark off the new beam. From this new sheerpoint, draw a line parallel with the old sideframe and transfer the length of the sideframe= B and mark off the new chinepoint. Draw the new bottom frame. Draw a line at right angle to the side - frame through the old sheerpoint. B Measure the distance C from 8 the new sheerpoint down to this line. 1.2xD C On the next frame, draw a line through the sheerpoint and at right angle to the sideframe. Draw a parallel line at E E a distance = C. Multiply the halfbeam of this frame with the factor = 1.2 and mark off the new sheerpoint on the parallel line drawn earlier. Transfer the length of the old sideframe = E to the new sideframe in the same way as done for the midship frame. From the new chinepoint draw the new bottomframe.",
+    "23": "MODIFYING THE BEAM 16 4 Increasing the beam from the original designs will require an extra batten in the bottom. Modify the remaining frames in the same way. Check the result by drawing a line through the sheerpoints. This should give an even curve close to a straight line. Do the same for the frames aft of midship, starting with the midship frame. Forward only one batten is required provided the span of the planking is below 270 mm.",
+    "24": "SCANTLINGS 17 Sawn from 20 x 193 (18) 16 x 143 16 16 x 44 32 x 90 PLANKED CONSTRUCTION 32 x 44 32 x 68 4 Frames aft of midship : 32 x 143 3 Sawn from 32 x 143 Frames midship and forward: 32 x 193 BOAT DIM. 5.2 m 44 x 68 20 x 143 Sawn from 32 x 193 15 x 44 N 9 Plw. 15 x 44 44 x 68 (6.3 m 44 x 44 (7.4 m 68 x 68 8 (12) 68 x 68 [8.5 m 44 x 143 20 x 68 20 x 32 PLYWOOD CONSTRUCTION 25 x 44 32 x 68 Floorboards are optional except forward 25 x 44 K 32 x 193 N 9 Plw. BOATS DIM. 5.2 m 44 x 68 H 25 x 68 6.3 m 44 x 68 32 x 44 7.4 m 68 x 68 N F 8.5 m 68 x 68 9 Plw. 32 x 143 20 x 68",
+    "25": "PLANKED BOATS - TIMBER 18 TYPE A A timber of medium weight, between 650 kg / m³and 750 kg / m³when air-dried. 1. It will hold fastenings such as nails and bolts well and in a wooden boat the strength is mainly dependent on the fastenings. 2. Heavier timber is usually more rot resistant than lighter timber and this is important in parts of the boat that are difficult to change such as frames, keel and the stem. type A are oak, iroko, kapur, afromosia, opepe, gurjun and teak, but there are many other species that might be known locally as suitable. TYPE B A timber of relatively light weight of between500 kg / m 3to 600 kg / m³3when air-dried. low movement in service, that it does not swell or shrink much with changing humidity. Known timber suitable for this is mahogany, Douglas fir and European redwood, but there are many other species. QUANTITY OF TIMBER FOR THE BOATS buiding jig is given on page 25. the utilization of short lengths of timber. DIMENSION TYPE FROM SAWMILL 5.2 M TIMBER INCH MM BOAT 1x6 25 x 150 7 38 x 150 11½2 x6 32 15 38 x 200 11½ x8 A 2x6 50 x 150 18 75 x 150 3x6 4.0 4x10 1.4 100 x 250 0.54 20 x 150 3/4 x6 63 B 25 x 150 1x6 58 25 x 200 1x8 34 Bm 3 0.58 3 Total volume A + B 1.12 m AIR DRYING OF TIMBER After sawing, the timber must be stored under a roof protected against sun and rain. The drying time depends on the season. During the dry season a 25 mm plank will dry in 3 months, but it will take 9 months during the rainy season. TOTAL LENGTH OF TIMBER IN METRES 7.4 M 6.3 M 8.5 M BOAT BOAT BOAT 10 12 9 45 39 52 18 21 25 22 20 22 7.6 4.0 6.5 1.4 1.4 1.4 0.65 0.76 0.86 76 90 103 82 70 94 41 48 55 0.70 0.82 0.95 1.35 1.59 1.81 Proper stacking of timber is important. 600 20 x 35",
+    "26": "19 PLANKED BOAT 5.2 M - TIMBER FOR THE OTHER BOATS MULTIPLY THE LENGTHS WITH THE FACTOR F : 6.3 M BOAT. F = 1.2. 7.4 M BOAT: F = 1.4. 8.5 M BOAT: F = 1.6. NOTE: The keel for the 7.4 m and the 8.5 m boat is 68 x 68 sawn from 75 x 150 TYPE DIMENSION FROM SAWMILL OF TIMBER mm 25 x 150 38 x 150 38 x 200 50 x 150 75 x 150 100 x 250 20 x 150 B 25 x 150 25 x 200 TOTAL PLANED TOTAL ITEM SAWING INTO DIMENSION LENGTH LENGTH SMALLER SECTIONS NUMBER m mm m mm 75 75 20 x 68 3 25 6 50 50 50 4 12 20 x 44 2 25 150 3 8 8 32 x 143 38 75 75 14 32 x 68 4 28 38 50 50 50 10 32 x 44 30 5 38 200 14 14 32 x 193 6 38 100 100 1 2 32 x 93 7 38 150 7 7 44 x 143 8 50 75 75 5 10 44 x 68 50 50 50 50 12 (10) 6 44 x 44 50 150 2.5 2.5 11 68 x 143 75 75 75 (12) 68 x 68 1.3 2.6 75 13 1.4 100 x 250 1.4 93 x 240 150 (14) 57 57 15 x 143 20 75 75 15 x 68 2 (15) 4 20 50 50 50 12 15 x 44 4 (16) 20 150 (17) 58 20 x 143 58 25 200 18 29 29 25 20 x 193 100 100 19 5 20 x 93 10 25",
+    "27": "PLANKED BOATS - FASTENINGS 20 ALL FASTENINGS MUST BE HOT DIPPED GALVANIZED coating. Electroplated fastenings which are also sold as \" galvanized \" have a shiny, smooth and Always specify \" hot dipped galvanized\" not just \"galvanized\" BOAT NAIL Length 2xd ROUND WIRE NAIL CUP - SQUARE COACH BOLT 8 mm bolt = 24 Length 10 mm bolt = 30 d K Minimum 2.5 mm for 8mm bolt 3 mm for 10mm bolt HEXAGONAL HEAD BOLT Add for nut Length If round washers are not available use square washers of same thickness and width as round washers. THREADED BOLT NAILS If specially made boatnails are available they are the best choice. Boatnails are square in section and are thick in relation to the length. In most developing countries these nails cannot be bought locally. Round wirenails are however widely available. Used for house construction they are thin in relation to the length. When used for boat building they must be cut down in length before galvanizing, or a special order made from the nail factory. Tests have shown that round wire nails are as strong as square nails provided the diameter is equivalent. It is important that the head of the nail is large, about twice the diameter of the nail. For the boats in this publication three sizes of nails are required. Predrilling must be done for all nails. LENGTH PREDRILL DIAMETER 3.5 mm 4mm ( 8 SWG ) 50mm ( 2 in.) 5mm ( 6SWG ) 75mm ( 3 in.) 4.0 mm 5mm ( 6 SWG ) 100mm ( 4in) 4.0 mm The nailhead should be countersunk about 2-3 mm for the 4 mm nail and 4 mm for the larger nails and it will in harder wood be necessary to predril for this before drilling the main hole. The nailhead should be covered with mastic to assist against corrosion. BOLTS Coach bolts also called carriage bolts or more correctly cup-square coach bolts are used in boat building but they are increasingly being seen as \"specials\" and often only made with an electroplated finish. Ordinary hexagonal head steelbolts are easier to buy hot dipped galvanized. For timber construction they must be fitted with large washers. Most bolts for the boats in this publication are 8 mm and normally not available in lengths above 120 mm. Longer bolts must be made from a hot dipped galvanized rod and threaded in both ends. The zinccoating on the nut will provide some protection also for the bare threads, but in addition the threaded part should be smeared with bitumastic compound before inserting the bolt. Rods threaded all along should not be used since the bearing area against the wood is reduced.",
+    "28": "MATERIALS ITEM Hexagonal head bolt, hot dipped galvanized, with nut. Alternative: Cup - square coach bolt, hot dipped galvanized, with nut. 8 x 80 8 x 100 8 x 120 8 x 140 8 x 150 8 x170 10 x 80 10 x 100 10 x 120 10 x 170 Rod, hot dipped galvanized of 8 mm and 10 mm will be required if the sizes given above is not available. Washer, large size, round or square, hot dipped galvanized. The quantity must be For bolt 8 increased if bolts are For bolt 10 to be made from rod. Nut, hot dipped galvanized Quantity depend on the number of bolts that have to be made from rod. Nails, hot dipped galvanized, either boat nails or round wire nails cut down in length or specially ordered from local nail factory. Diameter =4 mm ( 8 sWG ) x 50 About 170 nails / kg Diameter = 5 mm ( 6 SWG ) x 75 Diameter = 5 mm ( 6 sWG ) x 100 Bitumastic compound ( Roofing compound, Hydroseal etc. ) Nylon fly screen, 1 m wide Caulking cotton, quantity depends on what is available in trade. Filler Wood primer Paint Antifouling paint Paint thinner Buoyancy material, polyurethan, polystyrene, plastic container etc. Sailing rudder fitting, emergency sail see drawing. 21 QUANTITY 5.2 m 7.4 m 6.3 m 8.5 m 31 45 51 57 8 19 20 21 14 16 18 20 9 11 13 15 2 2 2 2 10 12 14 16 2 2 2 2 2 2 2 2 3 5 4 6 1 1 1 1 140 220 260 280 18 20 22 24 8 kg 12 kg 10 kg 13 kg 0.5 kg 0.5 kg 0.5 kg 0.5 kg 0.5 kg 0.5 kg 0.5 kg 0.5 kg 5 kg 5 kg 6 kg 7 kg 1m 1m 2m 1.5 m 1.5 kg 1 kg 2 kg 2 kg 5 kg 6 kg 7 kg 7 kg 6 kg 7 kg 8 kg 8 kg 1 kg 1 kg 1.5 kg 1.5 kg 2L 2L 2L 0.1 cub.m 0.1 cub.m 0.1 cub.m 0.1 cub.m",
+    "29": "22 1 2 (18) 20 x 193 3 9 44 x 68 TRANSOM — Centerline Mark centerline Straight edge on marks Nail to floor 4 x 50 my40 30+30=60",
+    "30": "TRANSOM 4 18 20 x 193 17 20 x 143 5 Mark building base 8 44 x 143 20 110 8 80 Drill for bolt half way through ⑧ Lift up, drill through and fix bolt 23 1,5 on each plank total gap = 3 20 ↑ 7 108 8 44 x 143 120 15 30 40 7 8 x 120 32 x 93 8 Groove in plank for bolt head",
+    "31": "24 8 44 4 x 50 Note position of nails 9 TRANSOM (10) 44 x 44 325 Mark building base -4 x 50 180 06 50 72 50 Bolt 8 x 150 through 20 x 193 stiffener⑦",
+    "32": "3 FRAME 1 32 x 143 FRAME 2 And 3 32 x 193 2 32 X 68 3 25 MAIN FRAMES Mark centerline Nail to floor Mark sheer 25 25 25 x 150 Nails 4 x 50 4 Mark Straight edge Mark building base Line same distance from edge 280 3 32 x 143 140 Line in corner",
+    "33": "26 5 MAIN FRAMES Mark edge 400 Temporary 20 x 95 Remove after bolting the chine 4 x 50 Predrill 3,5 Work bench Drill 8 Countersink 15 150 40 FRAME 3 90 CUTTING THE SIDE FRAME FRAME 1 and 2 Plywood = 25 32 1. Mark a line the width of the chine 15 4. Cut off the frame 2. Mark a line 3. Draw a line below bottom through the two along the line line. points",
+    "34": "FORWARD FRAME 27 68 Hold inner edge of plank against this point 3 32 x 143 Hold outer edge of plank against this point Mark Make a second copy 400 Cut 25 x 150 2 Building base A 7 32x 93 8 x 85 56",
+    "35": "28 STEM 1005 The stem can also be made laminated as for the plywood boat. However to increase the width of the lower part, one piece 15 has to be added on each side up to the chine. 575 432 250 4 Plw. 98 (13) Cut from 93 x 240 362 A 233 210 3 v 315 550 Base line K Use reverse side of frame drawing and add a piece to give total height = 1300 Building base Fix nails in measuring points and use a batten 10 x 20 to draw a line through the points 708 (12) 68 x 68 68 Building base 1300 700 533 68 Edge of plywood sheet is base line",
+    "36": "STEM Draw a curve through these points 2 32 40 40 ↑ 590 Make pattern from plywood 4 - 6 mm 3 93 x 240 (13) 4 Mark middle line 29 65 30 300 240 68 x 68 8 x 140 20",
+    "37": "30 BUILDING JIG For longer boats, stations spqced 1100 until last at 1000 Including 25 % waste 50 x 100 7 m SAWN TIMBER 50 x 100 25 x 150 40 m 375 5.5 m boat 6.3 m boat 7.4 m boat 8.5 m boat 875 1000 BOLTS : 10 x 120 - 2 pieces NAILS : 3.35 x 65 - 1,5 kg with washers 1132 25 x 150 -50 x 100 * 5,2 m boat= 3300 6,3 m boat = 4400 7,4 m boat = 5500 8,5 m boat = 6600 25 x 150 1100 * 852 600 950",
+    "38": "900 600 50 x 100 25 x 150 350 BUILDING JIG 31 5,2 m boat - make 3 6,3 m boat - make 4 7,4 m boat and 8,5 m boat - make 5 50 x 100 25 x 150 Nails 3,75 x 65 bent over All boats - make 2 600 2 Plane the top edge straight Check with string and ruler 3 25 Fix centerline string B 5,2 m boat A = 3300 6,3 m boat A = 4400 7,4 m boat A = 5500 8,5 m boat A = 6600 All boats B = 875 Building base must be level Bolt to stake in ground or angle iron to floor",
+    "39": "32 4 852 5 118 150 BUILDING JIG For longer boats stations spaced 1100 1000 until last at 1000 1132 1100 70 25 x 150 Length = 1000 Crosscleats at right angle to centerline string Check with plumb line Corner of block must be on the mark for the building base on the transom 300 25 x 150 x 350 Bolt 10 x 120 The centerline on the transom 2 Removable when must be aligned with turning boat over the centerline string 3 Fix transom to blocks with 4 nails Thickness = 50",
+    "40": "FIXING FRAMES TO BUILDING JIG 1. Place the middle frame on the building jig forward of the cross cleat. For the 5.2 m boat frame 2, for the longer boats frame 3. 2. Align the frame vertically with a spirit level and horizontally to the centerline string with a plumb bob. 3. Fix with 4 nails to the cross cleat. 4.Brace the frame to thebuilding jig as shown. 2 2 33 3 3 Centerline string 6 1. Align the forward frame on the building jig in the same way as the middle frame. Nail the frame to the building jig and support it to the ground. Place the stem on to the frame and align with the centermark on the frame. 4Stretch a line along the top of the building jig corresponding to the construction base. Check that this line meets the mark for the construction base on the stem. 5. Fix the end of the stem firmly to the ground. 4 6. Drill hole and bolt the stem to the frame. $ 5 3 2",
+    "41": "34 FAIRING FOR HOG 3 BUILDING JIG OMITTED FOR CLARITY 1.Mount the remaining frames and connect them to the middle frame by two battens 20 x 50 temporarily nailed to the frames. 2. Make cutout for the hog. See details below. Fairing batten 20 x 44 3.Adjust bevel at transom and frame 1. Check alignment with the stem. Adjust if required Batten Bevel Frame Fairing batten Mark gap between batten and frame = bevel on a stick and transfer to the other side of the frame. Hog A A + 6mm Do not cut below this line",
+    "42": "HOG It is best to have the hog in one length 8 but in the longer boats a joint might be 44 x 143 necessary. 8 x 100 Q 350 Put bitumastic in joint 350 70 100 Bolts 10 x 100 Gap 120 300 GUIDE FOR DRILLING 35 10x170 10 x 120 Countersink 12 10 mm piece added Two persons checkling by sight the direction of the drillbit before starting the drill",
+    "43": "36 BEVELLING OF SIDES 1. Clamp a 16 mm plank to the frames near the chine. Mark bevel on the frames and transom. Remove the plank and cut the bevel. 2. Clamp the plank back in place to check that it is in contact with the frames on the whole surface. 3. Cut off the bevel at the stem gradually until the line on the forward side is reached. Adjust again the bevel on the forward frame. 4. Repeat this process at the sheer. 5. Draw a line between the bevel cuts and plane the complete bevel. Centerline 20 SIDEFRAME Chine Sheer Line between bevel cuts STEM",
+    "44": "CUTOUT FOR CHINE 193 75 32 x 193 90 1.Saw and plane two chines. Cut off a piece of 100 mm length. Buttjoin a plank 15 x 143 to cover the length of the boat. Check that the edge of the plank is straight. See detail below. Clamp the plank at the transom and the forward frame. 7.Notch into stem knee. 37 Keep top of block level with plank. Adjust the plank up or down so that the corner of the block meets the edge of the transom. Use a small ruler to mark on the frame.. Corner of block level with frame Adjust the plank on the forward frame 30 Buttblock 20 x 170 x 180 Nails 4x 50 bent over 150 Alternative glued scarf ( Page 55 )",
+    "45": "38 BOLTING OF CHINE 1. If the chine batten is not long enough it has to be joined either by bolting as shown or scarfed and glued as for plywood construction. Place the joint so that it will not collide with the main or intermediate frames. 2Start bolting the chine at the bow and bend both sides working towards the transom. If the batten is hard to bend, try wrapping it with rags and pour boiling water over it. 210 10 2 Main frame 8 x 80 32 Countersink bolt on 32 x 90 forward two frames. 320 Alternative glued scarf ( Page 55 ) Only countersink sufficient for the bearing of the washer. A groove is later made in the sideplanking 8 x170",
+    "46": "BEVELLING OF CHINE AND HOG 1.To reduce the twist in the planking forward, the planks are placed at an angle to the keel. Too large an angle will increase the span of the plank and weaken the bottom. The angle is given by the pattern 2On the hog and stem draw two lines at variable distance = A to the centerline. 3.Using a straightedge placed at the correct angle to the hog, make notches in the hog and the chine at intervals. Connect the notches with a line and plane down to the line. A = 20 A = 0 A = 10 Do not plane 39 A = 26 A = 30 A = 26 Centerline NOTE: A is distance from centerline below this edge Only plane to the middle of the chine 200 143 Pattern for bottomplanking angle Pattern for plank angle Line between notches",
+    "47": "INTERMEDIATE FRAMES AND SIDE PLANKING 40 1. Clamp the sheerplank so that it follows approximately the marks on the main frames. Check that 4 planks will reach up to the bevel line on the chine. 2. Bolt intermediate frames as shown with equal spacing between the main frames. Notice that they are square to the chine without bevel. There might be a slight bevel at sheer plank. Nail the sheer plank to the frames. 3. Continue planking up to the chine. 4. Bevel the sideplank at the chine. Notice the change to butt forward. Same cutout for all frames 20 Round off Caulking bevel corners 5 2 Nailing to chine 150 4 x 50 Intermediate frame 14) 16 x 143 Forward the bottom planking change from overlapping the side planking to butting against it 8 x 80 Head countersunk forward 6 frames 32 x 68 Adjust bevel if required before fixing. 4 x 50 Main frame",
+    "48": "BOTTOM BATTENS AND KEEL 1. Clamp a batten 20 x 44 halfway between the chine and the hog where the bottom is widest. Keep it about halfway on frames forward and aft, but avoid hard side bends. Mark position on frames and remove it. 2Mark the depth of the cutout in the frame by placing a straight batten from hog to chine in the correct planking angle to the hog. Use an offcut of the bottom batten 44 x 44 except the two forward frames where the batten is made from two layers of 20 x 44, total height = 40. 3.Cut deadwood and keel. Mark the bevel for the bottom planking and plane it off before bolting to the hog. 8 Keel 5.2 m boat 6.3 m boat 44 x 68 7.4 m boat (12) 8.5 m boat 68 x 68 Same as for hog Pattern for planking angle Offcut from bottom batten 44 x 44 midship and aft, 40 x 44 on the forward two frames. Hold up against batten and frame at the position already marked on the frame. 41 Nail 5 x 75 Fair aft end to 30 wide 20 Deadwood 700 11 Cut from 68 x 143 same Same thickness as bottom planking = 20 Straight batten Mark with pencil. Do the same on the other side of the frame",
+    "49": "BOTTOM BATTENS AND PLANKING 42 1.Bolt deadwood and keel to hog after bevelling for the planking 2. Nail bottom battens to the frames and the transom with nails 5 x 100. Use two layers of 20 each forward Join the battens by scarfing and glue or with a bolted buttjoint. 3. Cut waterways as shown and round off the edges of the batten on the inside. 4. Apply bitumastic compound and a strip of nylon flyscreen on the hog, 350 transom, chine and stem. 5.Start planking at the transom with a plank 193 wide, and at the correct angle to the hog. Continue with planking 20 x 143. 2 20 x 44 two layers Buttblock 44 x 44 Plane off keel in straight line Saw and plane off planking down to stem (18) 20 x 193 (17) 20 x 143 44 x 44 Waterway 380 60 Plane off excess Waterway 8 x 100 20 x 44 for easier bending forward 2 - 3 Bevel for caulking 3 nails 4 x 50 on ends 2 nails in middle 440 Alternative glued scarf ( Page 55 ) Apply bitumastic compound and strip of nylon flyscreen.",
+    "50": "CAULKING PLANKING - RUBBING STRIPS 1.Clean sawdust out of the planking seams with a small brush. 2.Use a caulking iron or a caulking wheel to press the cotton hard into the planking seams. This work is very important to achieve a watertight boat The best cotton for caulking is the twisted type 3 that often comes like a rope with several strands which must be separated to fit into the seam. 4.Follow the procedure shown for caulking, painting and applying mastic in the seam. 5.Nail on the rubbing strip ( wormshoe ) on the keel and the protection strips on the stem as shown. Nail on the chine rubbing strip. 20 x 68 4 x 50 spaced 250 Tarpaper or bitumastic + flyscreen 16 x44 Bitumastic 2 strips of 10 x 68 20 x 68 CAULKING 43 16 x 70 12 120 45 34 CAULKING IRON 350 ALTERNATIVE CAULKING WHEEL 65 0.8 5 x 30 10 x 30 - Washer Brush thinned paint in seams A.Press the cotton hard into over the waterline. Use the seam with the caulking black-varnish below. iron or caulking wheel C. Fill the seam with mastic Below waterline: Blackvarnish + chalk putty.",
+    "51": "44 MARKING WATERLINE Fix a plank with top edge 80 below chine corner. Check that it is horizontal with a spirit level. The string rests on top of this plank. Move the string in and out on the planks so that it touches various places from forward to aft on the boat. Mark off. With a flexible batten connect the points and scribe with a hacksaw blade a clear line on the planking. Fix a plank with the lower edge at the waterline mark at the stem. Brace it level. The string rests on the lower edge of this plank.",
+    "52": "RAIL 1Remove the boat from the building jig, but keep the cross braces until the rail is complete. Clamp on the outside rail batten and nail the sheerplank to it. 3.Bolt the deckbeam to the forward frame and notch for the centerplank into the stem and the deckbeam. 4. Clamp on the inside sheerbatten and nail it to the frames. 5Bevel for the covering board. Saw the covering board to shape and nail in place. 5 and 6 2 4 3 Sawn from 20 x 193 (18 45 32 x 68 32 x 44 5 5 x 75 4 x 50 Center spaced 200 plank 32 x 68 Gap to frame 2 Deckbeam sawn from 32 x193 Covering board sawn from 20 X 193 Raise battens for bevel 150 4 x 50 8 x 80",
+    "53": "OUTBOARD ENGINE WELL 46 2 1.Install a shelf under the foredeck before nailing the foredeck in place. 2.Cut engine well beam and clamp it to the forward side of the aft intermediate beam. Cut the cleats, remove the beam and nail the cleats in place. Bolt the beam to the frame. 3.Nail the bottom of the engine well then the sides and finally the deck which also serves as a seat for the operator. 18 20 x 193 Cleats Planking exstend 20 to avoid end splitting when nailing. Round off. Drainhole 25 MAKE ENGINE WELL WATERTIGHT 20 x 143 Planking 10 x 80 Nailed from underside Correct height determined in position SECTION OF ENGINE WELL LOOKING FORWARD 3 44 x 44 18 Beam cut from 20 X 193",
+    "54": "FLOORBOARDS 1.The simplest and cheapest is to have no floorboards except in the bow because of the deep V - bottom . 2.The next option is to have floorboards between the bottom battens. 3.The most expensive solution is to have floorboards level with the top of the bottom frames, creating a flush floor 4.After painting, fit buoyancy blocks as shown under the covering board in the centre two compartments and under the aft deck. The thwart forward 2 is for crew seats and for fitting a mast. Hole 80+ for mast 20 x 93 Gap = 10 between planks 35 x 44 FLOORBOARDS BETWEEN BOTTOM BATTENS Prevented from moving sidewards by frames 44 x 44 sits on top of bottom batten 15 X 68 X 300 FLOORBOARDS FORWARD 47 350 350 4 Two buoyancy blocks fitted 150 under aft deck 3 32 x 193 20 5 x 75 32 x 68 THWART Buoyancy block 65 x 170 x 240 between frames 16 x 145 removable 2 nails hold block BUOYANCY 44 x 44 between frames, two on each side of centerline notched to half depth of beam ARE REQUIRED FLOORBOARDS LEVEL WITH TOP OF FRAMES Floorboards divided at centerline",
+    "55": "48 PLYWOOD BOATS - SELECTION OF MATERIALS 1. PLYWOOD All plywood for exterior use is glued with the same phenolic glue. It carries the mark WBP = water boil proof. The durability of plywood is entirely dependent on the species of wood used in the veneers. Often the manufacturer saves money by having a good but thin surface veneer, but species with low rot resistance in the core veneers. The difference between \"WBP Exterior\" plywood and \"Marine plywood\" is in the species of timber accepted for the veneers and the thickness and number of layers. \"Marine plywood\" should have a strength along the sheet and across the sheet. The thickness of the layers should be : Outer layers: Minimum 1.4 mm Inner layers: Maximum 2.5 mm Unless the veneers have been treated against rot at the factory, the durability of the plywood is dependent on the type of wood used. The following list of species for marine use has been prepared by Lloyds in England: Common name Natural durability Agba Durable Gedu Nohor Moderately durable Guarea Durable Idigbo Durable African Mahogany Moderately durable Makore Very durable nwo Moderately durable Light Red Meranddi Moderately durable Light Red Seraya Moderately durable Sapele Moderately durable Utile Durable Douglas fir and Gaboon/Okoume are acceptable provided they are given preservative treatment at the factory. Gaboon/Okoume has very low natural durability. In plywood construction it is important to seal all edges with epoxy glue. Especially where the deck overlaps the side there are problems of rot if the edge is not well sealed before fastening the sheer batten. 2. TIMBER The timber for the plywood boat must first of all be suitable for gluing. Generaly the heavier type A exception to this is Iroko and Kapur. Generally type B timber is therefore used in plywood boat construction. The keel and keel-shoe should preferably be of a heavier and harder timber.",
+    "56": "PLYWOOD BOATS - SELECTION OF MATERIALS 49 3. GLUE Epoxy has a better gap filling ability which means that less clamping pressure is required to achieve avoided as some people develop a skin rash after having used epoxy over a period. The hardener powder of pheno! resorcinol is toxic and should be handled with care. The following rules are important for a good glue bond. a) important for a good bond. Use a postal scale if necessary and follow the instructions on the tin carefully. Glue is expensive so do not spoil the result by careless mixing. The lids of the glue tins should be put on properly and the tins stored in a cool place 5-20 °C. Storage time will then be 1-2 years. In a hot climate the \"shelf life\" of the glue is much reduced. Plane the timber to equal thickness with a machine planer. Although epoxy has a gap filling property, the surfaces should be fairly even. d) Freshen up the wood surface. If time from planing is more than 48 hours before gluing, the wood shouid be freshened up with sandpaper followed by brushing off the dust. This gives fresh wood directly in contact with the glue. (θ Use timber of correct moisture content. Wet timber will not glue well and too dry timber puts high stress on the glueline when swelling takes place after the boat is put into service. 4. FASTENINGS The purpose of the fastenings is to provide sufficient pressure until the glue sets. The fastening itself will take no load as long as the glueline is intact. Only in an emergency with glue failure might the fastening provide some additional safety. Use screws only where the bend in the plywood is too extreme. Nails name \"Gripfast\". For the 9 mm plywood used in these boats the following size is recommended: Diameter = 2 mm (14 sWG), Length = 25 mm (1 in). If these nails are not available, hot dipped galvanized nails can be used. The nails should have a small head so that they can be countersunk below the surface of the plywood and the hole plugged with a filler to avoid any surface corrosion. For 9 mm plywood the dimension should be: Diameter = 2.65 (12 swG), Length = 30 mm The length of these nails means that they have to be set at an angle in the 25 mm battens to avoid splitting the inside surface. Barbed bronze nail Round wire nail, countersunk head hot dipped galvanized",
+    "57": "PLYWOOD BOAT 5.2 M 50 TIMBER (including 25% waste) FOR THE OTHER BOATS MULTIPLY THE LENGTHS WITH THE FACTOR F : NOTE: The keel for the 7.4 m and 8.5 m boats is 68 x 68 sawn from 75 x 150 TYPE TOTAL DIMENSION OF LENGTH FROM SAWMILL TIMBER mm m 20 x 150 B 8 Except where 15 marked timber A 25 x 150 A 2 1 4.5 9 38 x 150 3 4.6 38 x 200 5 A 3.2 50 x 150 8 A 2,5 75 x 150 5 ITEM TOTAL PLANED SAWING INTO LETTER LENGTH DIMENSION SMALLER SECTIONS m mm mm 50 50 50 16 x 44 24 20 150 20 x 143 15 B 25 75 75 4 20 x 68 25 50 50 50 20 x 44 3 25 37 37 37 37 18 20 x 32 25 150 F 32 x 143 9 38 75 75 32 x 68 6 38 50 50 50 H 32 x 44 14 38 200 5 32 x 193 38 75 75 6.4 44 x 68 50 37 37 37 37 K 25 x 44 32 50 150 2.5 68 x 143 75 37 37 37 37 13 25 x 68 M 75 Marine plywood 9 mm in sheets 1.2 m x 2.4 m Optional floorboards not included except forward. Side aft Transom Well Aft deck Side aft Well Bottom forward Bottom forward N Total = 7 sheets 6.3 m Boat = 9 sheets 7.4 m Boat = 10 sheets 8.4 m Boat = 13 sheets Side forward Side midship Floor forward Side midship Side forward Bottom aft Bottom aft Deck forward Rail Rail",
+    "58": "PLYWOOD BOATS - MATERIALS 51 TIMBER ( Including 25% waste) TYPE DIMENSION FROM SAWMILL TIMBER INCH MM 1x6 25x150 A 50 x 150 2x6 75x150 3x6 20 x 150 3/×6 25x150 1×6 38x 150 B 38 x 200 1 1½/2x8 50 x 150 2×6 75x150 3x6 Total volume A + B in m 3 MARINE PLYWOOD 9 mm, , sheet of 1.2 x 2.4 m TOTAL LENGTH OF TIMBER IN METRES 6.3 M 5.2 M 7.4 M 8.4 M BOAT BOAT BOAT BOAT 2.0 3.5 5 6 3.2 4 2.5 2.5 8 9 0.06 0.07 60'0 0.12 8 10 11 13 22 23 21 24 20 17 24 27 5 6 7 8 10 8 13 5 7 6 8 0.35 0.41 0.47 0.53 0.41 0.48 0.65 0.56 7 sheets 9 sheets 10 sheets 13 sheets FASTENINGS AND MISCELLANEOUS ITEM Bolt, hexagonal head, hot dip 8 x 80 8 x90 galvanized with nut. Alternative: Cup - square coach 8 x 100 8x110 bolf, hot dip galvanized with nut 8 x 120 8 x140 Barbed ringnail, flat head, 2.0 x 25 ( 14 sWG x 1 in ) 3.2 x 32 ( 10 SWG x 1 1/4 in ) bronze 3.2 x 45 ( 10 SWG x 1 3/4 in ) Alternative : Round wire nail, countersunk head, hot dip galvanized 2.6 x 30 ( 12 SWG x 1 1½ in ) 3.2 x 45 ( 10 SWG x 1 3/4 in ) Woodscrew, AISI 316 Stainless steel 4.0 x 25 ( 8 Gauge x 1 in ) 5.0 x 50 ( 10Gauge x 2 in ) 5.0 x 63 (10 Gauge x 1 1½ in ) Epoxy glue including hardener Filler for epoxy glue Wood primer Paint Antifouling paint Paint thinner Buoyancy material, polyurethane, polystyrene, Emergency sail and rudder fittings, see drawing. Note: Two component polyurethane paint will give a much more durable finish than ordinary oil paints. QUANTITY 6.3 M 5.2 M 8.5 M 7.4 M BOAT BOAT BOAT BOAT 2 2 2 2 5 6 2 2 3 4 5 6 4 4 4 4 2 2 2 2 2.5 kg 3.0 kg 3.5 kg 4.0 kg 0.3 kg 0.4 kg 0.5 kg 0.4 kg 0.6 kg 0.7 kg 0.8 kg 1.0 kg 3.5 kg 4.0 kg 4.5 kg 5.0 kg 0.6 kg 0.8 kg 0.7 kg 1.0 kg 100 100 100 100 60 75 85 100 20 25 30 35 5.0 kg 6.0 kg 7.0 kg 8.0 kg 1.0 kg 1.2 kg 1.4 kg 1.6 kg 6.0 kg 5.0 kg 7.0 kg 7.0 kg 6.0 kg 7.0 kg 8.0 kg 8.0 kg 1.0 kg 1.0 kg 1.5 kg 2.0 kg 2L 2L 2L 2L 0.1 cub.m 0.1cub.m 0.1 cub.m p.1 cub.m",
+    "59": "52 PLYWOOD - FRAMES DIMENSIONS OF FRAMES ARE SAME AS FOR PLANKED CONSTRUCTION The bottom part of the frames forward of midship must be curved because of the natural bending of the plywood. The depth of the cutout for the batten must be determined in place as shown on page 41 and 56. FRAME 3 Straight line from frame dimensions 20 FRAME 4 20 Remember that Use flexible batten this distance is 12 mm to draw curve lower than for planked construction except for the forward frame TRANSOM Plywood pad on inside glued in place 100 H 32 x 44 N Plw 9 Cut from 32 x 143 96 23 108 Wood plate 20 x 193 bolted on outside same as for planked transom Curve in aft deck determined after fixing sheer batten Construction base",
+    "60": "PLYWOOD -FRAMES 53 FRAME CONSTRUCTION IS SAME AS SHOWN FOR PLANKED CONSTRUCTION EXCEPT FOR GLUED GUSSET Frames aft of midship 32 x 143 Use annular ringed bronze nails 2.0 x 25 ( 14 SWG Gripfast ) to obtain glue pressure 32 x 68 N Plywood 9 both sides Filler piece. Cut from Frames from midship 32 x 143 and forward 32 x 193 MIDSHIP 120 170 Do not nail near edge or near chine position FORWARD 170 180 The glue area should be the same on each frame",
+    "61": "54 LAMINATED STEM of the stem is modified as shown below: Make a pattern of the stem out of 4 mm plywood. Remember the lower position here 2 Cut the end of one board so that the pattern is inside the edges of the two boards. Trace the shape and cut. 3 50 To transfer the shape of the stem from the drawing on the plywood sheet, use transparent drawing paper or place the head of nails along the line, hammer the head so the nail does not roll and press the 4 mm sheet onto the nailheads to leave marks of the curve. B 20 x 143 Make two like this Make one like this The three layers are laminated together. Use sufficient clamps or heavy weights to get a good glue pressure. Mark construction base",
+    "62": "SCARFING BATTENS AND HOG 55 Plane the scarf in the two battens to be joined T SCARF LENGTH at the same time 20 mm 200 mm 32 mm 320 mm 10xT 10xT 2 Edge of work bench Use a long plane and check for straightness 3 Glue two or more battens at the same time. Apply glue and place polyethylene plastic ( shopping bags) between the layers Secondly, clamp the glue joint Fix first clamps to prevent the battens from sliding apart at the glue joint",
+    "63": "56 SCARFING PLYWOOD Cut the sheet of plywood to the width required to cover side or bottom. Clamp the two panels to be joined to the worktable with the edges staggered as shown. 2 Plane the scarf with a long plane and check for straigtness 3 AGluing can be done by supporting the panels on the floor and screwing into a wooden beam Polyethylene plastic On longer boats the gluing B can be done in position but not forward with bend in the plywood Plywood 9x 150 Screws 4.5 X 40 with washer Alternatively use 5 mm bolts Temporary blocking Strip of plywood 9 temporarily screwed Edge of workbench Plywood 9 x150 Screws 4,5 x 40 with washer Alternatively use doubleheaded nails. Screw holes filled later with epoxy mixed with fine sawdust",
+    "64": "PLYWOOD - HOG AND CHINE 1. The hog is bolted to transom , frames and stem with 8 mm bolts, hot dip galvanized or stainless steel. 2. The position of the chine is determined in the same way as for the planked boat. The chine is fixed with stainless steel screws 5 x 50. 3.The bevelling of the hog and the chine from midship and aft is done with a straightedge held square to the hog. 4. Forward of midship the bevelling is started by placing a straightedge and dividing the distance along the chine and the stem in equal number as shown. See also details of bevelling for the planked boat. 4 300 Divide in A equal A = 0 Divide in equal parts A=10 Stainless steel 5 x 50 57 A = 32 32 x 143 25 x 68 2 A=32 3 Centerline Stainless steel 5 x 50",
+    "65": "PLYWOOD - SIDE AND BOTTOM 58 planked construction, however it is very important that the straightedge is placed in the same angle to the hog as shown on the previous page. 2. Fasten the bottom battens with stainless steel screws 5 x 63. Cut from If required because of twist and bend forward, make this 68 x 143 part with two laminations 15 x 44 scarfed to the aft batten. Fair aft 3. Check again bevel at hog and chine by using a sheet of 4 - 6 mm plywood 300 x 1200 and bending in position. 4. By using a ladder as shown determine the approximate shape of the bottom 44 x 68 sheet. Fit the sheet by using clamps and temporary screws and mark the correct shape. Note the transition from butting against the side sheet forward to overlapping the side sheet aft. 5. Fix the side panels and then adjust the bevel at the chine 6. Fix the bottom sheet 7. Bolt the keel to the 70 hog and nail on the rubbing shoe 8. Fix chine protection 16x44 N Plywood 9 end 7.4 m and 8.5 m 32 x 44 boats Keel: 68x 68 350 25 x 44 20 Waterway Nailspacing Use temporary screws where the bend is hard. Fill hole with epoxy filler. 20 x 68 Bottom sheet butts against the side sheet If using hot dip galvanized nails 2.36 x 30, fix at angle. Mark and transfer to plywood 250 50 Width of panel Fix temporarily 44 x 68 68 x 68 Bottom sheet overlaps for 7.4 m the side sheet and 8.5 m boats Bolt 8 The keel can be bolted before or after fixing the bottom panel as preferred Make the ladder of plywood 4- 6 mm. Glue and nail together.",
+    "66": "PLYWOOD -RAIL AND FLOORBOARDS 1.Glue and nail a piece to increase the width of the rail. By using a pattern draw the rail angle and cut below the sheer batten. 2.Screw the coaming batten to the frames and to blocks at the transom and the stem. Bevel the battens. Fix deck beams forward and aft, the center plank and the framing for the engine well. 3.Nail and glue the plywood in the engine well and the deck. Plane edges and seal with epoxy glue. 4.Nail and glue the rubbing strips. 5. The floorboards are optional except forward. If floorboards are not used, the bottom should be given a non skid coating. Sprinkle fine sand over wet paint in the second last coat. After drying, paint the last coat. Floorboards can also be made of 9 mm plywood ( page 17) 6.After painting, place buoyancy blocks as shown 25 x 44 Deck beam sawn from 20 x 143 Centerplank 25 x 68 59 Deck beam sawn from 20 x 143. Bolt to blocks glued at side Well framing 20 x 32 Buoyancy blocks under aft deck see page 47 16 x 44 A E 20 x 32 ALTERNATIVE PLYWOOD FLOOR Block 16x44 A Plywood pad HDPE pipe 75 mm 130 Block 20 x32 Warm in hot water to slip in place FOR GILLNET FISHING Screw Plywood pattern for rail angle 25 x 44 K N Plw. 9 44 200 SS 5 x 50 3 4 2 25 x 44 K Buoyancy block 65 x 170 x 1000 Two on each side 9 plw. Block 16x44 A E 20 x 32 5",
+    "67": "MOORING BITT AND FAIRLEAD 60 90 15 70 50 93 2 8 x 60 through covering board 68 240 35 60 Well rounded Deck centerplank 8 x 120 MOORING BITT ON FOREDECK 240 44 22 FAIRLEAD FOR ANCHOR ROPE Well rounded 8 x 120 280 Alternative BOW ROLLER Preferable to fairlead if anchor is used often 80 55 8 x 140 through outer sheerbatten Position determined in place Stainless steel 12 x 170 Brass washers Brass roller made by turner 60",
+    "68": "61 OARS AND MAST Wood about 500 kg / m. Can also be made from a pole. 2800 700 130 35 Total length = 170 Tapered last 50 For easy removal 30 A 120 80 93 Taper to end 4 Lashing 3 55 35 3 3 10 550 300 25 Thickness =20 60 4 x 50 3 8 280 Rope 130 The mast can be made from a pole since small iregularities are of no importance 550 ↑ MAST SUPPORT 65 44 3200 ↑ Hole 20 60 well rounded 110 85 60 300 6 x30 ALTERNATIVE MAST SUPPORT 8 x 120",
+    "69": "62 8x80 8 190 190 50 20 150 1200 O 300 450 Stainless steel 2 x 25 x 260 Bolt 8x 30 120 2 65 20 12 Stainless steel nut 12 drilled out to 12 SAILING RUDDER 800 Notch for supporting the mast when sail is used as awning see page 64 Position of rudder fittings determined in place Tiller folds back for storage Fairing Thickness = 20 Pins 6 x 70 alternatively glued Stainless steel 10 Taper tip for easy entry Weld to straps Safety pin 4 on upper fitting Hole = 5 = Lower 9 Stainless steel bolt 10 x 100 Weld",
+    "70": "EMERGENCY SAIL AND SWAMPED BUOYANCY 63 The emergency sail is a standard reinforced polyetylene tarpaulin of 2 x 3 m. It can also serve as rain protection for the crew as shown on next page. Bamboo Rudder fittings fixed as closely to centerline as possible but clearing engine. Use blocks to obtain sufficient clearance to the aft deck. THIS IS AN EFFICIENT DOWNWIND SAIL AND CAN BE USED FOR FUELSAVING WITH A FAVOURABLE WIND Loose loop around To attachment the mast of halyard 1m Downhaul rope 10 between bamboo and thwart Halyard 10 fastened through hole 20 in frame aft of thwart Sheet 10 through hole in enginewell beam, but so that it can be easily released BUOYANCY WHEN SWAMPED A wooden boat will normally float when filled with water. Additional buoyancy blocks are however required to ensure a level floatation and a minimum stability In swamped condition to permit baiting out the water (always carry a bucket). The buoyancy blocks under the covering board and under the aft deck is sufficient to ensure that the boat will float level when swamped. Additional buoyancy blocks must be fitted aft If the boat is equipped with an inboard engine as shown on pages 6 and 7.",
+    "71": "64 CREW SHELTER During the rainy season when gillnetting at night, a tarpaulin will greatly increase crew comfort. On 5.2 m boat an oar can be placed in the mast hole and the mast lashed to it. On longer boats the oar has to be supported by two transverse rope stays Removable peg 20 Mast Sailing rudder used to support the mast. Drill holes through beam for lashing of rudder. When not in use, oars and tarpaulin can be lashed to the mast so that they are not in the way for the fishing operation",
+    "73": "Timber remains the most common material for the construction of boats under 15 metres in length. There has been a change towards fibre-reinforced plastic in most developed countries and some developing countries but, in Africa, Asia and the Pacific, probably more than 90 percent of small fishing vessels are built of wood. The cost advantage of timber versus other materials is still sufficient to ensure that it will remain the dominant boatbuilding material for a long time to come in developing countries. However, unrestricted or illicit access to forest resources and the introduction of rational forestry management policies have caused and will continue to cause a scarcity of the sections of timbers traditionally favoured by boatbuilders. The resultant scarcity and high cost of good quality timber have not meant that less wooden boats are being built, but rather that vessel quality has deteriorated through the use of inferior timber and inadequate design strength. This updated and completely revised publication supersedes Revision 1 of FAO Fisheries Technical Paper 134 published in 1997. It follows an exhaustive study on structural timber design applied to wooden boat construction. The publication includes the designs of four small fishing vessels (from 5.2 to 8.5 metres), with comprehensive material specifications and lists, and provides detailed instructions for their construction, both planked and of plywood. The designs are appropriate for inshore and coastal fisheries and emphasis has been placed on relative ease of construction and minimum wastage of timber. ISBN 92-5-105201-8 ISSN 0429-9345 9\"789251\"052013\" TC/M/Y5649E/1/10.04/1800"
+   },
+   "left_out": {
+    "72": "too little text (a drawing or a blank page)"
+   },
+   "scores": {
+    "1": [
+     0.993,
+     1.0
+    ],
+    "2": [
+     0.995,
+     0.893
+    ],
+    "3": [
+     0.985,
+     1.0
+    ],
+    "4": [
+     0.993,
+     0.986
+    ],
+    "5": [
+     0.991,
+     0.99
+    ],
+    "6": [
+     0.987,
+     0.924
+    ],
+    "7": [
+     0.984,
+     0.957
+    ],
+    "8": [
+     0.986,
+     0.985
+    ],
+    "9": [
+     0.987,
+     0.974
+    ],
+    "10": [
+     0.986,
+     0.968
+    ],
+    "11": [
+     0.971,
+     0.968
+    ],
+    "12": [
+     0.949,
+     1.0
+    ],
+    "13": [
+     0.971,
+     1.0
+    ],
+    "14": [
+     0.952,
+     1.0
+    ],
+    "15": [
+     0.991,
+     0.722
+    ],
+    "16": [
+     0.984,
+     0.76
+    ],
+    "17": [
+     0.982,
+     0.731
+    ],
+    "18": [
+     0.987,
+     0.826
+    ],
+    "19": [
+     0.985,
+     0.722
+    ],
+    "20": [
+     0.984,
+     1.0
+    ],
+    "21": [
+     0.976,
+     0.938
+    ],
+    "22": [
+     0.987,
+     0.934
+    ],
+    "23": [
+     0.985,
+     0.986
+    ],
+    "24": [
+     0.967,
+     0.871
+    ],
+    "25": [
+     0.983,
+     0.982
+    ],
+    "26": [
+     0.977,
+     1.0
+    ],
+    "27": [
+     0.986,
+     0.973
+    ],
+    "28": [
+     0.983,
+     0.985
+    ],
+    "29": [
+     0.958,
+     1.0
+    ],
+    "30": [
+     0.986,
+     1.0
+    ],
+    "31": [
+     0.976,
+     1.0
+    ],
+    "32": [
+     0.986,
+     1.0
+    ],
+    "33": [
+     0.985,
+     0.979
+    ],
+    "34": [
+     0.987,
+     1.0
+    ],
+    "35": [
+     0.987,
+     0.987
+    ],
+    "36": [
+     0.978,
+     1.0
+    ],
+    "37": [
+     0.98,
+     0.964
+    ],
+    "38": [
+     0.972,
+     1.0
+    ],
+    "39": [
+     0.987,
+     0.984
+    ],
+    "40": [
+     0.985,
+     0.987
+    ],
+    "41": [
+     0.988,
+     1.0
+    ],
+    "42": [
+     0.983,
+     0.936
+    ],
+    "43": [
+     0.992,
+     0.979
+    ],
+    "44": [
+     0.988,
+     0.981
+    ],
+    "45": [
+     0.986,
+     0.99
+    ],
+    "46": [
+     0.986,
+     0.983
+    ],
+    "47": [
+     0.986,
+     0.984
+    ],
+    "48": [
+     0.985,
+     0.989
+    ],
+    "49": [
+     0.983,
+     0.95
+    ],
+    "50": [
+     0.986,
+     0.961
+    ],
+    "51": [
+     0.987,
+     1.0
+    ],
+    "52": [
+     0.979,
+     0.936
+    ],
+    "53": [
+     0.989,
+     0.981
+    ],
+    "54": [
+     0.986,
+     0.993
+    ],
+    "55": [
+     0.988,
+     0.951
+    ],
+    "56": [
+     0.985,
+     0.987
+    ],
+    "57": [
+     0.985,
+     1.0
+    ],
+    "58": [
+     0.976,
+     0.983
+    ],
+    "59": [
+     0.988,
+     0.991
+    ],
+    "60": [
+     0.979,
+     0.984
+    ],
+    "61": [
+     0.994,
+     0.992
+    ],
+    "62": [
+     0.986,
+     1.0
+    ],
+    "63": [
+     0.989,
+     0.974
+    ],
+    "64": [
+     0.98,
+     0.973
+    ],
+    "65": [
+     0.986,
+     0.996
+    ],
+    "66": [
+     0.983,
+     0.975
+    ],
+    "67": [
+     0.983,
+     0.896
+    ],
+    "68": [
+     0.991,
+     0.979
+    ],
+    "69": [
+     0.981,
+     1.0
+    ],
+    "70": [
+     0.99,
+     0.979
+    ],
+    "71": [
+     0.989,
+     0.989
+    ],
+    "72": [
+     0.0,
+     0.0
+    ],
+    "73": [
+     0.984,
+     0.996
+    ]
+   }
+  }
+ }
+}

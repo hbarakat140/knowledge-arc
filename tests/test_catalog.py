@@ -299,6 +299,32 @@ class NavigationTags(unittest.TestCase):
             self.assertEqual(listed, tagged[c["id"]], c["id"])
 
 
+class MachineReadText(unittest.TestCase):
+    """catalog/ocr/<id>.json (B2, 3 Dec 2026): scanned pages read by machine
+    once and checked (scripts/ocr_scans.py), indexed by the build."""
+
+    def test_kept_text_belongs_to_its_row(self):
+        import json
+        from ocr_scans import row_files
+        rows = {r["id"]: r for r in cl.read_csv(cl.CATALOG)[1]}
+        for path in sorted(cl.OCR.glob("*")):
+            self.assertRegex(path.name, r"^T[1239]-\d{3}\.json$")
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(data["id"], path.stem)
+            row = rows.get(data["id"])
+            self.assertIsNotNone(row, f"{path.name}: not in the catalog")
+            self.assertIn("read by machine", row["notes"], f"{row['id']}: the notes say its pages were read by machine")
+            mine = {rel for rel, _ in row_files(row, ".")}
+            for rel, f in data["files"].items():
+                self.assertIn(rel, mine, f"{path.name}: {rel} is not one of {row['id']}'s files")
+                self.assertRegex(f["sha256"], r"^[0-9a-f]{64}$")
+                self.assertFalse(set(f["pages"]) & set(f["left_out"]), rel)
+                for n, text in f["pages"].items():
+                    self.assertRegex(n, r"^[1-9]\d*$")
+                    self.assertGreaterEqual(len(text), 80, f"{rel} page {n}")
+                    self.assertNotRegex(text, r"[\x00-\x1f]", f"{rel} page {n}")
+
+
 class CoverageLint(unittest.TestCase):
     """catalog/coverage.csv and catalog/rejected.csv drive the scan."""
 

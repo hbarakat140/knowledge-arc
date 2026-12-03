@@ -9,3 +9,6 @@
 # then run the build with that Python:  .venv-build\Scripts\python scripts\assemble.py ...
 libzim==4.1.0
 pypdf==7.1.1
+# pypdf needs it to read PDFs encrypted with AES (with an empty password),
+# e.g. the USDA Wood Handbook; without it their text is silently missing.
+cryptography==51.0.0

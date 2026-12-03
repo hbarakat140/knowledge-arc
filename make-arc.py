@@ -10,7 +10,7 @@
 Windows: double-click make-arc.bat. Mac: double-click make-arc.command.
 
 What it does:
-  1. Sets up the two build packages (search inside the guides) in
+  1. Sets up the build packages (search inside the guides) in
      .venv-build, next to this file. If that can't be done (Python older than
      3.11, no internet to PyPI), it says what the arc will lack and asks.
   2. Checks the drive: big enough, and formatted exFAT (or NTFS, APFS, ext4),
@@ -31,7 +31,7 @@ drive up to date with the catalog: new items are added.
 Needs Python 3.11 or newer and nothing else (3.9 and 3.10 build an arc
 without the searchable guides). make-arc.bat and make-arc.command use the
 computer's own Python when it is new enough, and otherwise fetch a portable
-one (scripts/portable-python.txt); with that one, the two build packages go
+one (scripts/portable-python.txt); with that one, the build packages go
 into it directly, not into .venv-build. Windows, Mac and Linux all build the same
 arc: on one built on a Mac or Linux, the drive's browser for Windows is
 unpacked when the full library is first opened on a Windows computer.
@@ -87,6 +87,7 @@ def has_build_packages():
     try:
         import libzim  # noqa: F401
         import pypdf  # noqa: F401
+        import cryptography  # noqa: F401  (pypdf: PDFs encrypted with AES)
         return True
     except ImportError:
         return False
@@ -95,7 +96,7 @@ def has_build_packages():
 def without_search(args, why):
     """Say plainly what an arc built without the build packages lacks, and
     ask before going on (unless --yes)."""
-    say(f"\nThe two build packages that make the guides searchable can't be used: {why}\n"
+    say(f"\nThe build packages that make the guides searchable can't be used: {why}\n"
         "Without them the arc still works: every guide and collection opens. But the library\n"
         "opens on a plain list of collections instead of the arc's subjects, and the guides are\n"
         "not searchable.\n"
@@ -147,7 +148,7 @@ def ensure_build_packages(args):
         if not venv_python().exists():
             say("Setting up the build packages (a few MB, once) in .venv-build ...")
             subprocess.run([sys.executable, "-m", "venv", str(VENV)], check=True)
-        check = [str(venv_python()), "-c", "import libzim, pypdf"]
+        check = [str(venv_python()), "-c", "import libzim, pypdf, cryptography"]
         if subprocess.run(check, capture_output=True).returncode:
             pip_install(venv_python())
             subprocess.run(check, check=True)

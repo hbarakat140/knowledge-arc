@@ -994,14 +994,12 @@ class ArcCollectionTest(LibraryServerTest):
         self.assertNotIn("diy.stackexchange.com_en_all_2026-01/Only_in_second", topic)
         self.assertNotIn("In_neither", topic)
 
-    def test_guides_are_searchable_page_by_page(self):
-        """B1: each page of a guide with text becomes its own search entry,
-        opening the guide at that page; the guide's own entry keeps its name."""
-        texts = ["Page one tells how to boil water for one full minute before drinking it safely at home.",
-                 "Page two explains chlorine bleach doses: two drops per litre, then wait thirty minutes."]
+    def stage_pdf(self, texts):
+        """Stage guide A as a real PDF with one page per text ("" = a page with
+        no text, like a scan), recorded as downloaded. Returns its bytes."""
         body = []
         for n, text in enumerate(texts):
-            stream = f"BT /F1 12 Tf 60 780 Td ({text}) Tj ET".encode("latin-1")
+            stream = f"BT /F1 12 Tf 60 780 Td ({text}) Tj ET".encode("latin-1") if text else b""
             body.append((b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents %d 0 R "
                          b"/Resources << /Font << /F1 3 0 R >> >> >>" % (5 + 2 * n),
                          b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream"))
@@ -1026,6 +1024,13 @@ class ArcCollectionTest(LibraryServerTest):
         state[A] = {"size": len(out.getvalue()), "mtime_ns": (self.staging / A).stat().st_mtime_ns,
                     "sha256": hashlib.sha256(out.getvalue()).hexdigest()}
         state_path.write_text(json.dumps(state), encoding="utf-8")
+        return out.getvalue()
+
+    def test_guides_are_searchable_page_by_page(self):
+        """B1: each page of a guide with text becomes its own search entry,
+        opening the guide at that page; the guide's own entry keeps its name."""
+        self.stage_pdf(["Page one tells how to boil water for one full minute before drinking it safely at home.",
+                        "Page two explains chlorine bleach doses: two drops per litre, then wait thirty minutes."])
         zim = self.build()
         guide = A[len("arc/"):]
         for n in (1, 2):
@@ -1037,6 +1042,52 @@ class ArcCollectionTest(LibraryServerTest):
         found = list(Searcher(zim).search(Query().set_query("chlorine")).get_results(0, 10))
         self.assertIn(f"{guide}.p2.html", found, "a word on page 2 finds page 2")
         self.assertNotIn(f"{guide}.p1.html", found)
+
+    OWN = "Page one tells how to boil water for one full minute before drinking it safely at home."
+    SCANNED = "A scanned page on a rocket stove built from clay and sawdust for a small kitchen at home."
+
+    def write_ocr(self, sha):
+        """catalog/ocr/T2-001.json next to the test catalog: page 2 read by
+        machine (page 1 has text of its own, which must win)."""
+        (self.catalog.parent / "ocr").mkdir(exist_ok=True)
+        (self.catalog.parent / "ocr" / "T2-001.json").write_text(json.dumps(
+            {"id": "T2-001", "read": "2026-12-03", "engine": "test", "check": "test",
+             "files": {A: {"sha256": sha, "pages": {"1": "Machine text that must not replace page one's own words.",
+                                                     "2": self.SCANNED},
+                           "left_out": {}, "scores": {}}}}), encoding="utf-8")
+
+    def test_scanned_pages_are_searchable_by_their_machine_read_text(self):
+        """B2: a page with no text of its own is indexed with the text kept in
+        catalog/ocr, and says it was read by machine."""
+        body = self.stage_pdf([self.OWN, ""])
+        self.write_ocr(hashlib.sha256(body).hexdigest())
+        zim = self.build()
+        guide = A[len("arc/"):]
+        entry = zim.get_entry_by_path(f"{guide}.p2.html")
+        self.assertTrue(entry.title.endswith(arczim.MACHINE), entry.title)
+        page2 = bytes(entry.get_item().content).decode("utf-8")
+        self.assertIn("Text read by machine", page2)
+        self.assertIn("rocket stove", page2)
+        page1 = bytes(zim.get_entry_by_path(f"{guide}.p1.html").get_item().content).decode("utf-8")
+        self.assertIn("boil water", page1)
+        self.assertNotIn("Text read by machine", page1)
+        self.assertNotIn("Machine text", page1, "a page's own text wins")
+        from libzim.search import Query, Searcher
+        found = list(Searcher(zim).search(Query().set_query("sawdust")).get_results(0, 10))
+        self.assertIn(f"{guide}.p2.html", found)
+
+    def test_a_changed_scan_loses_its_machine_read_text(self):
+        """The text is pinned to the file's sha-256: a changed file is built
+        without it, and the build says so."""
+        self.stage_pdf([self.OWN, ""])
+        self.write_ocr("0" * 64)
+        self.add_zims()
+        code, out = self.assemble()
+        self.assertEqual(code, 0, out)
+        self.assertIn("changed since their scanned pages were read by machine", out)
+        from libzim.reader import Archive
+        zim = Archive(str(self.drive / ARC_ZIM))
+        self.assertFalse(zim.has_entry_by_path(f"{A[len('arc/'):]}.p2.html"))
 
     def test_reader_shows_collections_under_the_arc_bar(self):
         """Step 3: a collection's pages open in site/read.html, under the arc's

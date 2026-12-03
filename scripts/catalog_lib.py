@@ -232,3 +232,22 @@ def file_list(row, folder=None):
 def part_labels(row, folder=None):
     """{file name: label} for a row with a pinned file list (else {})."""
     return {f["file"]: f["label"] for f in file_list(row, folder)}
+
+
+# Scanned pages read by machine once (scripts/ocr_scans.py), checked, and kept
+# in catalog/ocr/<id>.json, so the build can index them with no OCR program
+# (B2, owner 3 Dec 2026). Each file is pinned by its sha-256: a changed file
+# loses its machine-read text until it is read again.
+OCR = REPO / "catalog" / "ocr"
+
+
+def ocr_text(row, folder=None):
+    """{drive path: {"sha256": str, "pages": {page number: text}}} kept for
+    this row's scanned pages, or {} if none."""
+    import json
+    path = Path(folder or OCR) / f"{row['id']}.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {rel: {"sha256": f["sha256"], "pages": {int(n): t for n, t in f["pages"].items()}}
+            for rel, f in data["files"].items()}

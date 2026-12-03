@@ -415,9 +415,10 @@ def zim_checker(drive, overlay=None):
 
 
 def build_arc_zim(drive, placed, all_ids, version_line, folder, publishers, edition=None,
-                  out=None, overlay=None, zim_has=None):
+                  out=None, overlay=None, zim_has=None, ocr_folder=None):
     """Write arc/site/<arczim.FILE_NAME> (under out, if given: the pocket
-    kit); return its drive path."""
+    kit); return its drive path. ocr_folder: where the scanned pages read by
+    machine are kept (catalog/ocr, next to the catalog in use)."""
     rel_out = f"{frontdoor.SITE}/{arczim.FILE_NAME}"
     pages, linked = frontdoor.build_served(drive, placed, all_ids, rel_out, version_line, folder, publishers,
                                            edition=edition, overlay=overlay, zim_has=zim_has)
@@ -434,10 +435,15 @@ def build_arc_zim(drive, placed, all_ids, version_line, folder, publishers, edit
         owner = names.get(rel) or names.get(rel.rsplit("/", 1)[0])
         title = owner if rel in names else (f"{owner}: {Path(rel).stem}" if owner else Path(rel).name)
         files.append((frontdoor.zim_path(rel), src, title))
+    ocr = {frontdoor.zim_path(rel): read for r in placed
+           for rel, read in cl.ocr_text(r, ocr_folder).items()}
+    notes = []
     n = arczim.build(Path(out or drive) / rel_out, pages, files, "Knowledge Arc",
                      "Offline library: subjects, topics and guides", dt.date.today().isoformat(),
-                     frontdoor.guide_page, frontdoor.guide_part_page)
+                     frontdoor.guide_page, frontdoor.guide_part_page, ocr=ocr, notes=notes)
     print(f"  {len(pages)} pages and {len(files)} files packed ({n} entries)")
+    for note in notes:
+        print(f"NOTE{' (pocket kit)' if out else ''}: {note}")
     return rel_out
 
 
@@ -593,7 +599,8 @@ def build_pages(drive, placed, rows, fields, publishers, args, version, server, 
     if arc_ok:
         try:
             rel = build_arc_zim(drive, placed, all_ids, version[0], args.frontdoor, publishers,
-                                edition=edition, out=out, overlay=overlay, zim_has=zim_has)
+                                edition=edition, out=out, overlay=overlay, zim_has=zim_has,
+                                ocr_folder=Path(args.catalog).parent / "ocr")
             print(f"The arc's own collection: {cl.KIT + '/' if out else ''}{rel}")
         except Exception as e:   # the rest of the drive is still good
             problems.append(("arc collection", f"{arczim.FILE_NAME} was not built: {e}"))
