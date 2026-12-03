@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -1196,6 +1197,36 @@ class ArcCollectionTest(LibraryServerTest):
         self.assertIn(b"foreach ($d in @('arc\\site', 'arc\\collections'))", (self.drive / PS1).read_bytes())
         how = (self.drive / "arc/site/how.html").read_text(encoding="utf-8")
         self.assertNotIn(arczim.FILE_NAME, how, "no Android line without the app")
+
+    def test_a_collection_that_cannot_be_read_back_is_deleted(self):
+        """libzim on Windows writes a broken header past 2 GiB yet says "ready"
+        (3 Dec 2026): the same header, broken by hand, must be caught."""
+        self.build()
+        bad = self.drive / "broken.zim"
+        shutil.copyfile(self.drive / ARC_ZIM, bad)
+        with open(bad, "r+b") as f:   # urlPtrPos, as libzim leaves it past 2 GiB on Windows
+            f.seek(32)
+            f.write(b"\xff" * 8)
+        with self.assertRaisesRegex(RuntimeError, "cannot be read back"):
+            arczim.readable(bad)
+        self.assertFalse(bad.exists())
+        arczim.readable(self.drive / ARC_ZIM)   # a good one passes
+
+    def test_an_unreadable_collection_is_a_problem_and_never_lands(self):
+        self.add_zims()
+        real = arczim.readable
+
+        def broken(path):
+            raise RuntimeError("the collection just written cannot be read back: test")
+        arczim.readable = broken
+        try:
+            code, out = self.assemble()
+        finally:
+            arczim.readable = real
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("cannot be read back", out)
+        self.assertFalse((self.drive / ARC_ZIM).exists())
+        self.assertEqual(list((self.drive / "arc/site").glob("*.part*")), [], "no half-built file left")
 
 
 class PocketKitTest(Fixture):

@@ -93,6 +93,31 @@ def sha256(path):
     return h.hexdigest()
 
 
+# libzim's Windows build (4.1.0, 4.0.0 and 3.13.1 alike, tested 3 Dec 2026)
+# writes -1 for every position past 2 GiB in a ZIM's header: the file says
+# "ready" but no reader can open it, and kiwix-serve leaves it out silently.
+WINDOWS_LIMIT = 2 ** 31
+
+
+def readable(path):
+    """Open the ZIM just written and read it through (its own checksum);
+    delete it and raise if it is broken, so a bad file never lands on a drive."""
+    from libzim.reader import Archive
+    try:
+        ok = Archive(str(path)).check()
+        why = "its checksum does not match"
+    except RuntimeError as e:
+        ok, why = False, str(e)
+    if ok:
+        return
+    size = Path(path).stat().st_size
+    Path(path).unlink(missing_ok=True)
+    if os.name == "nt" and size >= WINDOWS_LIMIT:
+        why = (f"it is {size / 1e9:.2f} GB and libzim on Windows cannot write a collection over "
+               f"{WINDOWS_LIMIT / 1e9:.2f} GB ({why}). For now, build this edition on a Mac or Linux")
+    raise RuntimeError(f"the collection just written cannot be read back: {why}")
+
+
 def build(out, pages, files, title, description, date, guide_page=None, part_page=None,
           ocr=None, notes=None):
     """Write the ZIM to `out`.
@@ -254,11 +279,15 @@ def build(out, pages, files, title, description, date, guide_page=None, part_pag
                     c.add_item(PagePart(f"{path}.p{n}.html", f"{file_title}, page {n}" + (MACHINE if machine else ""),
                                         part_page(file_title, name, n, text, machine), text))
                     guides += 1
-    os.replace(tmp, out)
-    # libzim (on Windows at least) leaves its working index files next to the
-    # .part file; they must not land on the drive.
-    for left in out.parent.glob(glob.escape(tmp.name) + "_*"):
-        shutil.rmtree(left, ignore_errors=True) if left.is_dir() else left.unlink(missing_ok=True)
+    try:
+        readable(tmp)
+        os.replace(tmp, out)
+    finally:
+        tmp.unlink(missing_ok=True)   # a file that failed its check never stays
+        # libzim (on Windows at least) leaves its working index files next to
+        # the .part file; they must not land on the drive.
+        for left in out.parent.glob(glob.escape(tmp.name) + "_*"):
+            shutil.rmtree(left, ignore_errors=True) if left.is_dir() else left.unlink(missing_ok=True)
 
     def some(paths):
         return ", ".join(sorted(paths)[:12]) + (" ..." if len(paths) > 12 else "")
