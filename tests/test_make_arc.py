@@ -121,6 +121,48 @@ class PocketBudgetTest(unittest.TestCase):
         self.assertLess(size, 29e9)
 
 
+class EditionSizesInTheDocsTest(unittest.TestCase):
+    """The edition sizes people read come from one place: make-arc.py's
+    estimate of what each edition needs on the drive (needed_on_drive). Each
+    text that states a size must stay within 1 GB of it, so a catalog change
+    that moves an edition shows up here, not in a stranger's full drive."""
+
+    # (file, pattern, editions its numbers stand for, in order)
+    PLACES = [
+        ("README.md", r"\*\*Pocket\*\* \| about (\d+) GB", ["pocket"]),
+        ("README.md", r"\*\*Core\*\* \| about (\d+) GB", ["core"]),
+        ("README.md", r"\*\*Standard\*\* \| about (\d+) GB", ["standard"]),
+        ("README.md", r"\*\*Full\*\* \| about (\d+) GB", ["full"]),
+        ("docs/architecture.md", r"\| \*\*pocket\*\* \| ~(\d+) GB", ["pocket"]),
+        ("docs/architecture.md", r"\| \*\*core\*\* \| ~(\d+) GB", ["core"]),
+        ("docs/architecture.md", r"\| \*\*standard\*\* \| ~(\d+) GB", ["standard"]),
+        ("docs/architecture.md", r"\| \*\*full\*\* \| ~(\d+) GB", ["full"]),
+        ("catalog/README.md", r"about ([\d.]+) GB on the drive; limit", ["pocket"]),
+        ("catalog/README.md", r"so about (\d+), (\d+) and (\d+) GB on the drive", ["core", "standard", "full"]),
+        ("scripts/drive/MAINTENANCE.txt", r"the pocket edition, about (\d+) GB", ["pocket"]),
+        ("scripts/frontdoor.py", r'"core": \("Core edition", "about (\d+) GB', ["core"]),
+        ("scripts/frontdoor.py", r'"standard": \("Standard edition", "about (\d+) GB', ["standard"]),
+        ("scripts/frontdoor.py", r'"full": \("Full edition", "about (\d+) GB', ["full"]),
+        ("scripts/frontdoor.py", r"smallest edition \(about (\d+) GB", ["pocket"]),
+    ]
+
+    def test_every_stated_size_follows_make_arc(self):
+        import re
+        import catalog_lib as cl
+        rows = cl.read_csv(cl.CATALOG)[1]
+        need = {e: make_arc.needed_on_drive(make_arc.drive_rows(rows, e)) / 1e9 for e in cl.BUNDLES}
+        for name, pattern, editions in self.PLACES:
+            text = (REPO / name).read_text(encoding="utf-8")
+            found = re.findall(pattern, text)
+            self.assertEqual(len(found), 1, f"{name}: expected one match for {pattern!r}")
+            stated = found[0] if isinstance(found[0], tuple) else (found[0],)
+            for edition, value in zip(editions, stated):
+                with self.subTest(file=name, edition=edition):
+                    self.assertLessEqual(abs(float(value) - need[edition]), 1.0,
+                                         f"{name} says {value} GB for {edition}; make-arc.py estimates "
+                                         f"{need[edition]:.1f} GB: update the text")
+
+
 class BuildPackagesTest(unittest.TestCase):
     """Python older than 3.11 can't install libzim: make-arc says what the
     arc will lack and asks, instead of quietly building a lesser arc."""

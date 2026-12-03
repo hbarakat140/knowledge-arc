@@ -429,6 +429,8 @@ def do_pdf(row, dest, state, dry_run):
         if expected and size != expected:
             raise Failed(f"{target} is {size} bytes, catalog says {expected}")
         sha = sha256_file(target)
+        if row.get("sha256") and sha != row["sha256"]:
+            raise Failed(f"{target} has sha-256 {sha[:12]}..., catalog says {row['sha256'][:12]}...")
         state.put(dest, target, sha)
         return "present", size, sha, False
     if hosted.is_file():
@@ -436,6 +438,14 @@ def do_pdf(row, dest, state, dry_run):
     size = get_pdf(row["source_url"], target, expected)
     check_md5(row["source_url"], target)
     sha = sha256_file(target)
+    if row.get("sha256") and sha != row["sha256"]:
+        # Same size, other bytes: a quiet reprint, or not the file that was
+        # read and checked (rule 1). Kept aside, like a size mismatch.
+        bad = target.with_name(target.name + ".sha-mismatch")
+        os.replace(target, bad)
+        raise Failed(f"sha-256 {sha[:12]}... differs from the catalog's {row['sha256'][:12]}... "
+                     f"(the publisher changed the file?). Kept as {bad.name} for a look; if it is "
+                     "the right document, read it again and update the row.")
     state.put(dest, target, sha)
     return "downloaded", size, sha, True
 

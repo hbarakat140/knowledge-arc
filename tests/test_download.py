@@ -219,6 +219,28 @@ class PdfResumeTest(unittest.TestCase):
         self.assertEqual(self.mirror.ranges, [0, 100 * 1024, 200 * 1024, 300 * 1024])
         self.assertFalse(target.with_name("big.pdf.part").exists())
 
+    def fetch_row(self, sha):
+        self.mirror = Mirror("fast")
+        dest = Path(self.tmp.name) / "dest"
+        row = {"source_url": self.mirror.url, "folder": "arc/guides/x/book.pdf",
+               "size_bytes": str(len(PAYLOAD)), "sha256": sha}
+        with contextlib.redirect_stdout(io.StringIO()):
+            return dest / row["folder"], download.do_pdf(row, dest, download.State(dest), False)
+
+    def test_a_pdf_with_its_pinned_sha_is_taken(self):
+        target, (status, *_) = self.fetch_row(hashlib.sha256(PAYLOAD).hexdigest())
+        self.assertEqual(status, "downloaded")
+        self.assertEqual(target.read_bytes(), PAYLOAD)
+
+    def test_a_pdf_of_the_right_size_but_other_bytes_is_kept_aside(self):
+        """The publisher quietly changed the file: same size, other bytes."""
+        with self.assertRaises(download.Failed) as e:
+            self.fetch_row("0" * 64)
+        target = Path(self.tmp.name) / "dest/arc/guides/x/book.pdf"
+        self.assertFalse(target.exists())
+        self.assertEqual(target.with_name("book.pdf.sha-mismatch").read_bytes(), PAYLOAD)
+        self.assertIn("differs from the catalog's", str(e.exception))
+
 
 class HostedTest(unittest.TestCase):
     """Files whose sites block scripts are copied from the repository (hosted/)."""
