@@ -312,6 +312,16 @@ class PreflightTest(unittest.TestCase):
         there.write_bytes(b"abc")
         self.assertEqual([r["id"] for r in preflight.to_fetch(rows, self.root)], ["A"])
 
+    def test_a_pinned_list_kept_in_hosted_is_not_asked(self):
+        """T2-311 (the DELF samples): every pinned file is in hosted/, so the
+        website (which puts a bot check in front of them) is never asked."""
+        cl = download.cl
+        row = next(r for r in cl.read_csv(cl.CATALOG)[1] if r["id"] == "T2-311")
+        self.assertTrue(preflight.hosted(row))
+        self.assertEqual(preflight.to_fetch([row], self.root), [])
+        self.answer(error=AssertionError("the website was asked"))
+        self.assertIsNone(preflight.probe(row))
+
     def test_quick_asks_one_item_per_site_thorough_asks_all(self):
         rows = [self.row(f"A{i}", f"https://a.org/{i}.pdf") for i in range(3)] + \
                [self.row("B", "https://b.org/b.pdf")]

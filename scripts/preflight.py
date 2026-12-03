@@ -54,11 +54,19 @@ def fetched(row, staging):
     return bool(download.State(dest).get(dest, target))
 
 
+def hosted_dir(row):
+    return download.HOSTED / row["folder"].removeprefix(cl.KIT + "/")
+
+
 def hosted(row):
-    """Kept in this repository, so download.py copies it (pdf and software
-    rows only; a pocket-kit row's folder starts with cl.KIT on a bigger drive)."""
-    folder = row["folder"].removeprefix(cl.KIT + "/")
-    return download.kind_of(row)[0] in ("pdf", "archive") and (download.HOSTED / folder).is_file()
+    """Kept in this repository, so download.py copies it: a pdf or software
+    file, or a pinned file list whose every file is in hosted/<folder>/
+    (a pocket-kit row's folder starts with cl.KIT on a bigger drive)."""
+    kind = download.kind_of(row)[0]
+    if kind == "file-list":
+        files = cl.file_list(row)
+        return bool(files) and all((hosted_dir(row) / f["file"]).is_file() for f in files)
+    return kind in ("pdf", "archive") and hosted_dir(row).is_file()
 
 
 def to_fetch(rows, staging):
@@ -108,7 +116,11 @@ def probe(row):
             if len(files) != cl.file_count(row):   # download.py's first check
                 return ItemOnly(f"catalog/files/{row['id']}.csv lists {len(files)} files, "
                                 f"the row expects {cl.file_count(row)}")
-            url, name = files[0]["url"], files[0]["file"]
+            # ask about a file that really comes from the internet
+            first = next((f for f in files if not (hosted_dir(row) / f["file"]).is_file()), None)
+            if first is None:
+                return None
+            url, name = first["url"], first["file"]
         else:
             url, name = row["source_url"], row["folder"]
         with download.open_url(url, 0, 1023, timeout=PROBE_TIMEOUT) as r:
