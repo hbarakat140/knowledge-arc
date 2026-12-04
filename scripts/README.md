@@ -122,7 +122,7 @@ python -m unittest discover -s tests
 - schema, ID format, and that every publisher exists
 - English only, plain file names, the right tier folder
 - Tier 1 is PDF or HTML only
-- navigation tags: every subject has a topic, every row has a valid shelf, audience, job and topics, and `coverage.csv` `covered_by` matches the topic tags
+- navigation tags: every subject has a topic, every row has a valid shelf, audience, job and topics, and `coverage.csv` `covered_by` matches the topic tags, in catalog order (`python scripts/catalog_lib.py --sync-coverage` rewrites it); every document outside pocket carries `catalog_lib.BIG_MARK` in its notes
 - no two rows share a path
 
 Run it after every catalog edit.

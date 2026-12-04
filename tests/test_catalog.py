@@ -297,6 +297,8 @@ class NavigationTags(unittest.TestCase):
         for c in self.coverage:
             listed = set(filter(None, c["covered_by"].split(";")))
             self.assertEqual(listed, tagged[c["id"]], c["id"])
+            self.assertEqual(c["covered_by"], cl.covered_by(self.rows, c["id"]),
+                             f"{c['id']}: run python scripts/catalog_lib.py --sync-coverage")
 
 
 class MachineReadText(unittest.TestCase):
@@ -389,30 +391,19 @@ class Selection(unittest.TestCase):
         self.assertTrue({r["id"] for r in rows if r["shelf"] == "software" and r["bundle"] != "decision"} <= ids,
                         "everything needed to run it")
         # Every single document (PDF) goes in the pocket edition: they are small.
-        # Except big documents the owner placed in core and up, one by one:
-        # two OpenStax textbooks (22 Nov 2026); four more OpenStax books, the
-        # NIST time book, the EU soil atlas, OpenStax Introduction to Computer
-        # Science and the MicroPython book; for history and society, eleven OpenStax
-        # textbooks, five ILO business manuals, two big children's books and the
-        # King James Bible; for languages, the scanned FSI and Peace Corps courses,
-        # bigger courses, the OpenStax writing guide, HSE signs and the braille
-        # rulebook (23 Nov 2026, case by case); for the arts, the college music
-        # theory textbook and Smarthistory's two art history volumes (24 Nov 2026).
-        big_books = {"T2-319", "T2-329", "T2-330","T2-153", "T3-075", "T3-078", "T3-079", "T3-080", "T3-081", "T2-212", "T2-230", "T3-083", "T2-240",
-                     "T3-098", "T3-099", "T3-103", "T3-104", "T3-105", "T3-106", "T3-108", "T3-122", "T3-123",
-                     "T3-124", "T3-125", "T2-257", "T2-258", "T2-259", "T2-260", "T2-261", "T2-242", "T2-254", "T3-112",
-                     "T3-127", "T3-128", "T3-129", "T3-130", "T3-134", "T3-135", "T3-136", "T3-137", "T3-138",
-                     "T3-139", "T3-140", "T3-141", "T3-149", "T3-150", "T3-151", "T3-152", "T3-153", "T3-154",
-                     "T2-292", "T2-293", "T3-167",
-                     # 30 Nov 2026 (growing the library): the reason is in each row's notes
-                     "T3-180", "T3-183", "T2-399", "T3-184", "T3-185", "T3-186",
-                     "T3-190", "T3-191", "T3-192", "T3-193", "T3-194", "T2-422", "T3-196",
-                     # 2 Dec 2026 (batch 3): the Practical Action briefs, standard
-                     "T2-425"}
-        self.assertNotIn("pocket", {r["bundle"] for r in rows if r["id"] in big_books})
-        docs = [r["id"] for r in rows if not r["format"].startswith("zim") and r["bundle"] != "decision"
-                and r["id"] not in big_books]
-        self.assertEqual([i for i in docs if i not in ids], [], "documents outside the pocket edition")
+        # Except big documents the owner placed in core and up, one by one
+        # (22 Nov to 2 Dec 2026: OpenStax and other big textbooks, scanned
+        # courses, the Practical Action briefs...): their notes carry
+        # cl.BIG_MARK and the reason (the mark replaced a list here, 4 Dec 2026).
+        for r in rows:
+            if r["format"].startswith("zim") or r["bundle"] == "decision":
+                continue
+            if cl.is_big_document(r):
+                self.assertNotEqual(r["bundle"], "pocket", f"{r['id']}: marked big, yet in pocket")
+            else:
+                self.assertTrue(r["id"] in ids, f"{r['id']}: a document outside the pocket edition needs "
+                                            f"'{cl.BIG_MARK}' in its notes, with the reason")
+        self.assertFalse([r["id"] for r in rows if r["format"].startswith("zim") and cl.is_big_document(r)])
         # 32 GB cards hold about 31.9e9 bytes; leave room for the guides
         # without a size, the arc's own collection and the unpacked programs.
         # Owner, 23 Nov 2026: cut pocket to fit at the end of the content review

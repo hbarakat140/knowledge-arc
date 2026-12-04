@@ -119,6 +119,37 @@ BUNDLES = ["pocket", "core", "standard", "full"]
 
 _REPLACES = re.compile(r"REPLACES (T\d-\d{3})(?:\.\.(T\d-\d{3}))?")
 
+# Every document (anything that isn't a ZIM) goes in the pocket edition,
+# except big ones the owner places in core and up one by one: their notes
+# say so with this mark, and the reason (catalog test).
+BIG_MARK = "BIG DOCUMENT: core and up, not pocket."
+
+
+def is_big_document(row):
+    return BIG_MARK in row.get("notes", "")
+
+
+def covered_by(rows, topic_id):
+    """coverage.csv's `covered_by` for a topic: the ids of the rows tagged
+    with it, in catalog order."""
+    return ";".join(r["id"] for r in rows if topic_id in topics(r))
+
+
+def sync_coverage(catalog=CATALOG, coverage=COVERAGE):
+    """Rewrite coverage.csv's `covered_by` from the catalog's topic tags.
+    Returns the topic ids that changed."""
+    rows = read_csv(catalog)[1]
+    fields, topic_rows = read_csv(coverage)
+    changed = []
+    for t in topic_rows:
+        want = covered_by(rows, t["id"])
+        if t["covered_by"] != want:
+            t["covered_by"] = want
+            changed.append(t["id"])
+    if changed:
+        write_csv_atomic(coverage, fields, topic_rows)
+    return changed
+
 
 def read_csv(path):
     with open(path, encoding="utf-8", newline="") as f:
@@ -251,3 +282,13 @@ def ocr_text(row, folder=None):
     data = json.loads(path.read_text(encoding="utf-8"))
     return {rel: {"sha256": f["sha256"], "pages": {int(n): t for n, t in f["pages"].items()}}
             for rel, f in data["files"].items()}
+
+
+if __name__ == "__main__":
+    # python scripts/catalog_lib.py --sync-coverage: after changing rows'
+    # topic tags, bring coverage.csv's covered_by in line (the catalog test
+    # asks for it).
+    if sys.argv[1:] != ["--sync-coverage"]:
+        sys.exit("usage: python scripts/catalog_lib.py --sync-coverage")
+    done = sync_coverage()
+    print(f"covered_by updated for {len(done)} topic(s){': ' + ', '.join(done) if done else ''}.")
