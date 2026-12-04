@@ -277,10 +277,10 @@ def still_to_fetch(rows, staging):
 
 def needed_on_drive(rows):
     """Catalog sizes, plus the arc's own collection (a second copy of every
-    document; a third with the pocket kit's own collection) and EXTRA."""
+    document, in its part books; the pocket kit's collection opens the
+    drive's pocket parts, so no third copy) and EXTRA."""
     docs = sum(int(r["size_bytes"] or 0) for r in rows if r["format"] != "zim" and r["shelf"] != "software")
-    kit = any(r["folder"].startswith(cl.KIT + "/") for r in rows)
-    return sum(int(r["size_bytes"] or 0) for r in rows) + docs * (2 if kit else 1) + EXTRA
+    return sum(int(r["size_bytes"] or 0) for r in rows) + docs + EXTRA
 
 
 def space_needed(rows, drive, staging):

@@ -134,7 +134,9 @@ PART 1: WITHOUT INTERNET
 
    c) Open Kiwix and open the files ending in .zim: first
       arc > site > knowledge-arc_en_all.zim (the subjects and guides), then
-      those in arc > collections.
+      those in arc > collections. The files in arc > site whose names
+      start with knowledge-arc_en_guides hold the guides' PDFs; on a phone,
+      open the guides from the Files app instead (step d).
 
    d) The guides (PDFs) also open from the Files app. If the phone has no
       PDF reader, install MuPDF from arc > software > android.

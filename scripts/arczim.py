@@ -1,7 +1,14 @@
 """Pack the arc's own collection: the website's pages (full-library version),
-the guides (PDFs) and a few system files into one ZIM, with the guides' text
-in the search index. kiwix-serve then shows the arc as one website with one
-search, and the Kiwix app on Android shows the same subjects.
+the guides' text and a few system files in one ZIM (the main book), with the
+guides' text in the search index. kiwix-serve then shows the arc as one
+website with one search, and the Kiwix app on Android shows the same subjects.
+
+The guides' PDF files themselves go in part books next to it, one per subject
+(pocket items apart from the bigger editions' ones, so a pocket copy takes
+only its own parts), each under PART_LIMIT: libzim on Windows cannot write a
+ZIM over 2 GiB (see WINDOWS_LIMIT). The main book keeps a small page at each
+PDF's own path that forwards to the part holding it, so every link to a PDF
+works unchanged, "#page=n" included.
 
 Optional build dependencies (never needed by people using a drive):
     python -m venv .venv-build
@@ -26,6 +33,10 @@ from pathlib import Path
 
 BOOK = "knowledge-arc_en_all"          # the book's name in kiwix-serve addresses
 FILE_NAME = f"{BOOK}.zim"
+PART_PREFIX = "knowledge-arc_en_guides-"   # the part books: <prefix><subject>[-more][-<n>]
+# The most PDF bytes one part holds: under the 2 GiB limit with room for the
+# ZIM's own overhead (about 2% on the pocket guides).
+PART_LIMIT = 1_800_000_000
 
 MIMETYPES = {".html": "text/html", ".pdf": "application/pdf", ".csv": "text/csv",
              ".txt": "text/plain", ".png": "image/png"}
@@ -118,11 +129,127 @@ def readable(path):
     raise RuntimeError(f"the collection just written cannot be read back: {why}")
 
 
+def plan_parts(files, group_of, limit=None):
+    """Which part book holds each PDF: {zim path: book name}.
+    files: [(zim path, source file)]; group_of(zim path) -> (subject, pocket).
+    A subject's pocket PDFs and its bigger editions' PDFs go in separate parts
+    (<subject> and <subject>-more), so the pocket parts are the same on every
+    drive; a group over the limit continues in <name>-2, -3... (files in path
+    order)."""
+    limit = limit or PART_LIMIT
+    groups = {}
+    for path, src in sorted(files):
+        groups.setdefault(group_of(path), []).append((path, Path(src).stat().st_size))
+    plan = {}
+    for (subject, pocket), members in sorted(groups.items()):
+        base = PART_PREFIX + subject + ("" if pocket else "-more")
+        n, used = 1, 0
+        for path, size in members:
+            if size > limit:
+                raise RuntimeError(f"{path} is {size / 1e9:.2f} GB, more than one part of the arc's collection "
+                                   f"holds ({limit / 1e9:.2f} GB)")
+            if used and used + size > limit:
+                n, used = n + 1, 0
+            used += size
+            plan[path] = base + (f"-{n}" if n > 1 else "")
+    return plan
+
+
+def part_title(book):
+    """The name people see for a part, e.g. "Knowledge Arc guides: health (PDF files)"."""
+    rest = book[len(PART_PREFIX):]
+    n = ""
+    if rest.rsplit("-", 1)[-1].isdigit():
+        rest, n = rest.rsplit("-", 1)
+    more = rest.endswith("-more")
+    subject = rest[:-len("-more")] if more else rest
+    return (f"Knowledge Arc guides: {subject.replace('-', ' and ')}"
+            + (", bigger editions" if more else "") + (f", part {n}" if n else "") + " (PDF files)")
+
+
+def stub_page(title, book, path):
+    """Where a PDF's path was in the main book: a page that forwards to the
+    PDF in its part book, keeping "#page=n" (inline script; the plain link
+    works without it)."""
+    import html as html_lib
+    from urllib.parse import quote
+    target = f"/content/{quote(book)}/{quote(path)}"
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f'<title>{html_lib.escape(title)} · Knowledge Arc</title>\n'
+            f'<script>location.replace("{target}" + location.hash);</script>\n</head>\n<body>\n'
+            f'<p><a href="{target}">Open the guide (PDF): {html_lib.escape(title)}</a></p>\n</body>\n</html>\n')
+
+
+def build_part(out, book, files, date):
+    """Write one part book: the PDF files [(zim path, source file, title)] at
+    the same paths as in the main book, and a page listing them. No search
+    index: the main book carries their text."""
+    import html as html_lib
+    from urllib.parse import quote
+    from libzim.writer import Creator, FileProvider, Hint, Item, StringProvider
+
+    class Entry(Item):
+        def __init__(self, path, title, mime, provider, front):
+            super().__init__()
+            self.path, self.title, self.mime, self.provider, self.front = path, title, mime, provider, front
+
+        def get_path(self):
+            return self.path
+
+        def get_title(self):
+            return self.title
+
+        def get_mimetype(self):
+            return self.mime
+
+        def get_contentprovider(self):
+            return self.provider()
+
+        def get_hints(self):
+            return {Hint.FRONT_ARTICLE: self.front, Hint.COMPRESS: self.mime != "application/pdf"}
+
+        def get_indexdata(self):
+            return None
+
+    title = part_title(book)
+    rows = "".join(f'<li><a href="{quote(path)}">{html_lib.escape(t)}</a></li>\n' for path, _, t in sorted(files))
+    index = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+             f'<title>{html_lib.escape(title)}</title>\n</head>\n<body>\n<h1>{html_lib.escape(title)}</h1>\n'
+             '<p>The PDF files of the Knowledge Arc\'s guides on this subject. Their pages, search and '
+             'descriptions are in the Knowledge Arc collection; these are the files those pages open.</p>\n'
+             f'<ul>\n{rows}</ul>\n</body>\n</html>\n')
+    out = Path(out)
+    tmp = out.with_name(out.name + ".part")
+    tmp.unlink(missing_ok=True)
+    try:
+        with Creator(str(tmp)).config_indexing(False, "eng").config_verbose(False) as c:
+            c.set_mainpath("index.html")
+            for key, value in {"Name": book, "Title": title, "Description": title[:80], "Language": "eng",
+                               "Creator": "Knowledge Arc", "Publisher": "Knowledge Arc", "Date": date,
+                               "Tags": "_ftindex:no;_category:other"}.items():
+                c.add_metadata(key, value)
+            c.add_metadata("Illustration_48x48@1", icon_png(), "image/png")
+            c.add_item(Entry("index.html", title, "text/html", lambda: StringProvider(index), True))
+            for path, src, file_title in files:
+                c.add_item(Entry(path, file_title, MIMETYPES.get(Path(src).suffix.lower(), "application/octet-stream"),
+                                 lambda s=str(src): FileProvider(s), False))
+        readable(tmp)
+        os.replace(tmp, out)
+    finally:
+        tmp.unlink(missing_ok=True)
+        for left in out.parent.glob(glob.escape(tmp.name) + "_*"):
+            shutil.rmtree(left, ignore_errors=True) if left.is_dir() else left.unlink(missing_ok=True)
+    return len(files) + 1
+
+
 def build(out, pages, files, title, description, date, guide_page=None, part_page=None,
-          ocr=None, notes=None):
+          ocr=None, notes=None, elsewhere=None):
     """Write the ZIM to `out`.
     pages: {zim path: (title, html)}; "index.html" is the main page.
     files: [(zim path, source file, title)].
+    elsewhere: {zim path: part book} for the files kept in a part book
+    (plan_parts): their text, guide page and page parts go in as usual, but
+    their own path holds a page forwarding to the part (stub_page).
     guide_page(title, pdf_name, text, machine) -> html: for each PDF, a small page at
     <pdf path>.html that links to it and carries its text in the search index,
     so a search result is a readable page (kiwix shows snippets from the stored
@@ -133,6 +260,7 @@ def build(out, pages, files, title, description, date, guide_page=None, part_pag
     no searchable text and each file whose machine-read text no longer
     matches. Returns the number of entries."""
     ocr = ocr or {}
+    elsewhere = elsewhere or {}
     notes = notes if notes is not None else []
     no_text, changed = [], []
     from libzim.writer import Creator, FileProvider, Hint, IndexData, Item, StringProvider
@@ -201,6 +329,15 @@ def build(out, pages, files, title, description, date, guide_page=None, part_pag
         def get_indexdata(self):
             return Index(self.title, self.text or self.title)
 
+    class Stub(Page):
+        """A PDF's own path when the PDF is in a part book: forwards there.
+        Not searched (its guide page is) and not a front article."""
+        def get_hints(self):
+            return {Hint.FRONT_ARTICLE: False}
+
+        def get_indexdata(self):
+            return None
+
     class File(Item):
         def __init__(self, path, src, title):
             super().__init__()
@@ -262,7 +399,10 @@ def build(out, pages, files, title, description, date, guide_page=None, part_pag
         guides = 0
         for path, src, file_title in files:
             item = File(path, src, file_title)
-            c.add_item(item)
+            if path in elsewhere:
+                c.add_item(Stub(path, file_title, stub_page(file_title, elsewhere[path], path)))
+            else:
+                c.add_item(item)
             if guide_page and item.mime == "application/pdf":
                 name = path.rsplit("/", 1)[-1]
                 parts = [(n, text) for n, text in enumerate(item.pages, 1)

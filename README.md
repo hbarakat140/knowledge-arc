@@ -55,9 +55,9 @@ You can build a Knowledge Arc yourself, while you still have internet. The scrip
 | Edition | Space needed | Good for | What it adds |
 |---|---|---|---|
 | **Pocket** | about 25 GB | a phone, or a 32 GB stick or memory card | All the guides, a medical encyclopedia, repair guides, Wikipedia's 50,000 most important articles in full (and the opening of a million more), 79 classic books, Shakespeare, world literature, short films, and the programs to open them |
-| **Core** | about 266 GB | a 500 GB drive | Adds the complete Wikipedia with pictures, the map of France, children's books, English and European literature, textbooks, educational videos |
-| **Standard** | about 377 GB | a 500 GB drive | Adds courses, more textbooks, trades textbooks and technical briefs, picture books, and question-and-answer sites |
-| **Full** | about 736 GB | a 1 TB or 2 TB drive | Adds all of Project Gutenberg (about 60,000 books in English), Khan Academy, Wikisource, maps of Europe |
+| **Core** | about 258 GB | a 500 GB drive | Adds the complete Wikipedia with pictures, the map of France, children's books, English and European literature, textbooks, educational videos |
+| **Standard** | about 368 GB | a 500 GB drive | Adds courses, more textbooks, trades textbooks and technical briefs, picture books, and question-and-answer sites |
+| **Full** | about 727 GB | a 1 TB or 2 TB drive | Adds all of Project Gutenberg (about 60,000 books in English), Khan Academy, Wikisource, maps of Europe |
 
 Each edition contains everything in the smaller ones. Every drive bigger than *Pocket* can also make *Pocket* copies on a stick, later, without internet.
 

@@ -414,11 +414,35 @@ def zim_checker(drive, overlay=None):
     return zim_has
 
 
+def part_group(placed):
+    """group_of for arczim.plan_parts: a guide's (subject, pocket?) from its
+    zim path (guides/<subject>/...) and the catalog row it belongs to."""
+    by_folder = {frontdoor.zim_path(r["folder"]): r for r in placed}
+
+    def group_of(path):
+        bits = path.split("/")
+        subject = bits[1] if bits[0] == "guides" and len(bits) > 2 else "other"
+        row = None
+        for k in range(len(bits), 0, -1):   # the file itself, or the folder of a multi-file item
+            row = by_folder.get("/".join(bits[:k]))
+            if row:
+                break
+        return subject, bool(row and row["bundle"] == "pocket")
+    return group_of
+
+
 def build_arc_zim(drive, placed, all_ids, version_line, folder, publishers, edition=None,
-                  out=None, overlay=None, zim_has=None, ocr_folder=None):
+                  out=None, overlay=None, zim_has=None, ocr_folder=None, parts=None):
     """Write arc/site/<arczim.FILE_NAME> (under out, if given: the pocket
-    kit); return its drive path. ocr_folder: where the scanned pages read by
-    machine are kept (catalog/ocr, next to the catalog in use)."""
+    kit) and, on the drive itself, the part books holding the guides' PDFs;
+    return the main book's drive path. ocr_folder: where the scanned pages
+    read by machine are kept (catalog/ocr, next to the catalog in use).
+    parts: {"where": {zim path: part book}, "kit": set of part books}. The
+    drive's own build fills "where"; the kit's build (out) uses it, never
+    writes parts (the pocket ones are already on the drive) and records in
+    "kit" the parts it points to, for the pocket copy's file list. A kit PDF
+    no part holds stays inside the kit's own book."""
+    parts = parts if parts is not None else {"where": {}, "kit": set()}
     rel_out = f"{frontdoor.SITE}/{arczim.FILE_NAME}"
     pages, linked = frontdoor.build_served(drive, placed, all_ids, rel_out, version_line, folder, publishers,
                                            edition=edition, overlay=overlay, zim_has=zim_has)
@@ -437,10 +461,25 @@ def build_arc_zim(drive, placed, all_ids, version_line, folder, publishers, edit
         files.append((frontdoor.zim_path(rel), src, title))
     ocr = {frontdoor.zim_path(rel): read for r in placed
            for rel, read in cl.ocr_text(r, ocr_folder).items()}
+    date = dt.date.today().isoformat()
+    pdfs = [(path, src, title) for path, src, title in files if path.lower().endswith(".pdf")]
+    if out:
+        where = {path: parts["where"][path] for path, _, _ in pdfs if path in parts["where"]}
+        parts["kit"].update(where.values())
+    else:
+        where = arczim.plan_parts([(path, src) for path, src, _ in pdfs], part_group(placed))
+        parts["where"].update(where)
+        books = {}
+        for path, src, title in pdfs:
+            books.setdefault(where[path], []).append((path, src, title))
+        for book, members in sorted(books.items()):
+            arczim.build_part(Path(drive) / frontdoor.SITE / f"{book}.zim", book, members, date)
+        print(f"  {len(pdfs)} guides' PDF files in {len(books)} part(s): "
+              + ", ".join(b[len(arczim.PART_PREFIX):] for b in sorted(books)))
     notes = []
     n = arczim.build(Path(out or drive) / rel_out, pages, files, "Knowledge Arc",
-                     "Offline library: subjects, topics and guides", dt.date.today().isoformat(),
-                     frontdoor.guide_page, frontdoor.guide_part_page, ocr=ocr, notes=notes)
+                     "Offline library: subjects, topics and guides", date,
+                     frontdoor.guide_page, frontdoor.guide_part_page, ocr=ocr, notes=notes, elsewhere=where)
     print(f"  {len(pages)} pages and {len(files)} files packed ({n} entries)")
     for note in notes:
         print(f"NOTE{' (pocket kit)' if out else ''}: {note}")
@@ -495,17 +534,20 @@ def write_checksums(drive, content_hashes, stray_top=()):
     return write_list(drive / CHECKSUMS, checksum_entries(drive, content_hashes, stray_top))
 
 
-def pocket_entries(entries, pocket_files):
+def pocket_entries(entries, pocket_files, kit_parts=()):
     """The pocket copy's file list, {path on the pocket drive: sha256}, from
     the big drive's entries: the pocket rows' files (pocket_files, with the
     hash taken at download time), the kit's own generated files (pages, the
-    arc's collection, catalog, version log), and the files every edition
-    shares (programs, launchers, check tools, the recipe). Never the bigger
-    edition's own pages and lists, nor the pocket-copy scripts themselves."""
+    arc's collection, catalog, version log), the part books of the arc's
+    collection the kit's pages open (kit_parts: drive paths in arc/site, the
+    same on both drives), and the files every edition shares (programs,
+    launchers, check tools, the recipe). Never the bigger edition's own pages
+    and lists, nor the pocket-copy scripts themselves."""
     prefix = cl.KIT + "/"
     kit = {rel[len(prefix):]: sha for rel, sha in entries.items()
            if rel.startswith(prefix) and not rel.startswith(CONTENT_DIRS)}
     out = dict(pocket_files)
+    out.update({rel: entries[rel] for rel in kit_parts if rel in entries})
     for rel, sha in entries.items():
         if rel.startswith(CONTENT_DIRS) or rel.startswith(prefix) or rel in kit:
             continue
@@ -558,11 +600,12 @@ def write_version(system, version):
 
 
 def build_pages(drive, placed, rows, fields, publishers, args, version, server, edition,
-                out=None, overlay=None):
+                out=None, overlay=None, parts=None):
     """Everything an edition writes for itself: the library's home page, the
     catalog of what is on it, the version log, the website and the arc's own
     collection. out/overlay: write into the pocket kit, reading its own files
-    there first. Returns a list of problems."""
+    there first. parts: shared by the drive's build and the kit's (see
+    build_arc_zim). Returns a list of problems."""
     root = Path(out or drive)
     problems = []
     arc_ok, arc_why = arczim.available()
@@ -600,7 +643,7 @@ def build_pages(drive, placed, rows, fields, publishers, args, version, server, 
         try:
             rel = build_arc_zim(drive, placed, all_ids, version[0], args.frontdoor, publishers,
                                 edition=edition, out=out, overlay=overlay, zim_has=zim_has,
-                                ocr_folder=Path(args.catalog).parent / "ocr")
+                                ocr_folder=Path(args.catalog).parent / "ocr", parts=parts)
             print(f"The arc's own collection: {cl.KIT + '/' if out else ''}{rel}")
         except Exception as e:   # the rest of the drive is still good
             problems.append(("arc collection", f"{arczim.FILE_NAME} was not built: {e}"))
@@ -764,7 +807,9 @@ def main(argv=None):
              for rel, source in newer_versions(staging, placed)]
     version = version_lines(args, placed, 'bundle ' + args.bundle if args.bundle else 'ids ' + ' '.join(args.ids),
                             notes)
-    problems += build_pages(drive, placed, rows, fields, publishers, args, version, bool(unpacked), args.bundle)
+    parts = {"where": {}, "kit": set()}   # the guides' part books (build_arc_zim)
+    problems += build_pages(drive, placed, rows, fields, publishers, args, version, bool(unpacked), args.bundle,
+                            parts=parts)
 
     if pocket:
         kit = drive / cl.KIT
@@ -777,13 +822,14 @@ def main(argv=None):
         kit_version = version_lines(args, pocket, f"bundle pocket (a pocket copy made from a {args.bundle} drive)",
                                     kit_notes + [n for n in notes if any(r["folder"] in n for r in pocket)])
         problems += build_pages(drive, pocket, rows, fields, publishers, args, kit_version, bool(unpacked),
-                                "pocket", out=kit, overlay=kit)
+                                "pocket", out=kit, overlay=kit, parts=parts)
 
     stray_top = top_level_extras(drive)
     entries = checksum_entries(drive, content_hashes, stray_top)
     if pocket:
         files = {rel: sha for r in pocket for rel, sha in row_files[r["id"]]}
-        n_pocket = write_list(drive / KIT_CHECKSUMS, pocket_entries(entries, files))
+        kit_parts = [f"{frontdoor.SITE}/{book}.zim" for book in sorted(parts["kit"])]
+        n_pocket = write_list(drive / KIT_CHECKSUMS, pocket_entries(entries, files, kit_parts))
         entries[KIT_CHECKSUMS] = sha256_file(drive / KIT_CHECKSUMS)
         print(f"Pocket copy: {len(pocket)} items, {n_pocket} files listed in {KIT_CHECKSUMS}.")
     n = write_list(drive / CHECKSUMS, entries)

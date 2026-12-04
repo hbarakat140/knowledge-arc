@@ -872,6 +872,39 @@ class FrontDoorTest(Fixture):
 ARC_ZIM = f"arc/site/{arczim.FILE_NAME}"
 
 
+def zim_entries(zim):
+    return [zim.get_entry_by_id(i) for i in range(zim.all_entry_count)]
+
+
+def forwards_to(zim, path):
+    """(part book, path) a PDF's page in the arc's main book forwards to."""
+    import re
+    from urllib.parse import unquote
+    item = zim.get_entry_by_path(path).get_item()
+    html = bytes(item.content).decode("utf-8")
+    assert item.mimetype == "text/html", item.mimetype
+    assert "location.hash" in html, "keeps #page=n"
+    m = re.search(r'href="/content/([^/"]+)/([^"]+)"', html)
+    return unquote(m.group(1)), unquote(m.group(2))
+
+
+def assert_every_pdf_reaches_its_part(test, zim, site):
+    """No PDF bytes in the main book; each PDF's page there forwards to a part
+    book in site that holds the PDF. Returns the part books used."""
+    from libzim.reader import Archive
+    pdfs = [e.path for e in zim_entries(zim) if e.path.endswith(".pdf") and not e.is_redirect]
+    test.assertTrue(pdfs)
+    opened = {}
+    for path in pdfs:
+        book, target = forwards_to(zim, path)
+        test.assertEqual(target, path)
+        test.assertTrue(book.startswith(arczim.PART_PREFIX), book)
+        if book not in opened:
+            opened[book] = Archive(str(site / f"{book}.zim"))
+        test.assertEqual(opened[book].get_entry_by_path(path).get_item().mimetype, "application/pdf", path)
+    return set(opened)
+
+
 @unittest.skipUnless(arczim.available()[0], "libzim and pypdf not installed (requirements-build.txt)")
 class ArcCollectionTest(LibraryServerTest):
     """The arc's own collection: the website served by the library, with the
@@ -890,11 +923,66 @@ class ArcCollectionTest(LibraryServerTest):
         for path in ("site/topic-S2.html", "site/about.html", "guides/home/a_signed_2026.pdf",
                      "guides/home/a_signed_2026.pdf.html", "system/CATALOG.csv"):
             self.assertTrue(zim.has_entry_by_path(path), path)
-        self.assertEqual(bytes(zim.get_entry_by_path("guides/home/a_signed_2026.pdf").get_item().content),
-                         (self.drive / A).read_bytes())
+        # The PDF itself is in a part book; its path in the main book forwards there.
+        book, path = forwards_to(zim, "guides/home/a_signed_2026.pdf")
+        self.assertEqual((book, path), (arczim.PART_PREFIX + "home-more", "guides/home/a_signed_2026.pdf"))
+        self.assertEqual(self.part_bytes(book, path), (self.drive / A).read_bytes())
         self.assertTrue(zim.has_fulltext_index)
         guide = bytes(zim.get_entry_by_path("guides/home/a_signed_2026.pdf.html").get_item().content).decode("utf-8")
         self.assertIn('href="a_signed_2026.pdf"', guide, "the guide page opens its PDF")
+
+    def part_bytes(self, book, path):
+        from libzim.reader import Archive
+        part = Archive(str(self.drive / f"arc/site/{book}.zim"))
+        return bytes(part.get_entry_by_path(path).get_item().content)
+
+    def test_every_pdf_link_reaches_its_part(self):
+        zim = self.build()
+        books = assert_every_pdf_reaches_its_part(self, zim, self.drive / "arc/site")
+        on_drive = {p.stem for p in (self.drive / "arc/site").glob("*.zim")} - {arczim.BOOK}
+        self.assertEqual(books, on_drive, "every part is used, none is missing")
+        from libzim.reader import Archive
+        for book in books:
+            part = Archive(str(self.drive / f"arc/site/{book}.zim"))
+            self.assertEqual(part.main_entry.get_item().path, "index.html")
+            self.assertFalse(part.has_fulltext_index, "searched through the main book")
+            self.assertEqual(bytes(part.get_metadata("Name")).decode(), book)
+
+    def test_a_full_part_continues_in_the_next(self):
+        sizes = sorted(p.stat().st_size for p in (self.staging / "arc/guides").rglob("*.pdf"))
+        real = arczim.PART_LIMIT
+        arczim.PART_LIMIT = sizes[-1]   # one big file per part at most
+        try:
+            zim = self.build()
+        finally:
+            arczim.PART_LIMIT = real
+        books = assert_every_pdf_reaches_its_part(self, zim, self.drive / "arc/site")
+        self.assertIn(arczim.PART_PREFIX + "home-more-2", books)
+        for book in books:
+            from libzim.reader import Archive
+            part = Archive(str(self.drive / f"arc/site/{book}.zim"))
+            held = sum(e.get_item().size for e in zim_entries(part) if e.path.endswith(".pdf"))
+            self.assertLessEqual(held, sizes[-1], book)
+
+    def test_planning_the_parts(self):
+        folder = Path(self.tmp.name) / "plan"
+        folder.mkdir(parents=True)
+        files = []
+        for name, size in (("a.pdf", 50), ("b.pdf", 60), ("c.pdf", 40), ("d.pdf", 10)):
+            (folder / name).write_bytes(b"x" * size)
+            files.append((f"guides/food/{name}", folder / name))
+        pocket = {"guides/food/d.pdf"}
+        plan = arczim.plan_parts(files, lambda p: ("food", p in pocket), limit=100)
+        self.assertEqual(plan, {"guides/food/a.pdf": arczim.PART_PREFIX + "food-more",
+                                "guides/food/b.pdf": arczim.PART_PREFIX + "food-more-2",
+                                "guides/food/c.pdf": arczim.PART_PREFIX + "food-more-2",
+                                "guides/food/d.pdf": arczim.PART_PREFIX + "food"})
+        with self.assertRaisesRegex(RuntimeError, "more than one part"):
+            arczim.plan_parts(files, lambda p: ("food", False), limit=55)
+        self.assertEqual(arczim.part_title(arczim.PART_PREFIX + "maps-radio-more-2"),
+                         "Knowledge Arc guides: maps and radio, bigger editions, part 2 (PDF files)")
+        self.assertEqual(arczim.part_title(arczim.PART_PREFIX + "health"),
+                         "Knowledge Arc guides: health (PDF files)")
 
     def test_served_pages_link_inside_the_collection_or_to_the_server(self):
         import re
@@ -1179,7 +1267,11 @@ class ArcCollectionTest(LibraryServerTest):
         self.build()
         self.assertIn(ARC_ZIM, self.checksums(self.drive))
         site = sorted(p.name for p in (self.drive / "arc/site").iterdir() if p.suffix != ".html")
-        self.assertEqual(site, [arczim.FILE_NAME], "no index files left behind by libzim")
+        self.assertEqual([n for n in site if not (n.startswith(arczim.PART_PREFIX) and n.endswith(".zim"))],
+                         [arczim.FILE_NAME], "no index files left behind by libzim")
+        self.assertTrue([n for n in site if n.startswith(arczim.PART_PREFIX)])
+        for name in site:
+            self.assertIn(f"arc/site/{name}", self.checksums(self.drive))
         code, out = self.assemble("--prune")
         self.assertEqual(code, 0, out)
         self.assertTrue((self.drive / ARC_ZIM).is_file())
@@ -1324,6 +1416,27 @@ class PocketKitTest(Fixture):
         self.assertIn(self.MINI, pocket)
         self.assertNotIn(self.FULL, pocket)
         self.assertFalse([r for r in pocket if r.startswith(cl.KIT) or "pocket copy" in r], "no kit in a pocket")
+
+    @unittest.skipUnless(arczim.available()[0], "libzim and pypdf not installed (requirements-build.txt)")
+    def test_the_kit_opens_the_pocket_parts_of_the_drive(self):
+        """The kit's own collection holds no PDF: it forwards to the drive's
+        pocket parts, which the pocket copy's list carries; the bigger
+        edition's parts stay behind."""
+        code, out = self.build(self.drive, "core")
+        self.assertEqual(code, 0, out)
+        from libzim.reader import Archive
+        site = self.drive / "arc/site"
+        kit_zim = Archive(str(self.drive / cl.KIT / ARC_ZIM))
+        books = assert_every_pdf_reaches_its_part(self, kit_zim, site)
+        self.assertEqual(books, {arczim.PART_PREFIX + "home"})
+        self.assertEqual(forwards_to(kit_zim, self.POCKET_PDF[len("arc/"):])[0],
+                         arczim.PART_PREFIX + "home")
+        self.assertTrue((site / f"{arczim.PART_PREFIX}home-more.zim").is_file(), "core's own guides")
+        pocket = self.checksums(self.drive / cl.KIT)
+        self.assertIn(f"arc/site/{arczim.PART_PREFIX}home.zim", pocket)
+        self.assertNotIn(f"arc/site/{arczim.PART_PREFIX}home-more.zim", pocket)
+        self.assertFalse([e for e in zim_entries(kit_zim)
+                          if not e.is_redirect and e.get_item().mimetype == "application/pdf"])
 
     def test_pocket_build_has_no_kit(self):
         code, out = self.build(self.drive, "pocket")
