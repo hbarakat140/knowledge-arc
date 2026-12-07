@@ -75,6 +75,8 @@ arc/software/ai/                 the models, for every system, e.g.
     embedding-model_qwen3-embedding-0.6b_q8.gguf
     LICENCES.txt                 the engine's and the models' licences, in plain words
 arc/site/knowledge-arc_en_all.zim  also holds site/ask.html and the meaning index
+                                 (changed by A2: the helper's pages and index go in their
+                                 own folder, served by the engine; section 10, "A2 so far")
 ```
 
 About 3.5 GB more for core, standard and full: the models about 3.4 GB, the four engine builds about 0.1 GB, the index 15-60 MB.
@@ -161,7 +163,7 @@ The other layers reuse these parts:
 - **Never the only way.** CONTRIBUTING.md rule 3 holds: start-here guides never depend on software.
 - **Privacy.** No accounts, nothing kept, nothing leaves the computer.
 - **Power.** The AI makes the processor work hard and empties a battery fast; its page says so. It is a convenience, not the main path.
-- **Rule 4, a new exception** (written into CLAUDE.md and CONTRIBUTING.md together, and enforced by the tests, in A6): `site/ask.html` and the explain panel may carry an inline script that calls `http://127.0.0.1:8643` and `:8644`. A2 first checks that kiwix-serve's sandbox policy on served pages allows these calls, in Chrome and in the drive's Firefox. If not, llama-server serves the Ask page itself (`--path`) and asks kiwix-serve across ports.
+- **Rule 4, a new exception** (written into CLAUDE.md and CONTRIBUTING.md together, and enforced by the tests, in A6). **Changed by A2 (7 Dec 2026):** kiwix-serve gives every page it serves the policy `default-src 'self' ...`, so a page inside the arc's collection **cannot** call the helper's engine on another port. The helper's pages (Ask, Explain, Discussion, "Closest passages") are therefore served by llama-server itself (`--path`, a folder of the drive) and call the library across ports: kiwix-serve answers its search, suggestions and pages with `Access-Control-Allow-Origin: *`, so they may. The exception then covers those pages: inline scripts that call `http://127.0.0.1:8642` (the library) and the helper's own engines. The arc's pages only link to them. (Being confirmed in a real browser in A2.)
 
 ## 8. The question set: the test that picks the model
 
@@ -209,7 +211,7 @@ The search finds pages holding nearly every word typed, so each extra word narro
 |---|---|---|
 | A0 | This design written down: this page, architecture section 13 and D23 | done 7 Dec 2026 |
 | A1 | The question set and a measure of today's search (`questions.csv`, `eval_helper.py`, a test of the file's shape) | done 7 Dec 2026: section 8 |
-| A2 | A trial run, outside the recipe, on the Windows test drive: llama-server from exFAT; calls from a served page in Chrome and the drive's Firefox; speed, memory and load time of the candidate models; a retrieval trial on 20 questions; embedding speed. **Go or no-go, with numbers.** | 1-2 sessions |
+| A2 | A trial run, outside the recipe, on the Windows test drive: llama-server from exFAT; calls from a served page in Chrome and the drive's Firefox; speed, memory and load time of the candidate models; a retrieval trial on 20 questions; embedding speed. **Go or no-go, with numbers.** | started 7 Dec 2026, see below |
 | A3 | The meaning index in make-arc; "Closest passages" in search | 2 sessions |
 | A4 | The Ask, Explain and Discussion pages; the checks; the labels | 2-3 sessions |
 | A5 | The launchers: start button, computer check, warming up | 1-2 sessions |
@@ -217,6 +219,13 @@ The search finds pages holding nearly every word typed, so each extra word narro
 | A7 | The question set against a real core drive, every first-aid answer read by a person, then the owner tries it | 1 session |
 
 Later: phones (a laptop sharing the helper over Wi-Fi), Vulkan builds for graphics cards, a model good in French for the French edition.
+
+### A2 so far (7-8 Dec 2026)
+
+- **Which page may call what.** kiwix-serve 3.8 sends `Content-Security-Policy: default-src 'self' data: blob: about: 'unsafe-inline' 'unsafe-eval'; sandbox ...` with every page of a collection, so a script in the arc's own pages can reach only the library's own address: not the helper's engines. Its `/search`, `/suggest` and `/content` replies carry `Access-Control-Allow-Origin: *`, so a page served from another port can read them. Consequence: the helper's pages are served by llama-server (`--path`), not packed into the arc's collection; the meaning index sits beside them. Sections 4, 6 and 7 change with it when A3 starts. To confirm: the same from a real browser, and whether the embedding engine on a second port answers such pages (its CORS headers).
+- **exFAT not testable here:** the pocket build's drive is NTFS. Running the engine from exFAT goes with the hardware tests on a real exFAT stick.
+- **The trial computer** is far stronger than the agreed minimum (8 cores, 48 GB, a graphics card), so speeds are measured on the processor alone with 4 threads, to stand in for an ordinary laptop.
+- Still running: the engine and model downloads, the speed, memory and load-time measures, the embedding speed, the browser check, then the retrieval trial on 20 questions.
 
 ## 11. Earlier research
 
@@ -228,6 +237,6 @@ Project NOMAD (Ollama with a vector database over ZIM files, Linux and Docker), 
 - How to turn Qwen3.5's "thinking" off through llama-server.
 - Whether Qwen3-Embedding gives good results shortened to 256 numbers.
 - That llama-server runs from an exFAT drive on Windows, and how long a model takes to load from a stick.
-- Whether a page served by kiwix-serve may call another port on `127.0.0.1` (its sandbox policy), in Chrome and in the drive's Firefox.
+- ~~Whether a page served by kiwix-serve may call another port~~: it may not (A2, 7 Dec 2026); the helper's pages are served by the engine instead. To confirm in a real browser: that page reading the library across ports.
 - The real speed and memory use of each candidate model on an ordinary 8 GB laptop, and the time to build the meaning index.
 - The model makers' own GGUF files and sizes (section 4, "Who publishes the files").
