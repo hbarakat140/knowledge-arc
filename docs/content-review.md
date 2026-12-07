@@ -35,7 +35,7 @@ Coverage notes: 22 Nov 2026: cut CDC Travelers' Health (T2-005: written for trav
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-001 MDWiki Medical Encyclopedia [encyclopedias] | MDWiki / WikiMed, 2025-11-12 | 2.3 GB | pocket | go deeper | About 70 thousand health articles curated by doctors, with pictures. | |
-| T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | ? | pocket | start here | The complete book, with the Green Pages on medicines, an index and a glossary. | |
+| T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | 14 MB | pocket | start here | The complete book, with the Green Pages on medicines, an index and a glossary. | |
 | T2-035 MSF clinical guidelines: diagnosis and treatment | Médecins Sans Frontières, December 2024 (PDF exported 30 | 7 MB | pocket | go deeper | Diagnosing and treating common diseases in clinics and small hospitals. Written for medical professionals. 409 pages. | |
 | T2-350 Primary Eye Care Training Manual | World Health Organization, 2018 | 5 MB | pocket | fills a gap | Flowcharts for loss of vision, red eye, lumps, eye injuries and young children; vision tests, eye drops, eye pads, removing a speck. 108 pages. | |
 | T2-351 Primary ear and hearing care: training manual | World Health Organization, 2023 | 8 MB | pocket | fills a gap | How the ear works, ear checks, outer ear problems, middle ear infections, glue ear, hearing loss in children and adults, hearing aids. 147 pages. | |
@@ -56,7 +56,7 @@ Coverage notes: 22 Nov 2026: new section Medicinal plants (owner: "factual and s
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-003 NHS Medicines A to Z [encyclopedias] | NHS, 2026-09-18 | 15 MB | pocket | start here | How common medicines work, their doses and their side effects. | |
-| T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | ? | pocket | start here (also here) | The complete book, with the Green Pages on medicines, an index and a glossary. | |
+| T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | 14 MB | pocket | start here (also here) | The complete book, with the Green Pages on medicines, an index and a glossary. | |
 | T2-036 MSF essential drugs: practical guidelines | Médecins Sans Frontières, January 2026 (PDF exported 28  | 3 MB | pocket | cross-check | Uses, doses, when not to use them, and storage, for essential medicines. At a clinical level. | |
 | T2-154 Medicinal plants: WHO monographs, volume 1 | World Health Organization, 1999 (ISBN 92-4-154517-8) | 3 MB | pocket | go deeper | 28 plants, such as garlic, aloe, chamomile, echinacea, ginkgo, thyme, valerian, ginger: uses, strength of the evidence, dangers, doses. 297 pages. | |
 | T2-155 Medicinal plants: WHO monographs, volume 2 | World Health Organization, 2002 (ISBN 92-4-154537-2) | 3 MB | pocket | go deeper | More plants, such as peppermint, hawthorn, lemon balm, milk thistle, eucalyptus: uses, strength of the evidence, dangers, doses. 358 pages. | |
@@ -74,8 +74,8 @@ Coverage notes: 22 Nov 2026: added the WHO Europe children's pocket book (T2-150
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
-| T2-021 Where Women Have No Doctor (2024) | Hesperian Health Guides, 2024 | ? | pocket | start here | Women's health through life: the body, pregnancy and birth, breastfeeding, family planning, infections, violence, older age, medicines. | |
-| T2-023 A Book for Midwives (2026) | Hesperian Health Guides, 2026 | ? | pocket | go deeper | Pregnancy, birth and caring for the newborn. | |
+| T2-021 Where Women Have No Doctor (2024) | Hesperian Health Guides, 2024 | 14 MB | pocket | start here | Women's health through life: the body, pregnancy and birth, breastfeeding, family planning, infections, violence, older age, medicines. | |
+| T2-023 A Book for Midwives (2026) | Hesperian Health Guides, 2026 | 29 MB | pocket | go deeper | Pregnancy, birth and caring for the newborn. | |
 | T2-150 Children's health care pocket book (WHO Europe) | World Health Organization, 2022 (ISBN 978-92-890-5762-2) | 9 MB | pocket | go deeper | Children's health from newborn to teenager: prevention, common complaints, treatment, emergencies. For doctors and nurses. 940 pages. | |
 | T2-345 Family planning: a handbook for health workers (WHO) | World Health Organization, 4th ed. 2022 | 10 MB | pocket | cross-check | Who can use each contraceptive and how: pills, injectables, implants, IUDs, sterilisation, condoms, fertility awareness, plus STIs and HIV. 486 pages. | |
 | T2-346 Pregnancy, birth and newborn care for health workers (MSF) | Médecins Sans Frontières, 2019 (file Apr 2025) | 5 MB | pocket | cross-check | Pregnancy checks, bleeding, eclampsia and other disorders, normal and difficult births, newborn care, after the birth, ending a pregnancy. 279 pages. | |
@@ -91,13 +91,13 @@ Coverage notes: 22 Nov 2026: added WHO Doing What Matters in Times of Stress (T2
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
-| T2-022 Where There Is No Dentist (2024) | Hesperian Health Guides, 2024 | ? | pocket | start here | Caring for teeth and gums, teaching children about them, and treating problems: cavities, scaling, injections, taking out a tooth. | |
-| T2-025 Promoting Community Mental Health (2025) | Hesperian Health Guides, 2025 | ? | pocket | start here | Stress, serious mental illness, people in crisis, violence and anger, addiction, support groups, and caring for helpers. | |
-| T2-027 Disabled Village Children (2025) | Hesperian Health Guides, 2025 | ? | pocket | start here | Children with disabilities: finding out what is wrong, therapy and exercises, aids and equipment you can make, everyday skills. | |
-| T2-028 Epilepsy and Seizures (2026) | Hesperian Health Guides, 2026 | ? | pocket | fills a gap | How to help during a seizure, types of seizures, medicines, living well with epilepsy, pregnancy, talking with children. | |
-| T2-031 Helping Children Who Are Deaf (2026) | Hesperian Health Guides, 2026 | ? | pocket | fills a gap | Helping a child who cannot hear well: early help, listening, sign or spoken language, social skills, school, hearing aids. | |
-| T2-032 Helping Children Who Are Blind (2000) | Hesperian Health Guides, 2000 | ? | pocket | fills a gap | Helping a child who cannot see well: early activities, communication, movement, finding the way, everyday skills, toys to make. | |
-| T2-034 A Health Handbook for Women with Disabilities (2008) | Hesperian Health Guides, 2008 | ? | pocket | fills a gap | Health for women with disabilities: the body, health exams, sexual health, family planning, pregnancy and birth, abuse, carers. | |
+| T2-022 Where There Is No Dentist (2024) | Hesperian Health Guides, 2024 | 6 MB | pocket | start here | Caring for teeth and gums, teaching children about them, and treating problems: cavities, scaling, injections, taking out a tooth. | |
+| T2-025 Promoting Community Mental Health (2025) | Hesperian Health Guides, 2025 | 23 MB | pocket | start here | Stress, serious mental illness, people in crisis, violence and anger, addiction, support groups, and caring for helpers. | |
+| T2-027 Disabled Village Children (2025) | Hesperian Health Guides, 2025 | 38 MB | pocket | start here | Children with disabilities: finding out what is wrong, therapy and exercises, aids and equipment you can make, everyday skills. | |
+| T2-028 Epilepsy and Seizures (2026) | Hesperian Health Guides, 2026 | 8 MB | pocket | fills a gap | How to help during a seizure, types of seizures, medicines, living well with epilepsy, pregnancy, talking with children. | |
+| T2-031 Helping Children Who Are Deaf (2026) | Hesperian Health Guides, 2026 | 42 MB | pocket | fills a gap | Helping a child who cannot hear well: early help, listening, sign or spoken language, social skills, school, hearing aids. | |
+| T2-032 Helping Children Who Are Blind (2000) | Hesperian Health Guides, 2000 | 13 MB | pocket | fills a gap | Helping a child who cannot see well: early activities, communication, movement, finding the way, everyday skills, toys to make. | |
+| T2-034 A Health Handbook for Women with Disabilities (2008) | Hesperian Health Guides, 2008 | 10 MB | pocket | fills a gap | Health for women with disabilities: the body, health exams, sexual health, family planning, pregnancy and birth, abuse, carers. | |
 | T2-151 Doing What Matters in Times of Stress (WHO) | World Health Organization, 2020 (ISBN 978-92-4-000391-0) | 3 MB | pocket | start here | Self-help for stress, with drawings: grounding, unhooking from hard thoughts, acting on your values, being kind. For anyone. 132 pages. | |
 | T2-348 Mental health care without a specialist: mhGAP guide (WHO) | World Health Organization, v2.0 2016 (current) | 4 MB | pocket | cross-check | Essential care, then flowcharts for depression, psychosis, epilepsy, child disorders, dementia, substance use, self-harm and suicide. 174 pages. | |
 | T2-349 Problem Management Plus: helping adults in distress (WHO) | World Health Organization, v1.1 2018 | 1 MB | pocket | go deeper | Basic helping skills, assessment, managing stress, managing problems, getting going, social support, staying well, suicide risk, handouts. 140 pages. | |
@@ -113,7 +113,7 @@ Coverage notes: Until 22 Nov 2026 covered only inside medical sources. 22 Nov 20
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-001 MDWiki Medical Encyclopedia [encyclopedias] | MDWiki / WikiMed, 2025-11-12 | 2.3 GB | pocket | go deeper (also here) | About 70 thousand health articles curated by doctors, with pictures. | |
-| T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | ? | pocket | start here (also here) | The complete book, with the Green Pages on medicines, an index and a glossary. | |
+| T2-020 Where There Is No Doctor (2025, 22nd printing) | Hesperian Health Guides, 2025 | 14 MB | pocket | start here (also here) | The complete book, with the Green Pages on medicines, an index and a glossary. | |
 | T2-152 Family Nutrition Guide (FAO) | Food and Agriculture Organization of the United Nations, 2004 (ISBN 92-5-105233-6) | 2 MB | pocket | start here | Eating well on limited food: meals, food safety, and feeding babies, children, pregnant women, older people and the sick. 126 pages. | |
 | T2-353 Fitness, strength, sleep and food: the US Army's health and fitness manual | US Army Publishing Directorate, Oct 2020, Change 2 Aug 2025 | 4 MB | pocket | start here | Training principles, physiology, periodisation, program design, physical, nutrition, mental and sleep readiness, rehab, pregnancy. 240 pages. | |
 | T2-413 Exercises and drills, with pictures: the US Army's fitness companion | US Army Publishing Directorate, 1 October 2020, Change 1 16 Se | 16 MB | pocket | go deeper | Preparation, conditioning, strength and recovery drills, each exercise step by step, with positions and grips. 254 pages. | |
@@ -272,7 +272,7 @@ Coverage notes: CD3WD also has Peace Corps hand-dug wells and wind pumps. Metric
 | T1-007 Emergency treatment of drinking water (WHO note 5) | WEDC, Loughborough University, 2nd edition, updated July 2013 | 1 MB | pocket | copy (rule) | Making drinking water safe: boiling, chlorine, filtering, sunlight (SODIS) and safe storage. 4 pages. | |
 | T1-008 Make Water Safe During an Emergency (fact sheet) | US Centers for Disease Control and Prevention, 28 Aug 2024 | 1 MB | pocket | start here | One page: boiling, filtering, and how much bleach to add (doses per gallon). | |
 | T2-015 CD3WD Project | CD3WD Project, 2026-11-07 | 0.6 GB | pocket | start here (also here) | About 13,000 pages and 77 PDFs on biogas, building with earth and stone, water, farming and small industry. Mostly 1980s-2000s. | |
-| T2-024 A Community Guide to Environmental Health (2012) | Hesperian Health Guides, 2012 | ? | pocket | go deeper | Water, sanitation, toilets, food security, sustainable farming and pesticides. | |
+| T2-024 A Community Guide to Environmental Health (2012) | Hesperian Health Guides, 2012 | 29 MB | pocket | go deeper | Water, sanitation, toilets, food security, sustainable farming and pesticides. | |
 | T2-037 MSF public health engineering | Médecins Sans Frontières, 2nd edition, 2010 | 11 MB | pocket | go deeper | Water supply and treatment, sanitation, waste, and controlling disease carriers, for camps and communities. From 2010. 410 pages. | |
 | T2-040 WHO notes on water, sanitation and hygiene in emergencies (15 notes) | WEDC, Loughborough University, 2nd edition, 2013 | 14 MB | pocket | go deeper | Wells, boreholes, storage tanks, latrines, solid waste, hygiene and disease carriers, in 15 notes. | |
 | T2-125 Plumbing and utilities (US Navy Utilitiesman Basic) | US Navy, Naval Education and Training Command, October 2010 | 4 MB | pocket | start here (also here) | Plumbing, water distribution, piping, fixtures, pumps, sewage and boilers. US units and US plumbing codes. 600 pages. | |
@@ -426,7 +426,7 @@ Coverage notes: Machining: US Army TC 9-524 Fundamentals of Machine Tools (T2-13
 
 What it should answer: Woodworking, joinery, basketry, rope, pottery.
 
-Coverage notes: Carpentry manual (T2-101); old Gutenberg technology books (T3-031). No fine woodworking or crafts guide. 23 Nov 2026 (review with the owner): added Griffith, Essentials of Woodworking (1908, T2-195, primary): hand tools, sharpening, joints. Planned, waiting for a hand download (the US Forest Service site blocks scripts and automated browsers): One Moving Part, the Forest Service Ax Manual (2020). Still missing: basketry, rope-making, green woodworking (nothing free and trustworthy found).
+Coverage notes: Carpentry manual (T2-101); old Gutenberg technology books (T3-031). No fine woodworking or crafts guide. 23 Nov 2026 (review with the owner): added Griffith, Essentials of Woodworking (1908, T2-195, primary): hand tools, sharpening, joints. Planned, waiting for a hand download (the US Forest Service site blocks scripts and automated browsers): One Moving Part, the Forest Service Ax Manual (2020). Still missing: rope-making and green woodworking (nothing free and trustworthy found). 7 Dec 2026: basketry is covered since batch 1 (Mary White, How to Make Baskets, T2-376).
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
@@ -522,7 +522,7 @@ Coverage notes: New topic, owner 23 Nov 2026 ("add a topic on computers"). Resea
 | T2-234 Fixing common computer problems (Raspberry Pi Press) | Raspberry Pi Ltd and the Raspberry Pi Foundation, December 2020 | 5 MB | pocket | fills a gap | Plain fixes for common faults: won't start, no Wi-Fi, overheating, slow, viruses, reinstalling. Written for Windows 10. 144 pages. | |
 | T2-235 Writing, spreadsheets and slides with LibreOffice (official guide) | The Document Foundation, June 2026 (for LibreOffice 26. | 25 MB | pocket | start here | The free office programs: Writer (letters, books), Calc (spreadsheets), Impress (slides), Draw, Base (databases) and Math. 540 pages. | |
 | T2-236 The command line for beginners (Raspberry Pi) | Raspberry Pi Ltd and the Raspberry Pi Foundation, May 2025 (3rd edition) | 20 MB | pocket | start here | Typing commands instead of clicking: files and folders, permissions, installing software, simple scripts. 128 pages. | |
-| T2-237 Running a Linux system: Debian Reference | The Debian Project, version 2.152 (10 Oct 2026) | 1 MB | pocket | go deeper | Using and looking after a Debian Linux system: packages, the shell, files, networking, backups, security. 285 pages. | |
+| T2-237 Running a Linux system: Debian Reference | The Debian Project, version 2.153 (29 Nov 2026) | 1 MB | pocket | go deeper | Using and looking after a Debian Linux system: packages, the shell, files, networking, backups, security. 284 pages. | |
 | T2-238 Learning to program in Python (Python for Everybody) | Charles Severance, University of Michigan, update of 1 January 2024 (Pyth | 2 MB | pocket | start here | Programming from zero in Python: variables, loops, functions, files, lists, dictionaries, data. Its web chapters need internet. 241 pages. | |
 | T2-239 Programming games and stories with Scratch, for children (Code Club) | Raspberry Pi Ltd and the Raspberry Pi Foundation, 2018 | 21 MB | pocket | go deeper | Step-by-step Scratch projects for beginners and children: games, animations and stories made from blocks. 111 pages. | |
 | T2-305 The Linux Command Line: a complete introduction (William Shotts) | William Shotts, 25.12A, July 2026 (7th Interne | 7 MB | pocket | go deeper | The shell from first steps to scripts: files, permissions, processes, packages, text tools, regular expressions, writing shell scripts. 597 pages. | |
@@ -550,7 +550,7 @@ Coverage notes: New topic, owner 23 Nov 2026 ("add a topic on computers"). Resea
 
 What it should answer: Mechanics, simple machines, engines, pumps, water wheels, surveying.
 
-Coverage notes: 23 Nov 2026 (review with the owner): added US Navy Basic Machines (T2-179, primary) and Practical Action briefs on the hydraulic ram (T2-180), water lifting by hand or animal (T2-181) and the treadle pump (T2-182); small engines in T2-194. Still missing: surveying and levelling (FAO's Elements of Topographic Surveying, 1985, is web pages only: add when the build takes HTML) and water wheels (no free dedicated guide; CD3WD partly).
+Coverage notes: 23 Nov 2026 (review with the owner): added US Navy Basic Machines (T2-179, primary) and Practical Action briefs on the hydraulic ram (T2-180), water lifting by hand or animal (T2-181) and the treadle pump (T2-182); small engines in T2-194. Surveying and levelling: covered since batch 1 (USDA NRCS, T2-369), noted 7 Dec 2026. Still missing: water wheels (no free dedicated guide; CD3WD partly).
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
@@ -622,18 +622,18 @@ Coverage notes: Survival manual covers field navigation. TC 3-25.26 (land naviga
 
 How the world works: how science works, physics and chemistry, life, rocks, soils and the sky, mathematics, and the wildlife around us.
 
-### U7 How science works: method, measurement and experiments (partial)
+### U7 How science works: method, measurement and experiments (good)
 
 What it should answer: How to find things out by testing; measuring and units (metric and imperial, conversions); simple experiments and home-made equipment.
 
-Coverage notes: Topic created 23 Nov 2026 when the owner split Science into four topics (How science works; Matter and energy; Life; Earth and space). 23 Nov 2026 (owner approved): NIST SI conversion tables (T2-201, pocket). Still missing: a beginner's guide to experiments and home-made equipment; 24 Nov 2026: added the New UNESCO Source Book for Science Teaching (T2-306, 1973 scan with OCR text, pocket, hosted).
+Coverage notes: Topic created 23 Nov 2026 when the owner split Science into four topics (How science works; Matter and energy; Life; Earth and space). 23 Nov 2026 (owner approved): NIST SI conversion tables (T2-201, pocket). 24 Nov 2026: the missing beginner's guide to experiments and home-made equipment filled by the New UNESCO Source Book for Science Teaching (T2-306, 1973 scan with OCR text, pocket, hosted). 7 Dec 2026: status good (testing, units and experiments all covered, in pocket).
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
 | T2-201 Metric and imperial units: conversion tables (NIST) | National Institute of Standards and Technology, May 2006 | 1 MB | pocket | start here | The metric system's units, how to round, and tables to convert inches, pounds, gallons, degrees and more to metric. 27 pages. | |
 | T2-306 Science experiments with simple materials (UNESCO Source Book for Science Teaching) | UNESCO, 1973 (new edition; ISBN 92-3-1 | 5 MB | pocket | fills a gap | Science teaching with home-made equipment: tools, lab safety, physics, chemistry, biology, earth and sky experiments for schools. 269 pages. | |
 | T2-388 The SI Brochure: the official definition of the metric units (BIPM) | BIPM, 9th ed. V4.01, June 2026 | 2 MB | pocket | go deeper | The seven base units and their definitions, derived units, prefixes, non-SI units, rules for writing units and numbers, history. 102 pages. | |
-| T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-08-25 | 0.1 GB | pocket | start here (also here) | Interactive science and maths simulations from the University of Colorado. | |
+| T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-11-23 | 0.1 GB | pocket | start here (also here) | Interactive science and maths simulations from the University of Colorado. | |
 | T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 
 **Missing / to add:**
@@ -646,7 +646,7 @@ Coverage notes: 23 Nov 2026: Science split into four topics (owner); U2 keeps ph
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
-| T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-08-25 | 0.1 GB | pocket | start here | Interactive science and maths simulations from the University of Colorado. | |
+| T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-11-23 | 0.1 GB | pocket | start here | Interactive science and maths simulations from the University of Colorado. | |
 | T3-011 School textbooks: maths and science (LibreTexts K-12) [courses] | LibreTexts, 2026-01-16 | 0.4 GB | pocket | go deeper (also here) | School-level books (many from CK-12): algebra, geometry, trigonometry, statistics, biology, earth science, physics, measurement. | |
 | T3-077 Physics, high-school level (OpenStax) | OpenStax, 1st edition (PDF of 11 Jun 202 | 57 MB | pocket | start here | Motion, forces, gravity, energy and simple machines, heat, waves, sound, light, electricity, magnetism, the atom. 875 pages. | |
 | T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
@@ -658,11 +658,11 @@ Coverage notes: 23 Nov 2026: Science split into four topics (owner); U2 keeps ph
 
 **Missing / to add:**
 
-### U8 Life: biology, microbes and plants (partial)
+### U8 Life: biology, microbes and plants (good)
 
 What it should answer: Cells, heredity and evolution; microbes, germs and fermentation; how plants grow and reproduce.
 
-Coverage notes: Topic created 23 Nov 2026 when the owner split Science into four topics (How science works; Matter and energy; Life; Earth and space). How the human body works is in H1 (Health). 23 Nov 2026: K-12 LibreTexts (T3-011) moved to pocket gives school biology; Concepts of Biology (T3-075) start here from core. Still to check: OpenStax Microbiology (core). Plant science only in Biology LibreTexts (standard).
+Coverage notes: Topic created 23 Nov 2026 when the owner split Science into four topics (How science works; Matter and energy; Life; Earth and space). How the human body works is in H1 (Health). 23 Nov 2026: K-12 LibreTexts (T3-011) moved to pocket gives school biology; Concepts of Biology (T3-075) start here from core. OpenStax Microbiology added in batch 1, then dropped by the owner (Biology LibreTexts, standard, covers it). Batch 1 added two plant books in pocket: Introduction to Botany (T3-181) and How plants work (T3-187, primary). 7 Dec 2026: status good (cells, heredity, microbes and plants all covered; microbes in the school and university biology books). Plant science only in Biology LibreTexts (standard).
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
@@ -722,7 +722,7 @@ Coverage notes: 23 Nov 2026: status set to partial (owner review): nothing below
 | T2-204 Maths formula sheet: areas, volumes, percentages (mathcentre) | mathcentre, 2013 | 0 MB | pocket | fills a gap | One reference sheet: arithmetic rules, fractions, percentages, perimeters, areas and volumes of common shapes, circles. 2 pages. | |
 | T2-307 Everyday maths 1: numbers, measures, shapes and data (Open University) | The Open University, Published 13 Nov 2018, updated | 5 MB | pocket | go deeper | A free adult maths course: whole numbers, fractions, decimals, percentages, ratio, measures, shape, charts and averages, with quizzes. 185 pages. | |
 | T2-308 Everyday maths 2: towards Level 2 (Open University) | The Open University, Published 13 Nov 2018, updated | 3 MB | pocket | go deeper | The next step: the four operations, negative numbers, fractions, percentages, ratio, formulas, units, area, volume, statistics. 141 pages. | |
-| T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-08-25 | 0.1 GB | pocket | start here (also here) | Interactive science and maths simulations from the University of Colorado. | |
+| T3-010 PhET Interactive Simulations [courses] | PhET Interactive Simulations, 2026-11-23 | 0.1 GB | pocket | start here (also here) | Interactive science and maths simulations from the University of Colorado. | |
 | T3-011 School textbooks: maths and science (LibreTexts K-12) [courses] | LibreTexts, 2026-01-16 | 0.4 GB | pocket | go deeper (also here) | School-level books (many from CK-12): algebra, geometry, trigonometry, statistics, biology, earth science, physics, measurement. | |
 | T3-076 Prealgebra: arithmetic, fractions, percentages, first algebra (OpenStax) | OpenStax, 2nd edition (PDF of 26 May 202 | 63 MB | pocket | start here | Whole numbers, fractions, decimals, percentages, measurement and geometry formulas, first equations; worked examples and answers. 1074 pages. | |
 | T3-179 Calculus Made Easy (S. P. Thompson) | Project Gutenberg, 2nd ed. 1914 | 1 MB | pocket | start here | Differentiation from first principles, rates of change, maxima and minima, compound interest and e, sines and cosines, integration, areas. 292 pages. | |
@@ -885,7 +885,7 @@ Coverage notes: Topic created 23 Nov 2026 when the owner split History, society 
 | T2-266 Recognising conspiracy thinking (The Conspiracy Theory Handbook) | The Debunking and Conspiracy Theory Handbooks, 2020 | 1 MB | pocket | fills a gap | Why conspiracy theories appeal, the seven traits of conspiracy thinking, and how to talk with people who believe them. 12 pages. | |
 | T3-020 Crash Course: educational videos (history, society, science, arts) [videos] | Crash Course, 2026-11-24 | 24.7 GB | core | go deeper (also here) | Short, lively video courses: world and European history, economics, government, philosophy, religions, psychology, sociology, the sciences, arts. | |
 | T3-108 Introduction to philosophy (OpenStax) | OpenStax, 1st edition (2022; PDF of 20 A | 48 MB | core | go deeper | The big questions: knowledge, mind, being, ethics, politics and beauty, and the philosophers of many traditions who asked them. 421 pages. | |
-| T3-109 Internet Encyclopedia of Philosophy [encyclopedias] | Internet Encyclopedia of Philosophy, 2026-05-28 | 0.1 GB | core | go deeper | A peer-reviewed encyclopedia of philosophy: thinkers, ideas and traditions, written by specialists. | |
+| T3-109 Internet Encyclopedia of Philosophy [encyclopedias] | Internet Encyclopedia of Philosophy, 2026-11-24 | 0.1 GB | core | go deeper | A peer-reviewed encyclopedia of philosophy: thinkers, ideas and traditions, written by specialists. | |
 | T3-100 Humanities textbooks: history, philosophy, religions (LibreTexts) | LibreTexts, 2026-07-03 | 4.4 GB | standard | go deeper (also here) | University textbooks in the humanities: history, philosophy, logic, religious studies, world religions, mythology, art and literature. | |
 | T3-121 Gutenberg: philosophy and religion books | Project Gutenberg, 2026-11-13 | 5.4 GB | standard | go deeper (also here) | Thousands of free classic books on philosophy, psychology and religion, including scriptures and their translations. | |
 
@@ -1131,11 +1131,11 @@ Coverage notes: Topic created 23 Nov 2026 when the owner expanded Languages & re
 
 **Missing / to add:**
 
-### U23 Keeping knowledge alive: archives, books and records (partial)
+### U23 Keeping knowledge alive: archives, books and records (good)
 
 What it should answer: How to store, care for, repair and save books, papers and records; how archives and libraries keep knowledge for later.
 
-Coverage notes: Topic created 30 Nov 2026 (owner, growing the library: 'Keeping knowledge alive'). Placed under Languages & reference, like library science in Dewey (000s, general works). Added the same day: UK National Archives' Archive Principles and Practice (T2-391, start here), Dartmouth's book repair manual (T2-392) and 35 NEDCC preservation leaflets (T2-409). Still to add: IFLA care and handling (hosted, batch 2); about 20 NEDCC leaflets exist only as web pages.
+Coverage notes: Topic created 30 Nov 2026 (owner, growing the library: 'Keeping knowledge alive'). Placed under Languages & reference, like library science in Dewey (000s, general works). Added the same day: UK National Archives' Archive Principles and Practice (T2-391, start here), Dartmouth's book repair manual (T2-392) and 35 NEDCC preservation leaflets (T2-409). IFLA's care and handling principles added in batch 2 (T2-421). About 20 NEDCC leaflets exist only as web pages (add when the build takes HTML). 7 Dec 2026: status good (storing, caring for, repairing and saving books and records are all covered, in pocket).
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
@@ -1209,7 +1209,7 @@ Coverage notes: Owner approved 23 Nov 2026 (learning and teaching review): Peace
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
-| T2-026 Helping Health Workers Learn (2026) | Hesperian Health Guides, 2026 | ? | pocket | start here | Teaching health skills to others. | |
+| T2-026 Helping Health Workers Learn (2026) | Hesperian Health Guides, 2026 | 38 MB | pocket | start here | Teaching health skills to others. | |
 | T2-286 Teaching English to others (Peace Corps) | US Peace Corps, Information Collection & Exchange, 1989 (PDF 2004) | 5 MB | pocket | go deeper (also here) | How to teach English: listening, speaking, reading, writing, vocabulary, lesson planning and classroom activities. 156 pages. | |
 | T2-297 Running a classroom (Peace Corps) | US Peace Corps, Information Collection & Exchange, 2008 (reprinted August 2010) | 5 MB | pocket | start here | Practical ideas for teachers: classroom routines and rules, motivating learners, managing behaviour, large classes. 140 pages. | |
 | T2-298 Teaching adults to read, write and count (NALA tutor pack) | NALA, National Adult Literacy Agency, 2008 | 6 MB | pocket | go deeper | Training pack for tutors of adults: how adults learn, finding out what a learner needs, teaching reading, writing, spelling and numbers. 351 pages. | |
@@ -1255,9 +1255,9 @@ Coverage notes: Topic created 23 Nov 2026 when the owner expanded Learning & tea
 
 | Item | Publisher, year | Size | Edition | Role | About | Decision |
 |---|---|---|---|---|---|---|
-| T2-027 Disabled Village Children (2025) | Hesperian Health Guides, 2025 | ? | pocket | start here (also here) | Children with disabilities: finding out what is wrong, therapy and exercises, aids and equipment you can make, everyday skills. | |
-| T2-031 Helping Children Who Are Deaf (2026) | Hesperian Health Guides, 2026 | ? | pocket | fills a gap (also here) | Helping a child who cannot hear well: early help, listening, sign or spoken language, social skills, school, hearing aids. | |
-| T2-032 Helping Children Who Are Blind (2000) | Hesperian Health Guides, 2000 | ? | pocket | fills a gap (also here) | Helping a child who cannot see well: early activities, communication, movement, finding the way, everyday skills, toys to make. | |
+| T2-027 Disabled Village Children (2025) | Hesperian Health Guides, 2025 | 38 MB | pocket | start here (also here) | Children with disabilities: finding out what is wrong, therapy and exercises, aids and equipment you can make, everyday skills. | |
+| T2-031 Helping Children Who Are Deaf (2026) | Hesperian Health Guides, 2026 | 42 MB | pocket | fills a gap (also here) | Helping a child who cannot hear well: early help, listening, sign or spoken language, social skills, school, hearing aids. | |
+| T2-032 Helping Children Who Are Blind (2000) | Hesperian Health Guides, 2000 | 13 MB | pocket | fills a gap (also here) | Helping a child who cannot see well: early activities, communication, movement, finding the way, everyday skills, toys to make. | |
 | T2-301 Teaching children with disabilities in an ordinary class (UNESCO) | UNESCO, 2015 | 2 MB | pocket | start here | How to include children with disabilities in an ordinary class: attitudes, removing barriers, teaching methods and support. 118 pages. | |
 | T2-302 Dyslexia: signs and support in class (Dyslexia Scotland) | Dyslexia Scotland, 2025 | 0 MB | pocket | fills a gap | Signs that a learner may be dyslexic, and practical ways a teacher can support them. 6 pages. | |
 | T2-394 Supporting autistic children at school (Ireland) | Department of Education, 2022 | 7 MB | pocket | fills a gap | Understanding autism; needs and support for language, social, emotional, sensory, daily living, schoolwork, behaviour, anxiety. 250 pages. | |
