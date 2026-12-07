@@ -8,8 +8,11 @@
 # 2. The library program (kiwix-serve, in arc\software\windows\kiwix) starts,
 #    hidden, with every collection on the drive. Only this computer can reach
 #    it, unless -Share.
-# 3. As soon as it answers, one browser window opens: the drive's own Firefox
-#    in a fresh temporary profile, else the computer's own browser.
+# 3. As soon as it answers, it is asked how many collections it opened: one
+#    it could not read (a damaged file) is left out without a word, so the
+#    small window says so, with the file's name. Then one browser window
+#    opens: the drive's own Firefox in a fresh temporary profile, else the
+#    computer's own browser.
 # 4. Closing the small window stops the library. Nothing is left on the computer.
 #
 # Room for a second program later (the AI helper, docs/architecture.md
@@ -99,6 +102,7 @@ $script:FfProfile = $null
 $script:Firefox = $null
 $script:FirefoxLooked = $false
 $script:Unpacking = $null
+$script:Zims = @()               # the collections given to the library
 
 # ---- one library at a time ----------------------------------------------
 
@@ -118,17 +122,24 @@ function Test-Listening {
     return [bool]($ln | Where-Object { $_.Port -eq $Port } | Select-Object -First 1)
 }
 
-function Test-Library {
-    # True when the library answers on this computer.
-    if (-not (Test-Listening)) { return $false }
+function Get-Feed($query, $ms) {
+    # The library's list of the collections it opened (its OPDS feed) as text,
+    # or $null when nothing answers within $ms milliseconds.
     try {
-        $req = [System.Net.HttpWebRequest]::Create($Local + 'catalog/v2/entries?count=1')
-        $req.Timeout = 700
+        $req = [System.Net.HttpWebRequest]::Create($Local + 'catalog/v2/entries?' + $query)
+        $req.Timeout = $ms
+        $req.ReadWriteTimeout = $ms
         $req.Proxy = $null
         $resp = $req.GetResponse()
-        $resp.Close()
-        return $true
-    } catch { return $false }
+        try {
+            return (New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)).ReadToEnd()
+        } finally { $resp.Close() }
+    } catch { return $null }
+}
+
+function Test-Library {
+    # True when the library answers on this computer.
+    return (Test-Listening) -and ($null -ne (Get-Feed 'count=1' 700))
 }
 
 # ---- the browser ----------------------------------------------------------
@@ -268,7 +279,8 @@ function Start-Library {
     if (-not (Test-Path -LiteralPath $Kiwix)) {
         return "The library program is missing from this drive ($Kiwix). $Fallback Or use another copy of the drive."
     }
-    $zims = Get-Collections
+    $zims = @(Get-Collections)
+    $script:Zims = $zims
     if ($zims.Count -eq 0) {
         return "No library packages were found on this drive. Open ""2 If nothing opens"" at the top of the drive for the guides that are here."
     }
@@ -291,6 +303,26 @@ function Start-Library {
         return "Windows did not let the library program start ($_). $Fallback"
     }
     return $null
+}
+
+function Get-Opened {
+    # What the library opened: @{ Count; Missing = names of the collections it
+    # left out (a damaged file is skipped silently, -k) }, or $null if its list
+    # cannot be read. The library home page makes the same check in the
+    # browser (LIBRARY_SCRIPT in scripts/frontdoor.py): keep the two in step.
+    try { $feed = [xml](Get-Feed 'count=100000' 3000) } catch { return $null }
+    if (-not $feed) { return $null }
+    # No total, or a list cut short (fewer entries than its total): not trusted.
+    $total = $feed.feed.totalResults
+    if ($total -notmatch '^\d+$' -or [int]$total -ne @($feed.GetElementsByTagName('entry')).Count) { return $null }
+    $served = @{}
+    foreach ($l in $feed.GetElementsByTagName('link')) {
+        if ($l.GetAttribute('href') -match '^/content/([^/?#]+)$') { $served[[uri]::UnescapeDataString($Matches[1])] = $true }
+    }
+    return @{
+        Count   = [int]$total
+        Missing = @($script:Zims | ForEach-Object { [System.IO.Path]::GetFileNameWithoutExtension($_) } | Where-Object { -not $served.ContainsKey($_) })
+    }
 }
 
 function Stop-Library {
@@ -351,9 +383,36 @@ $timer.Add_Tick({
         } else {
             $text += "`r`n`r`nThe browser did not open? Type 127.0.0.1:$Port in its address bar."
         }
+        Write-Log 'The library answers.'
+        # Did it open every collection it was given? Checked before the
+        # browser opens: finding the drive's Firefox can take a while.
+        $started = $script:Zims.Count
+        $opened = Get-Opened
+        if (-not $opened) {
+            Write-Log 'Could not read the library''s list of collections to count them.'
+        } elseif ($opened.Count -lt $started) {
+            $names = $opened.Missing
+            Write-Log ("NOT OPENED: $($opened.Count) of $started collections opened. Left out: " + ($names -join ', '))
+            $shown = ''
+            if ($names.Count) {
+                $shown = ' (' + (($names | Select-Object -First 3) -join ', ') + $(if ($names.Count -gt 3) { " and $($names.Count - 3) more" } else { '' }) + ')'
+            }
+            $text += "`r`n`r`nNote: $($opened.Count) of $started collections opened. The others could not be read " +
+                "and were left out$shown. Everything else works. " +
+                'The drive may be damaged: check it with arc > system > verify.bat, and see MAINTENANCE.txt there.'
+            # Grow the window to fit the note (long names, or Wi-Fi addresses too).
+            $need = [System.Windows.Forms.TextRenderer]::MeasureText($text, $body.Font,
+                (New-Object System.Drawing.Size($body.Width, 0)), [System.Windows.Forms.TextFormatFlags]::WordBreak).Height + 10
+            $grow = [Math]::Max(0, $need - $body.Height)
+            $form.ClientSize = New-Object System.Drawing.Size($form.ClientSize.Width, ($form.ClientSize.Height + $grow))
+            $body.Height += $grow
+            $again.Top += $grow
+            $close.Top += $grow
+        } else {
+            Write-Log "All $started collections opened."
+        }
         $body.Text = $text
         $again.Enabled = $true
-        Write-Log 'The library answers.'
         $form.Refresh()   # the first time, the drive's Firefox may still be unpacking
         Open-Browser
         return

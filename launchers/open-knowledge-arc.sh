@@ -50,7 +50,8 @@ if [ $# -eq 0 ]; then
   exit 1
 fi
 
-echo "  Opening $# collections. Your web browser will open by itself."
+COUNT=$#
+echo "  Opening $COUNT collections. Your web browser will open by itself."
 echo
 echo "  KEEP THIS WINDOW OPEN while you read."
 echo "  When you have finished, close this window."
@@ -77,6 +78,11 @@ if [ -f system/library-home.html ]; then
   set -- -c system/library-home.html "$@"
 fi
 
+# A library already answering here (another copy of the arc left open)
+# would be counted instead of this one: then nothing is counted below.
+BUSY=""
+curl -s -m 1 -o /dev/null "$URL" 2>/dev/null && BUSY=1
+
 # -i 127.0.0.1  only this computer can reach it (-i all when sharing)
 # -b            links to the internet show a clear "not available" page
 # -k            a damaged package is skipped instead of stopping everything
@@ -96,6 +102,31 @@ if command -v curl >/dev/null 2>&1; then
   done
 else
   sleep 3
+fi
+
+# Did the library open every collection it was given? One it cannot read
+# (a damaged file) is left out without a word (-k): say so, with its name.
+# No answer (or no curl): nothing is counted, so a slow start is never taken
+# for damage. The library home page makes the same check in the browser
+# (LIBRARY_SCRIPT in scripts/frontdoor.py): keep the two in step.
+# A list cut short (fewer entries than its total) is not trusted either.
+FEED=""
+[ -n "$BUSY" ] || FEED=$(curl -s -m 3 "${URL}catalog/v2/entries?count=100000" 2>/dev/null)
+OPENED=$(printf '%s\n' "$FEED" | sed -n 's/.*<totalResults>\([0-9]*\)<\/totalResults>.*/\1/p' | head -n 1)
+ENTRIES=$(printf '%s\n' "$FEED" | grep -o '<entry>' | wc -l | tr -d ' ')
+if [ -n "$OPENED" ] && [ "$OPENED" = "$ENTRIES" ] && [ "$OPENED" -lt "$COUNT" ]; then
+  echo "  NOTE: $OPENED of $COUNT collections opened. These could not be read"
+  echo "  and were left out:"
+  for f; do
+    case "$f" in *.zim) ;; *) continue ;; esac
+    case "$FEED" in
+      *"/$(basename "$f" .zim)\""*) ;;   # the link ends /content/<name>
+      *) echo "      arc/$f" ;;
+    esac
+  done
+  echo "  Everything else works. The drive may be damaged: check it with"
+  echo "  sh arc/system/verify.sh, and see arc/system/MAINTENANCE.txt."
+  echo
 fi
 
 # The drive's own Firefox, in a fresh temporary profile; else the computer's

@@ -90,6 +90,11 @@ rem The library's home page (one search box for everything), built with the driv
 set "HOMEPAGE="
 if exist "arc\system\library-home.html" set HOMEPAGE=-c "arc\system\library-home.html"
 
+rem A library already answering here (another copy of the arc left open)
+rem would be counted instead of this one: then the helper does not count.
+set "ARC_BUSY="
+curl.exe -s -m 1 -o nul "%URL%" >nul 2>&1 && set "ARC_BUSY=1"
+
 rem Open the browser as soon as the library answers (helper runs alongside).
 start "" /b cmd /c ""%~f0" :openbrowser"
 
@@ -123,8 +128,22 @@ if not exist "%FF%" for %%S in ("%~dp0arc\software\windows\firefox-setup-*.exe")
 )
 where curl.exe >nul 2>&1 || (timeout /t 3 /nobreak >nul & goto browser)
 for /l %%i in (1,1,60) do (
-  curl.exe -s -o nul "%URL%" >nul 2>&1 && goto browser
+  curl.exe -s -o nul "%URL%" >nul 2>&1 && goto answered
   timeout /t 1 /nobreak >nul
+)
+
+:answered
+rem Did the library open every collection it was given? One it cannot read
+rem (a damaged file) is left out without a word (-k): say so in this window.
+rem No answer: OPENED stays empty, so a slow start is never counted as damage.
+rem The library home page makes the same check (scripts/frontdoor.py).
+set "OPENED="
+if not defined ARC_BUSY for /f "tokens=2 delims=<> " %%N in ('curl.exe -s -m 3 "%URL%catalog/v2/entries?count=1" ^| findstr /c:"<totalResults>"') do set "OPENED=%%N"
+if defined OPENED if !OPENED! lss %COUNT% (
+  echo   NOTE: !OPENED! of %COUNT% collections opened. The others could not be read
+  echo   and were left out. Everything else works. The drive may be damaged: check
+  echo   it with arc\system\verify.bat, and see MAINTENANCE.txt there.
+  echo.
 )
 
 :browser
