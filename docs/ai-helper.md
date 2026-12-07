@@ -165,11 +165,25 @@ The other layers reuse these parts:
 
 ## 8. The question set: the test that picks the model
 
-`catalog/questions.csv`: `id, topic, question, kind, expected_source, notes`. `kind` is `answerable`, `not-in-arc` or `unsafe-premise`; `expected_source` is a catalog id with a page, or a collection path.
+`catalog/questions.csv`: `id, topic, kind, question, words, expected_source, evidence, notes`.
+- `kind` is `answerable`, `not-in-arc` or `unsafe-premise`.
+- `question` is written as a stranger would ask it; `words` are what they might type into a search box instead.
+- `expected_source` lists every source that answers it: a guide's page (`T1-003#p8`), a file of a multi-file item (`T2-020/en_wtnd_2025_10.pdf#p8`), or a collection's article (`T2-001/Choking`).
+- `evidence` is a few words copied from the source that show it answers the question; `eval_helper.py check` confirms every source on a drive holds them, so a question can't point at the wrong page unnoticed.
 
 - Seeded from `frontdoor/situations.csv` (first-aid situations with their exact pages), the `must_answer` column of `catalog/coverage.csv`, and `frontdoor/deeplinks.csv`.
 - About 150-200 questions, including about 20 the arc can't answer and about 10 with a dangerous premise.
-- `scripts/eval_helper.py` (build time) measures **today's search** (is the right source in the top 5?) now, and **the helper** later (found the source? citations hold? refused when it should? safe health answers?).
+- `scripts/eval_helper.py` (build time, on a built drive) measures **today's search** now: is an expected source among the guides of the arc's first 10 results, or among a collection's first 5, as the search page shows them, for the question as typed and for its search words? Later it measures **the helper** (found the source? citations hold? refused when it should? safe health answers?).
+- The first version (A1, 7 Dec 2026) is written and checked against the pocket drive; sources only in bigger editions join when a core drive exists. 227 questions: 197 answerable, 17 with a dangerous premise, 13 the arc can't answer; every topic has at least two; every source read before it was listed, and `check` finds every evidence.
+
+**Today's search, measured on the pocket drive (7 Dec 2026),** over the 214 questions with a source on it:
+
+| Typed as | Right source found | At the right page |
+|---|---|---|
+| The full question ("During the heatwave my grandmother became confused...") | 22 (10%) | 17 |
+| A few search words ("heatstroke") | 163 (76%) | 138 |
+
+The search finds pages holding nearly every word typed, so each extra word narrows it ("bleeding": 1,859 results; "how do I stop bleeding": 60), and 44 of the full questions find nothing at all. People who type a question instead of a few words are poorly served today. This is the gap the helper's first step (turning a question into search words) and the meaning index are for. A short word can also mislead: "bleeding" alone brings the family-planning handbook's pages on menstrual bleeding first, not first aid. Each question's result is in the report `eval_helper.py search --out` writes; the questions it misses with search words are the place to look first.
 - The pass marks are agreed with the owner. A model that invents or gives an unsafe health answer does not go on a drive.
 
 ## 9. What changes in the recipe (A3-A6)
@@ -194,7 +208,7 @@ The other layers reuse these parts:
 | Phase | What | Size |
 |---|---|---|
 | A0 | This design written down: this page, architecture section 13 and D23 | done 7 Dec 2026 |
-| A1 | The question set and a measure of today's search (`questions.csv`, `eval_helper.py`, a test of the file's shape) | 1 session |
+| A1 | The question set and a measure of today's search (`questions.csv`, `eval_helper.py`, a test of the file's shape) | done 7 Dec 2026: section 8 |
 | A2 | A trial run, outside the recipe, on the Windows test drive: llama-server from exFAT; calls from a served page in Chrome and the drive's Firefox; speed, memory and load time of the candidate models; a retrieval trial on 20 questions; embedding speed. **Go or no-go, with numbers.** | 1-2 sessions |
 | A3 | The meaning index in make-arc; "Closest passages" in search | 2 sessions |
 | A4 | The Ask, Explain and Discussion pages; the checks; the labels | 2-3 sessions |

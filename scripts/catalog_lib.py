@@ -94,10 +94,12 @@ _PAGES = re.compile(r"\b(one|\d[\d,]*) (?:[a-z]+ )?pages?\b", re.I)
 
 def pages(row):
     """The item's page count, from its `about` line ("32 pages.", "76
-    illustrated pages.", "One page: ..."), or None."""
-    m = _PAGES.search(row.get("about", ""))
-    if not m:
+    illustrated pages.", "One page: ..."), or None. The count is the last such
+    phrase: the line ends with it, and earlier words may say "on one page"."""
+    found = list(_PAGES.finditer(row.get("about", "")))
+    if not found:
         return None
+    m = found[-1]
     n = m.group(1).replace(",", "")
     return 1 if n.lower() == "one" else int(n)
 

@@ -343,6 +343,6 @@ It is a helper on top of the library, never a source in it. The arc stays comple
 
 ### The question set
 
-A set of real questions per topic, each with the source that should answer it (first aid first), including questions the arc cannot answer and questions with a dangerous premise: `catalog/questions.csv`, run by `scripts/eval_helper.py` (phase A1). It measures today's search now and picks and tests the model later (rule 4 above).
+A set of real questions per topic, each with the source that should answer it (first aid first), including questions the arc cannot answer and questions with a dangerous premise: `catalog/questions.csv`, run by `scripts/eval_helper.py` (phase A1, done 7 Dec 2026: 227 questions). It measures today's search now and picks and tests the model later (rule 4 above). First measure, on the pocket drive: typed as a full question, the search finds the right source for 10% of the questions; typed as a few search words, 76% (`docs/ai-helper.md` section 8).
 
 Earlier research (CLAUDE.md, research findings; `docs/ai-helper.md` section 11): Project NOMAD, Survival LLM, Zimi and similar. None fits as is: the helper must run from the drive with nothing installed and use only the arc's checked content.

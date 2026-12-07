@@ -96,6 +96,17 @@ python scripts/review_table.py
 
 Writes `docs/content-review.md`: every subject, topic and item with its publisher, size, edition, role and "about" line, and an empty Decision column, for the owner's subject-by-subject review. Re-run it after each catalog change.
 
+## The question set (search and, later, the AI helper)
+
+```
+python scripts/eval_helper.py check  --drive "D:\Knowledge Arc pocket"    # every source holds its evidence
+python scripts/eval_helper.py search --drive "D:\Knowledge Arc pocket" --out report.csv
+python scripts/eval_helper.py find   --drive "D:\Knowledge Arc pocket" T1-003 "tourniquet"
+python scripts/eval_helper.py show   --drive "D:\Knowledge Arc pocket" "T1-003#p8"
+```
+
+Reads `catalog/questions.csv` and a built drive with libzim (a build package). `check` confirms that each question's expected sources on the drive hold its evidence (sources only in bigger editions are counted apart). `search` asks each question of the same search indexes kiwix-serve uses, the way the served search page shows the results (the arc's first 10, each guide once; each collection's first 5), once as typed and once with its search words, and prints how many find an expected source, by topic. `find` and `show` help write new questions. Run `check` after changing a question or rebuilding a drive. See `docs/ai-helper.md` section 8.
+
 ## EU herbal monographs (pinned list)
 
 ```
@@ -126,6 +137,8 @@ python -m unittest discover -s tests
 - no two rows share a path
 
 Run it after every catalog edit.
+
+`tests/test_eval_helper.py` checks the question set's form (columns, ids, kinds, every source a catalog item written in its own form, evidence for every source) and the parts of `eval_helper.py` that need no drive.
 
 ## Tested (18 Nov 2026, Windows 11)
 

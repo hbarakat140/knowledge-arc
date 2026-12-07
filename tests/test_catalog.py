@@ -242,6 +242,13 @@ class NavigationTags(unittest.TestCase):
         self.assertTrue(0 < totals["first"] <= cl.PAPER_FIRST_MAX, totals)
         self.assertLessEqual(totals["more"], cl.PAPER_MORE_MAX, totals)
 
+    def test_page_count_is_the_last_one_in_about(self):
+        """'each on one illustrated page ... 51 pages.' is 51 pages (T2-313)."""
+        self.assertEqual(cl.pages({"about": "Scales, each on one illustrated page. 51 pages."}), 51)
+        self.assertEqual(cl.pages({"about": "One page: the braille letters."}), 1)
+        self.assertEqual(cl.pages({"about": "A guide. 1,204 pages."}), 1204)
+        self.assertIsNone(cl.pages({"about": "A collection."}))
+
     def test_page_counts_are_read_from_about(self):
         self.assertEqual(cl.pages(row(about="Wounds and burns. 32 pages.")), 32)
         self.assertEqual(cl.pages(row(about="In plain language. 76 illustrated pages.")), 76)

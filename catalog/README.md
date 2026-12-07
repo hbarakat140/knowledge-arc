@@ -17,6 +17,10 @@ Tagging choices made on 21 Nov 2026: multi-subject collections take the topics t
 
 The tiers (1 emergency, 2 living, 3 knowledge) and the bundles stay for now; since phase 3 the tags, not the tiers, decide where a file goes on the drive, and a `pocket` edition sits below core since phase 5 (21 Nov 2026).
 
+## questions.csv: the question set (7 Dec 2026)
+
+Real questions per topic, each with every source in the arc that answers it and a few words copied from that source as evidence: questions the arc can answer, questions it can't (`not-in-arc`, no source), and questions with a dangerous premise (`unsafe-premise`, the source that gives the safe answer). It measures the arc's search today and will pick and test the AI helper (`docs/ai-helper.md` section 8). `scripts/eval_helper.py check` confirms each source on a built drive holds its evidence; `tests/test_eval_helper.py` checks the file's form.
+
 ## publishers.csv: the quality gate
 
 One row per source organisation.
