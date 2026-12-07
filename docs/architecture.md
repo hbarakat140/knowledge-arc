@@ -1,6 +1,6 @@
 # Knowledge Arc — Architecture (v0.3)
 
-*Status: vision reset agreed with the owner on 21 Nov 2026 (sections 1-4, 7, 10). Navigation tags (phase 2) and the drive layout (phase 3) are built; the website (phase 4), the pocket edition (phase 5) and the card and keep-alive instructions (phase 6) followed the same day; the README's Status section says what is still to come. Section 12 records the launcher prototype, first tested on the v0.2 layout and re-run on the new one. Section 13 records the AI helper agreed on 25 Nov 2026 (not built).*
+*Status: vision reset agreed with the owner on 21 Nov 2026 (sections 1-4, 7, 10). Navigation tags (phase 2) and the drive layout (phase 3) are built; the website (phase 4), the pocket edition (phase 5) and the card and keep-alive instructions (phase 6) followed the same day; the README's Status section says what is still to come. Section 12 records the launcher prototype, first tested on the v0.2 layout and re-run on the new one. Section 13 records the AI helper agreed on 25 Nov 2026 and designed on 7 Dec 2026 (not built; full design in `docs/ai-helper.md`).*
 
 ---
 
@@ -137,7 +137,7 @@ The v0.2 layout (`00_EMERGENCY/`, `01_LIVING/`, `02_KNOWLEDGE/`, `90_SOFTWARE/`,
 3. **Collections without a full-text index** (iFixit, LibreTexts, Khan Academy, all-Gutenberg, maps) are found only by title (`/suggest`); a title-only match must say so.
 4. **Scanned pages**: done (B2, owner 3 Dec 2026: OCR once, check, keep; not at every build). Measured on 764 downloaded PDFs with the build's own extractor: 535 pages without text in 37 files (the xiangqi rules T2-338, the FAO boats T2-384, Toy Joy in T2-423, 31 of the Practical Action briefs in T2-425); the rest were covers and blank pages, and the 19 rows with `text_layer` blank all had text. `scripts/ocr_scans.py` (a maintainer tool, `requirements-ocr.txt`: RapidOCR with the PP-OCRv5 English model, pip-installable, no program to install) reads only the pages with no text of their own, once, and keeps the checked text in `catalog/ocr/<id>.json`, pinned by each file's sha-256. The check: lines read with confidence under 0.75 dropped; a page kept only with at least 80 characters, mean confidence 0.85 and 70% real English words (wordfreq), else left out with the reason recorded (drawings giving only noise); people compared a sample of page pictures with their text (`--review`). Result of the run of 3 Dec 2026: 521 pages kept, 139 left out (mostly wordless picture guides); the check of 98 pages (every 10th kept page per file, the borderline ones, the left-out ones with text) found no garbage kept and no page wrongly left out, only small losses that leave the words searchable (two columns read across on one page, a few lines dropped on a stamped typed letter and under a boxed heading, the numbers of tables out of order). The build (`arczim.py`) needs no OCR program and adds no time: a page with no text of its own takes the kept text, its search entry's title ends "(text read by machine)", its page says so ("it may have mistakes; the PDF shows the real page"), and the search page shows "text read by machine" beside it. The PDF on the drive stays as published. A file whose sha-256 changed is built without its machine-read text and the build prints a NOTE; another NOTE lists guides with no searchable text at all. Found on the way: PDFs encrypted with AES (with an empty password, e.g. the Wood Handbook T2-103) gave no text without the `cryptography` package, now a build package. Choosing OCR at every build was set aside: about 300 MB of OCR packages and up to 30 minutes more for every builder, text differing between computers, nobody checking it.
 5. **Ranking across collections** is Kiwix's, per collection; results are grouped by collection rather than mixed.
-6. **Search by meaning** (not just matching words): later, with the AI helper (section 13).
+6. **Search by meaning** (not just matching words): later, with the AI helper (section 13; designed 7 Dec 2026 as a meaning index built by make-arc, `docs/ai-helper.md` section 5).
 
 ---
 
@@ -209,7 +209,7 @@ One printed page, kept with each drive: the French emergency numbers, what the a
 - **Paper layer:** done as the paper copy (section 9, 24 Nov 2026).
 - **Download website:** where people can download the arc while the internet works. Not a priority. Meanwhile the recipe itself is the way to get an arc (D15): anyone with the public repository runs `make-arc` and builds their own drive from the publishers' sites.
 - **Other language editions:** French first (`catalog/deferred-non-english.csv`).
-- **AI helper:** a local model that searches and explains the arc's own content, and nothing else. Agreed in principle on 25 Nov 2026, built later: section 13 (D18).
+- **AI helper:** a local model that searches and explains the arc's own content, and nothing else. Agreed in principle on 25 Nov 2026, designed on 7 Dec 2026, built later: section 13 (D18, D23) and `docs/ai-helper.md`.
 
 ---
 
@@ -239,6 +239,7 @@ One printed page, kept with each drive: the French emergency numbers, what the a
 | D20 | One search | **Every search opens one results page in the arc's design** (owner's go, 25 Nov 2026; step 4 of the redesign, mockup screen 7): topics, guides on this drive, then each collection grouped, page titles for collections without a full search, community answers last in their own box. Kiwix's own results page is only the fallback. Section 4, "Search and indexing: what to fix". |
 | D21 | Reading inside the arc | **A collection's pages open under the arc's bar** (owner's go, 25 Nov 2026; step 3 of the redesign, mockup screen 6): every link to a collection (topics, shelves, paths, search results, the library home's list) goes through `site/read.html`; the page keeps its collection's look. Guides (PDFs) keep opening full window. Section 4. |
 | D22 | Checked deep links | **Each topic links to articles inside the collections that we picked and checked** (owner's go, 25 Nov 2026; step 5, mockup screen 5, "In the encyclopedias"): `frontdoor/deeplinks.csv`, checked by hand in the pinned version, verified again by the build against the drive's own collection. Never auto-included unchecked. Section 4. |
+| D23 | AI helper design | **Designed with the owner** (7 Dec 2026), building on D18: four layers in v1 (search by meaning, ask the library, explain this page, follow-up discussion); retrieval first, answers only from about five passages with a source after every sentence, checked in code; small Apache-2.0 models run by llama.cpp from the drive, started on demand from the small window; **core and up** (pocket unchanged); **8 GB of memory** at least; phases A0-A2 now, A3 on after the walkthrough and the core build. `docs/ai-helper.md`; section 13. |
 
 ---
 
@@ -296,9 +297,9 @@ Without `-k`, one empty file stops the server from starting at all, so both laun
 
 ---
 
-## 13. The AI helper (agreed 25 Nov 2026, built later)
+## 13. The AI helper (agreed 25 Nov 2026, designed 7 Dec 2026, built later)
 
-*Agreed in principle with the owner on 25 Nov 2026 (D18), after the first test of the arc led to the "one door, one website" redesign. Not built yet: this section records what it is and what must be true for it to work, so the work done now leaves room for it.*
+*Agreed in principle with the owner on 25 Nov 2026 (D18), after the first test of the arc led to the "one door, one website" redesign. Designed with the owner on 7 Dec 2026 (D23): **the full design is `docs/ai-helper.md`** (models, files on the drive, starting it, indexing, answering step by step, the question set, phases A0-A7). This section is its summary: what it is, the rules it keeps, and where its prerequisites stand.*
 
 ### What it is
 
@@ -314,36 +315,34 @@ It is a helper on top of the library, never a source in it. The arc stays comple
 4. **Tested before it ships.** A set of real questions per topic, each with the source that should answer it (first aid first), is run against the helper; a model that invents, misses the source or gives unsafe health answers does not go on a drive. The same questions test the arc's search now.
 5. **A catalog item.** The model and the program that runs it are catalog rows like any other: publisher, version, licence, size, sha-256 (CONTRIBUTING.md rules 1 and 2). Choosing the model is a content call made at build time from what is current (rule 1), not from memory.
 
+### The design in short (7 Dec 2026, `docs/ai-helper.md`)
+
+- **What people get** (v1, owner): search by meaning ("Closest passages" on the search page), ask the library (an answer with numbered sources, or "not found"), explain this page (simpler words, an example, three questions), follow-up discussion.
+- **How:** retrieval first (RAG). The Ask page's own script searches two ways (the existing full-text search, and a new meaning index built once by make-arc over every guide page, WikiMed and the checked deep-linked articles), keeps about five passages, asks a small model to answer from them with a source after every sentence, and removes any sentence without one. Below a score threshold the model is not asked at all.
+- **Models** (content call, chosen by the question set): an answer model (leading choice Qwen3.5-4B, Apache-2.0, 2.7 GB) and an embedding model (Qwen3-Embedding-0.6B, Apache-2.0, 0.6 GB), run by llama.cpp's `llama-server` (MIT) on `127.0.0.1:8643` and `:8644`, its own chat page off.
+- **On the drive:** core and up (owner), about 3.5 GB more; engines in `arc/software/<os>/llama/`, models in `arc/software/ai/`, catalog rows pinned by sha-256 like any other item.
+- **Starting it:** on demand, a "Start the AI helper" button in the small window, after a check for 8 GB of memory (owner); a smaller computer gets a plain message and the normal search.
+
 ### Prerequisites
 
-| Area | What must be true | Where it stands (25 Nov 2026) |
+| Area | What must be true | Where it stands (7 Dec 2026) |
 |---|---|---|
-| **Search** | One search over everything, with results as data the helper can read. The helper's first version uses it as its search: no new index needed. | The redesign's step 4. Tested on kiwix-serve 3.8.1: `/search?format=xml` returns results from several collections at once (relevance order, at most 140); `/suggest` finds page titles in collections without a search index. |
-| **Exact places** | Every source opens at its exact place, under the arc's bar, so a person checks the answer without leaving the arc. | Collection articles have exact addresses (`/content/<book>/<path>`) and open under the bar (redesign step 3, tested). Guides are indexed as one block per PDF: they must be indexed **page by page**, with links that open at that page. |
-| **Real text** | Every document has a text layer of good quality (rule 5). | 319 of 339 documents have text, 1 has none (T2-338, xiangqi rules), 19 not recorded. Old scans with machine-read text (FSI courses, 1940s manuals) need a quality check. |
-| **Searchable collections** | The helper can only find what the search can find. | iFixit, LibreTexts, Khan Academy, all-Gutenberg and the maps have no full-text index (section 12): title search only, unless a search index is built for them at build time. |
-| **Search by meaning** (later) | An index of the guides and key collections by meaning (embeddings), built at build time, never on the reader's computer. | Not started. Whole-Wikipedia embeddings are too big for now; the full-text search covers it. |
-| **Runs from the drive** | A portable engine (for example llama.cpp) on the drive for Windows, Mac and Linux, started by the same double-click as the library, nothing installed, no Python (rule 10), listening on this computer only (`127.0.0.1`). | The redesign's new launcher (step 2) must leave room to start a second program next to the library. The chat page needs its own exception to rule 4, written into CONTRIBUTING.md and the tests when built. |
-| **Hardware** | A small model (about 1 to 4 billion parameters, compressed: a 2 to 3 GB file, about 8 GB of memory) on the computer's processor. A computer too weak for it gets a clear message and the normal search. | Minimum computer to be set by the owner. Phones are left out at first (computer first, 25 Nov 2026). |
-| **Power** | The AI makes the processor work hard and empties a battery fast; it is a convenience, not the main path. | Say so on its page. |
-| **Space** | 2 to 5 GB per model. | Core and up have room. Pocket has about 4.8 GB left under its 29 GB limit, which the audio phase also wants: the helper likely starts in core. |
-| **Licences** | Copies go to strangers, so the model's and the engine's licences must allow passing them on, with no limit on who may use them (some model licences have excluded people in the EU). Prefer Apache 2.0 or MIT. | Checked when the model is chosen. |
-| **Lasting** | Open, widely supported formats (GGUF models, the llama.cpp engine). A model is a snapshot; since it answers from the arc and not from memory, an older model mainly writes less well. New editions can swap it. | Very old computers may not run it at all: the arc doesn't depend on it. |
-| **Language** | English for this edition; other language editions need a model that is good in their language. | Pick a multilingual model when the French edition comes. |
-| **Privacy** | Nothing leaves the computer: no accounts, no telemetry, no internet. | Same as the library server. |
+| **Search** | One search over everything, with results as data the helper can read. | Done (D20): `/search?format=xml` over several collections, `/suggest` for collections without a full-text index. |
+| **Exact places** | Every source opens at its exact place, under the arc's bar. | Done: collection articles through the reader (D21); guides indexed page by page (B1), opening at `#page=N`. |
+| **Real text** | Every document has a text layer of good quality (rule 5). | Done (B2, 3 Dec 2026): scanned pages read by machine once, checked, kept in `catalog/ocr/`, marked "text read by machine". |
+| **Searchable collections** | The helper can only find what the search can find. | iFixit, LibreTexts, Khan Academy, all-Gutenberg and the maps have titles only (section 12). The meaning index does not change that for v1. |
+| **Search by meaning** | A meaning index built at build time, never on the reader's computer. | Designed (`docs/ai-helper.md` section 5); built in phase A3. |
+| **Runs from the drive** | A portable engine started by the same double-click, nothing installed, no Python (rule 10), on this computer only. | The launcher has room for it (`launchers/open-knowledge-arc.ps1`, start and stop next to the library). Whether a served page may call another port (kiwix-serve's sandbox policy) is checked in phase A2. The Ask page needs its own exception to rule 4, written into CONTRIBUTING.md and the tests in A6. |
+| **Hardware** | 8 GB of memory (owner, 7 Dec 2026); a weaker computer gets a clear message and the normal search. | Speed measured in A2 (estimate: 30-60 s an answer on an ordinary laptop's processor). Phones later. |
+| **Power** | The AI empties a battery fast; a convenience, not the main path. | Said on its page. |
+| **Space** | About 3.5 GB in core and up. | Pocket has about 3.1 GB left under its 29 GB limit and stays without the helper (owner, 7 Dec 2026). |
+| **Licences** | The model's and the engine's licences allow passing them on, with no limit on who may use them. | Apache-2.0 models and the MIT engine chosen; checked again when the rows are written. |
+| **Lasting** | Open, widely supported formats (GGUF, llama.cpp). | A new edition can swap the model; the arc never depends on it. |
+| **Language** | English for this edition. | A model good in French for the French edition. |
+| **Privacy** | Nothing leaves the computer: no accounts, no telemetry, no internet. | Same as the library server; not shared over Wi-Fi in v1. |
 
-### What the redesign does for it now
+### The question set
 
-The "one door, one website" redesign (25 Nov 2026) is the helper's foundation. While building it:
-1. the unified search (step 4) gets a clean data form a future helper can call;
-2. every source opens at its exact place under the arc's bar (step 3), PDF pages included;
-3. guides are indexed page by page, not one block per guide;
-4. the new launcher (step 2) can start a second program next to the library;
-5. a question set per topic, with the right source for each, starts now: it tests the search today and the helper later.
+A set of real questions per topic, each with the source that should answer it (first aid first), including questions the arc cannot answer and questions with a dangerous premise: `catalog/questions.csv`, run by `scripts/eval_helper.py` (phase A1). It measures today's search now and picks and tests the model later (rule 4 above).
 
-### Still to decide with the owner (when the helper is built)
-
-- Which editions carry it (suggested: core and up).
-- The oldest computer it must work on.
-
-Earlier research (CLAUDE.md, research findings): Project NOMAD (Ollama with retrieval and citations, Linux/Docker), Survival LLM (desktop app, library includes unvetted sources), Zimi (search API and MCP server over ZIM files). None fits as is: the helper must run from the drive with nothing installed and use only the arc's checked content.
+Earlier research (CLAUDE.md, research findings; `docs/ai-helper.md` section 11): Project NOMAD, Survival LLM, Zimi and similar. None fits as is: the helper must run from the drive with nothing installed and use only the arc's checked content.
