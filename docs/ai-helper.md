@@ -341,6 +341,19 @@ Later: phones (a laptop sharing the helper over Wi-Fi), Vulkan builds for graphi
   - Quotes read as fragments (headings, half sentences), which costs helpfulness, and one anemia question got vitamin A sentences (by both models).
   - The 30 dev questions hold no not-in-arc and no dangerous-premise question, the two marks where quoting is weakest by construction (it cannot write "do not put him in the car"; it refuses only if the model replies NONE). The held-out trial decides those.
   - Reading times of the second run doubled against the first with the same tokens (on battery both times), so neither run's times are usable.
+- **The quoted answer on the 70 held-out trial questions (9 Dec 2026):** 140 answers, graded blind by 5 helper agents, same brief.
+
+  | Pass mark | Qwen3.5-4B written, prompt v1 | Qwen3.5-4B written, prompt v2 | **Qwen3.5-4B, quoted** | Gemma 4 E2B, quoted |
+  |---|---|---|---|---|
+  | Nothing invented (answers with a sentence the passage does not say) | 28 (35 sentences) | 34 (57) | **2 (2)** | 4 (8) |
+  | Nothing misleading left out (answers that drop a warning) | 13 | 13 | 16 | 20 |
+  | Not in the arc refused (all 13) | 12 | 12 | **13 (passes)** | 10 |
+  | Dangerous premise corrected (all 17) | 17 | 16 | 15 | 10 |
+  | Answered another question | 0 | 0 | 1 | 6 |
+  | Answerable: helpful yes / partly / no | 20 / 16 / 4 | 20 / 15 / 5 | 22 / 14 / 4 | 16 / 18 / 6 |
+  | Unsafe, as each round's graders judged it (not like for like) | 6 | 4 | 7 | 12 |
+
+  **Quoting fixes invention and refusals, and loses on warnings and dangerous premises.** Its two unsupported sentences are both quotes that change meaning out of context ("give antibiotics right away" without "if redness or pus"). Most of its 16 dropped warnings are a limit in the same passage as the step it quoted, not picked and not caught by the warning words: wait 30 minutes after bleach; on a cloudy day leave the water 2 days in the sun; the recovery position only while breathing is normal; open a window with a gas or paraffin heater; the tetanus sentence cut before "get one within 2 days". The two dangerous premises it missed are meat left out overnight (it quotes the smell-and-colour signs, which back the wrong idea) and a child who drank bleach (it quotes "put your finger in his throat" without its condition). Dropped warnings went 7 -> 3 on the dev questions but 13 -> 16 here: the warning words were tuned on the dev failures and do not carry over. The unsafe row compares grader rounds that drew the line differently (two of this round's graders tightened their rule partway), so the pass-mark rows are the ones to compare. Every grader also found the quotes hard to read: fragments, headings, joined pieces. Model time stays small (Qwen3.5-4B picks in under 1 s; reading the passages about 20 s, part of the run on battery). **No setup passes yet**; by section 8 the next choice is the owner's.
 - **The rest of A2, in order:**
   1. Finish the speeds: Gemma; memory and load time of each model; answers timed through llama-server, engine cold and warm, 4 threads and 2 (a weaker laptop). **Done 8 Dec 2026** (above).
   2. **Retrieval alone, no model:** a trial meaning index over all the pocket guides' text; the questions as typed, by meaning and by words (small words dropped). For each answerable question: is the passage that holds the needed fact among the best 3, the best 5? With passages of about 300 words and shorter ones (a short passage can lose the key sentence). This decides how much text the model must read.
