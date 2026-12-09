@@ -32,7 +32,6 @@ On the drive (arc/software/ai/www/index/, read by the search-by-meaning page):
 import argparse
 import concurrent.futures as cf
 import datetime
-import hashlib
 import io
 import json
 import sys
@@ -90,22 +89,14 @@ def sign_bits(i8):
 
 
 def checksums(drive):
-    """{path from the drive's top: sha-256} from arc/system/CHECKSUMS.sha256."""
-    out = {}
-    p = Path(drive) / cl.ARC / "system" / "CHECKSUMS.sha256"
-    for line in p.read_text(encoding="utf-8").splitlines():
-        sha, _, path = line.partition("  ")
-        if sha and path:
-            out[path] = sha
-    return out
+    """{path from the drive's top: sha-256} from the drive's CHECKSUMS.sha256."""
+    from mirror import read_checksums
+    return {path: sha for sha, path in read_checksums(Path(drive))}
 
 
 def sha256_of(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    from download import sha256_file
+    return sha256_file(path)
 
 
 # ---- build (maintainer, once) ----------------------------------------------
@@ -248,29 +239,26 @@ def place(args):
         lines = io.TextIOWrapper(z.open("passages.jsonl"), encoding="utf-8")
         out = drive / INDEX
         (out / "passages").mkdir(parents=True, exist_ok=True)
-        keep_v, shard, n_shard, count, files, start = [], [], 0, 0, 0, 0
-        placed = set()
+        keep_v, entries, placed, start = [], [], set(), 0
         for b in info["blocks"]:
-            block = [json.loads(next(lines)) for _ in range(b["passages"])]
-            end = start + b["passages"]
-            if b["sha256"] in on_drive:
-                files += 1
-                placed.add(b["sha256"])
-                keep_v.append(V[start:end])
-                for p in block:
-                    r = rows.get(p["item"], {})
-                    here = on_drive[b["sha256"]]
-                    subject = here.split("/")[2] if here.count("/") >= 3 else ""
-                    shard.append([r.get("label") or r.get("title", ""), subjects.get(subject, subject),
-                                  on_drive[b["sha256"]], p["page"], p["text"]])
-                    count += 1
-                    if len(shard) == SHARD:
-                        write_json(out / "passages" / f"{n_shard:04d}.json", shard)
-                        shard, n_shard = [], n_shard + 1
-            start = end
-        if shard:
-            write_json(out / "passages" / f"{n_shard:04d}.json", shard)
-            n_shard += 1
+            n, start = b["passages"], start + b["passages"]
+            if b["sha256"] not in on_drive:
+                for _ in range(n):   # not on this drive: skip its lines unparsed
+                    next(lines)
+                continue
+            placed.add(b["sha256"])
+            keep_v.append(V[start - n:start])
+            here = on_drive[b["sha256"]]
+            subject = here.split("/")[2] if here.count("/") >= 3 else ""
+            subject = subjects.get(subject, subject)
+            for _ in range(n):
+                p = json.loads(next(lines))
+                r = rows.get(p["item"], {})
+                entries.append([r.get("label") or r.get("title", ""), subject, here, p["page"], p["text"]])
+        n_shard = 0
+        for n_shard, k in enumerate(range(0, len(entries), SHARD), 1):
+            write_json(out / "passages" / f"{n_shard - 1:04d}.json", entries[k:k + SHARD])
+        count, files = len(entries), len(placed)
     kept = np.concatenate(keep_v) if keep_v else np.zeros((0, dims), np.int8)
     (out / "vectors.i8").write_bytes(kept.tobytes())
     (out / "bits.bin").write_bytes(sign_bits(kept).tobytes())
@@ -322,8 +310,8 @@ PAGE_SCRIPT = r"""
   say("Searching the guides by meaning. This takes about 20 seconds on most computers, longer on a slow one…");
 
   function best(scores, n) {   // indices of the n highest scores, highest first
-    var s = Array.prototype.slice.call(scores).sort(function (a, b) { return b - a; });
-    var floor = s[Math.min(n, s.length) - 1], out = [], i;
+    var s = scores.slice().sort();   // a typed array: sorted natively, lowest first
+    var floor = s[Math.max(s.length - n, 0)], out = [], i;
     for (i = 0; i < scores.length && out.length < n; i++) { if (scores[i] >= floor) { out.push(i); } }
     return out.sort(function (a, b) { return scores[b] - scores[a]; });
   }
@@ -431,11 +419,6 @@ PAGE_SCRIPT = r"""
 
   function show(ps, situations) {
     var list = byId("found");
-    if (!ps.length || ps[0].score < GATE) {
-      say("Search by meaning found no passage that fits your question. The library may still have it: "
-          + "try other words, or the word search (below), which covers every collection.");
-      return;
-    }
     var seen = {}, shown = [];
     ps.forEach(function (p) {   // passages overlap: one result a page
       var key = p.path + "#" + p.page;
@@ -443,6 +426,11 @@ PAGE_SCRIPT = r"""
       seen[key] = 1;
       shown.push(p);
     });
+    if (!shown.length) {
+      say("Search by meaning found no passage that fits your question. The library may still have it: "
+          + "try other words, or the word search (below), which covers every collection.");
+      return;
+    }
     // A checked first-aid situation among the results: its guides go first.
     var pin = null;
     shown.some(function (p) {
@@ -489,11 +477,13 @@ PAGE_CSS = """
 """
 
 
-def page_html(book="knowledge-arc_en_all", gate=GATE):
+def page_html(book=None, gate=GATE):
     """The search-by-meaning page (rule 4: one inline script, which calls the
     library on 127.0.0.1:8642 and the helper's two engines, nothing else)."""
     import html as html_lib
+    from arczim import BOOK
     from frontdoor import CSS, LIBRARY, LOGO, SERVED_SEARCH_CSS, THEME_SCRIPT, THEME_SWITCH
+    book = book or BOOK
     script = PAGE_SCRIPT % {"library": LIBRARY, "book": book, "gate": repr(gate),
                             "instruct": json.dumps(EMBED_INSTRUCT)}
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -523,20 +513,16 @@ def situations_json(rows, sums):
     file is on the drive: [{situation, guides: [{label, path, page}],
     match: [{path, from, to}]}]."""
     from frontdoor import FRONTDOOR, read
-    out, by_name = [], {}
-    on = set(sums)
+    by_name = {}
     for s in read(FRONTDOOR / "situations.csv"):
         r = rows.get(s["item_id"])
-        if not r or cl.is_multi_file(r) or r["folder"] not in on or not s["pdf_page"]:
+        if not r or cl.is_multi_file(r) or r["folder"] not in sums or not s["pdf_page"]:
             continue
         page = int(s["pdf_page"])
-        entry = by_name.get(s["situation"])
-        if entry is None:
-            entry = by_name[s["situation"]] = {"situation": s["situation"], "guides": [], "match": []}
-            out.append(entry)
+        entry = by_name.setdefault(s["situation"], {"situation": s["situation"], "guides": [], "match": []})
         entry["guides"].append({"label": s["label"], "path": r["folder"], "page": page})
         entry["match"].append({"path": r["folder"], "from": page, "to": page + SITUATION_SPAN})
-    return out
+    return list(by_name.values())
 
 
 def write_json(path, data):

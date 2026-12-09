@@ -1879,8 +1879,7 @@ SERVED_SEARCH_CSS = """
 .results .snip { font-size: .92em; margin-top: .2em; overflow-wrap: anywhere; }
 .results .where { font-size: .8em; color: var(--soft); margin-top: .2em; }
 .results .late { color: var(--soft); font-style: italic; }
-.results li.parts { list-style: none; margin: 1em 0 .2em; color: var(--soft); font-size: .9em; font-weight: 700;
-  background: none; box-shadow: none; border-radius: 0; padding: 0 .2em; }   /* a heading, not a result card */
+.results li.parts { list-style: none; margin: 1em 0 .2em; color: var(--soft); font-size: .9em; font-weight: 700; padding: 0 .2em; }
 .more { font: inherit; font-size: .9em; font-weight: 600; margin-top: .6em; padding: .4em 1em; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .community { border: 2px solid #b58900; background: #fffaf0; border-radius: 18px; padding: .2em 1.2em 1.1em; }
 """ + night(".community", "background: #2a2310;")
@@ -2150,7 +2149,7 @@ details summary { cursor: pointer; color: var(--accent); }
 .dcard b { display: block; color: var(--accent); }
 .dcard span { display: block; font-size: .82em; color: var(--soft); margin-top: .1em; }
 .results { list-style: none; padding: 0; display: grid; gap: .6em; }
-.results li { background: var(--card); border-radius: 14px; padding: .7em 1.1em; box-shadow: var(--shadow); }
+.results li:not(.parts) { background: var(--card); border-radius: 14px; padding: .7em 1.1em; box-shadow: var(--shadow); }
 .results .kind { font-size: .78em; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; }
 .damaged { color: var(--red); font-weight: bold; }
 .pic { max-width: 100%; height: auto; display: block; margin: .5em 0; }

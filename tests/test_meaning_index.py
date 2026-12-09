@@ -6,6 +6,7 @@ import io
 import json
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -65,7 +66,7 @@ class PlaceTest(unittest.TestCase):
                        "T9-001,First aid,First aid for all,arc/guides/health/first-aid.pdf,pdf\n"
                        "T9-002,Canning,,arc/guides/food/canning.pdf,pdf\n", encoding="utf-8")
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            self.missing = mi.place(type("A", (), {"pack": self.pack, "drive": self.drive, "catalog": cat})())
+            self.missing = mi.place(types.SimpleNamespace(pack=self.pack, drive=self.drive, catalog=cat))
         self.out = out.getvalue()
         self.index = self.drive / mi.INDEX
 
