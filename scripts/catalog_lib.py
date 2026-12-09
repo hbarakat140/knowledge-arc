@@ -262,6 +262,16 @@ def file_list(row, folder=None):
     return read_csv(path)[1] if path.is_file() else []
 
 
+HELPER = f"{ARC}/software/ai/"   # the AI helper's models and meaning pack (D23)
+
+
+def is_helper(row):
+    """A row of the AI helper's search by meaning (core and up, left out by
+    make-arc --no-helper): its models and meaning pack in arc/software/ai/,
+    and the llama.cpp engine builds."""
+    return row["folder"].startswith(HELPER) or row["folder"].rsplit("/", 1)[-1].startswith("llama-")
+
+
 def part_files(row, drive):
     """The file names of a multi-file item: its pinned list, else the PDFs (an
     HTML book: the HTML files) in its folder on the drive, sorted."""

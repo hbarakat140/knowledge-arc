@@ -29,12 +29,13 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import types
 import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog_lib as cl  # noqa: E402
-from download import sha256_file, human  # noqa: E402
+from download import NO_HELPER_HELP, sha256_file, human, without_helper  # noqa: E402
 import arczim  # noqa: E402
 import frontdoor  # noqa: E402
 import libraryhome  # noqa: E402
@@ -66,6 +67,18 @@ KIWIX_UNPACK = {
     "macos-x86_64": f"{cl.ARC}/software/mac/kiwix-x86_64",
     "linux-x86_64": f"{cl.ARC}/software/linux/kiwix",
 }
+# llama.cpp's archives (llama-<release>-bin-<platform>.zip / .tar.gz), the
+# engine of search by meaning, and the folder each one is unpacked into: the
+# launchers look for llama-server in exactly these (docs/ai-helper.md section 4).
+# Every file of each archive sits in one folder, so "flat" puts llama-server
+# and its libraries side by side.
+LLAMA_UNPACK = {
+    "win-cpu-x64": f"{cl.ARC}/software/windows/llama",
+    "macos-arm64": f"{cl.ARC}/software/mac/llama-arm64",
+    "macos-x64": f"{cl.ARC}/software/mac/llama-x64",
+    "ubuntu-x64": f"{cl.ARC}/software/linux/llama",
+}
+MEANING_PACK = f"{cl.HELPER}meaning-pack_"   # the meaning pack's file on a drive
 # Folders that hold only catalog items' files (fingerprinted with the hash
 # taken at download time; anything else in them is a stray file), on the drive
 # and in the pocket kit.
@@ -193,6 +206,11 @@ def unpack_target(rel):
     if name.startswith("kiwix-tools_"):
         platform = name[len("kiwix-tools_"):].rsplit("-", 1)[0]   # e.g. win-x86_64
         return (KIWIX_UNPACK[platform], "flat") if platform in KIWIX_UNPACK else None
+    if name.startswith("llama-") and "-bin-" in name:
+        platform = name.split("-bin-", 1)[1]
+        for ext in (".zip", ".tar.gz"):
+            platform = platform[:-len(ext)] if platform.endswith(ext) else platform
+        return (LLAMA_UNPACK[platform], "flat") if platform in LLAMA_UNPACK else None
     for start, folder, how in UNPACK_RULES:
         if name.startswith(start):
             return folder, how
@@ -306,10 +324,18 @@ def unpack(archive, target, how="flat"):
     else:
         with tarfile.open(archive, "r:gz") as t:
             for m in t.getmembers():
-                if m.isfile():
-                    out = target / Path(m.name).name
-                    out.write_bytes(t.extractfile(m).read())
-                    out.chmod(0o755)   # no effect on exFAT; kept for other file systems
+                if not (m.isfile() or m.issym() or m.islnk()):
+                    continue
+                # A link (llama.cpp's libraries for Mac and Linux are reached
+                # by link names) becomes a copy of the file it points to: exFAT
+                # holds no links. Only files inside the archive are read.
+                try:
+                    data = t.extractfile(m).read()
+                except (KeyError, RecursionError, tarfile.TarError):
+                    continue   # a link to nothing in the archive
+                out = target / Path(m.name).name
+                out.write_bytes(data)
+                out.chmod(0o755)   # no effect on exFAT; kept for other file systems
 
 
 def copy_launchers(drive, dests=None):
@@ -534,6 +560,41 @@ def write_checksums(drive, content_hashes, stray_top=()):
     return write_list(drive / CHECKSUMS, checksum_entries(drive, content_hashes, stray_top))
 
 
+def is_helper_file(rel):
+    """A file of search by meaning (core and up), never in a pocket copy: its
+    models, pack and page (arc/software/ai/), the llama.cpp archives and the
+    folders they unpack into."""
+    if rel.startswith(cl.HELPER) or any(rel.startswith(d + "/") for d in LLAMA_UNPACK.values()):
+        return True
+    return rel.startswith(f"{cl.ARC}/software/") and rel.rsplit("/", 1)[-1].startswith("llama-") \
+        and unpack_target(rel) is not None
+
+
+def place_helper(drive, placed, row_files, content_hashes, args):
+    """Search by meaning: write its index and page (arc/software/ai/www) from
+    the meaning pack on the drive, for the guides the drive holds. Refused,
+    with nothing left in www, when the pack was made with another embedding
+    model than the drive's, or none is on the drive, or the pack cannot be
+    read. Returns a list of problems."""
+    import meaning_index as mi
+    pack = next((r for r in placed if r["folder"].startswith(MEANING_PACK)), None)
+    if not pack:
+        return []
+    model = next((r for r in placed if r["folder"].startswith(mi.EMBEDDING_MODEL)), None)
+    expected = row_files[model["id"]][0][1] if model else ""
+    www = drive / mi.WWW
+    try:
+        if www.exists():
+            shutil.rmtree(www)   # written afresh, so nothing of an earlier pack stays
+        mi.place(types.SimpleNamespace(pack=drive / pack["folder"], drive=drive, catalog=args.catalog,
+                                       frontdoor=args.frontdoor),
+                 sums=content_hashes, expected_model_sha=expected)
+        return []
+    except Exception as e:   # the rest of the drive is still good
+        shutil.rmtree(www, ignore_errors=True)
+        return [(pack["id"], f"search by meaning was not set up: {e}")]
+
+
 def pocket_entries(entries, pocket_files, kit_parts=()):
     """The pocket copy's file list, {path on the pocket drive: sha256}, from
     the big drive's entries: the pocket rows' files (pocket_files, with the
@@ -549,7 +610,7 @@ def pocket_entries(entries, pocket_files, kit_parts=()):
     out = dict(pocket_files)
     out.update({rel: entries[rel] for rel in kit_parts if rel in entries})
     for rel, sha in entries.items():
-        if rel.startswith(CONTENT_DIRS) or rel.startswith(prefix) or rel in kit:
+        if rel.startswith(CONTENT_DIRS) or rel.startswith(prefix) or rel in kit or is_helper_file(rel):
             continue
         if rel.startswith(frontdoor.SITE + "/") or rel in EDITION_FILES or rel in POCKET_COPY_DEST.values():
             continue
@@ -670,6 +731,7 @@ def main(argv=None):
                     help="folder with situations.csv, numbers.csv and drafts/ (tests use a fixture)")
     ap.add_argument("--prune", action="store_true",
                     help="delete files in arc/guides and arc/collections that no placed catalog item accounts for")
+    ap.add_argument("--no-helper", action="store_true", help=NO_HELPER_HELP)
     args = ap.parse_args(argv)
 
     fields, rows = cl.read_csv(args.catalog)
@@ -678,6 +740,8 @@ def main(argv=None):
         chosen, kit_rows = cl.drive_rows(rows, args.bundle)
     else:
         chosen, kit_rows = cl.select(rows, None, args.ids), []
+    if args.no_helper:
+        chosen, kit_rows = without_helper(chosen), without_helper(kit_rows)
     staging, drive = args.staging.resolve(), args.drive.resolve()
     if not staging.is_dir():
         raise SystemExit(f"staging folder not found: {staging}")
@@ -773,6 +837,9 @@ def main(argv=None):
     if unpacked:
         print(f"Library server unpacked: {', '.join(unpacked)}; "
               f"launchers: {', '.join(copy_launchers(drive))}")
+
+    # Search by meaning (core and up): its index and page, before the file lists.
+    problems += place_helper(drive, placed, row_files, content_hashes, args)
 
     # The pocket kit: on every drive bigger than pocket, so a pocket copy can
     # be made from it with no internet and nothing installed.

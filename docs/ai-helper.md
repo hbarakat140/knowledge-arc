@@ -97,9 +97,10 @@ The first design (7 Dec 2026) also carried the answer model (`answer-model_qwen3
 
 - The engine builds and the models are **catalog rows** like any other item (CONTRIBUTING.md rules 1 and 2): tier 9, `shelf=software`, pinned to an exact llama.cpp release and to a Hugging Face address fixed by commit (`.../resolve/<commit>/<file>.gguf`), with size and sha-256.
 - **Who publishes the files.** The catalog is the gate: a row goes on a drive only if its publisher is in `catalog/publishers.csv`. Each model file comes from the model maker's own GGUF release where there is one (Qwen and IBM publish their own); otherwise from a named converter approved like any other publisher. Several sizes above were read from community converters' pages, so the leading choice's exact file and size may change under this rule. Each new publisher (the llama.cpp project, the model makers) needs the owner's sign-off.
-- `download.py` fetches and checks them (a `.gguf` file starts with the bytes `GGUF`); `assemble.py` unpacks the engine for each system as it unpacks kiwix-tools.
-- make-arc then builds the meaning index (section 5).
-- `make-arc --no-helper` leaves the helper out.
+- **The rows (A6, 9 Dec 2026), all `bundle=core`:** T9-014 to T9-017, llama.cpp b12977 (its stable release v1.1.1, the build the trials ran; publisher `ggml-org`), processor builds for Windows, Mac (Apple chip, Intel) and Linux; T9-018, Qwen3-Embedding-0.6B Q8_0 (Qwen's own GGUF, publisher `qwen`); T9-019, Qwen3-Reranker-0.6B Q8_0 (the llama.cpp project's conversion: Qwen publishes none); T9-020, the meaning pack (publisher `knowledge-arc`, a release asset of this repo, `meaning-pack-2026-12-09`). The owner signed off the three publishers (9 Dec 2026). About 1.7 GB of downloads, plus the index the pack places (about 0.6 GB for pocket's guides, about 1.1 GB for core's).
+- `download.py` fetches and checks them (a `.gguf` file starts with the bytes `GGUF`); `assemble.py` unpacks the engine for each system as it unpacks kiwix-tools, then places the pack's blocks for the drive's guides (`meaning_index.py place`). **It refuses a pack made with another embedding model** than the one on the drive (the pack records the model's sha-256): its numbers would not match the questions' and every result would be wrong, with no error.
+- `make-arc --no-helper` leaves the helper out. `make-arc --meaning-pack <file>` uses a pack already on disk, checked against the catalog like a download: needed while the repo is private (only the owner can fetch the release asset), and handy for building several drives.
+- **The maintainer's update of the pack:** rebuild with `meaning_index.py build --cache` (only changed guides are embedded again), check it with the question set, publish it as a new release (`meaning-pack-<date>`), then change row T9-020 (address, size, sha-256). Old releases stay, so an older recipe still builds. A new embedding model means a whole new pack.
 - `CHECKSUMS.sha256`, the verify scripts, mirroring and pocket copies carry the new files like any others.
 
 ### Starting it (the reader, offline, on demand)
@@ -270,7 +271,7 @@ A setup (answer model, number and length of passages, instructions) goes on a dr
 | A3 | The meaning index in make-arc; the search-by-meaning page with the re-ranker and its label (v1) | 2 sessions |
 | A4 | The Ask, Explain and Discussion pages; the checks; the labels. **Held back** (owner, 9 Dec 2026) until a setup passes section 8 on fresh questions | 2-3 sessions |
 | A5 | The launchers: start button, computer check, warming up | 1-2 sessions |
-| A6 | Catalog rows, download, editions, docs, the rule 4 exception, tests, licences | 1-2 sessions |
+| A6 | Catalog rows, download, editions, docs, the rule 4 exception, tests, licences | 1-2 sessions; **started 9 Dec 2026** (rows, download, unpack, place with the model check, --no-helper, --meaning-pack; section 4) |
 | A7 | The question set against a real core drive, every first-aid answer read by a person, then the owner tries it | 1 session |
 
 Later: phones (a laptop sharing the helper over Wi-Fi), Vulkan builds for graphics cards, a model good in French for the French edition.

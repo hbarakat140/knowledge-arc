@@ -79,12 +79,12 @@ EDITIONS = {
     "pocket": ("Pocket edition", "for a phone or a 32 GB stick: the website, the guides, a medical encyclopedia, "
                "repair guides, school maths and science, Wikipedia (the 50,000 most important articles in full, the opening of a million more), Shakespeare, classic literature in "
                "translation from Europe and Asia, short films and the programs to open them"),
-    "core": ("Core edition", "about 258 GB: adds the full Wikipedia with pictures, the map of France, Wikibooks, "
+    "core": ("Core edition", "about 261 GB: adds the full Wikipedia with pictures, the map of France, Wikibooks, "
              "children's books and stories, English and European literature, textbooks on biology, the human body, algebra, statistics, chemistry and astronomy, "
              "Crash Course videos, the classic books of government and law, and more medical and energy references"),
-    "standard": ("Standard edition", "about 368 GB: adds the rebuild layer (trades, materials, farming), "
+    "standard": ("Standard edition", "about 371 GB: adds the rebuild layer (trades, materials, farming), "
                  "Project Gutenberg subject sets, courses and children's reading"),
-    "full": ("Full edition", "about 727 GB: adds all of Project Gutenberg, Khan Academy, Wikisource and "
+    "full": ("Full edition", "about 730 GB: adds all of Project Gutenberg, Khan Academy, Wikisource and "
              "maps of Europe"),
 }
 

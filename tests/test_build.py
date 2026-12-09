@@ -24,6 +24,11 @@ import frontdoor  # noqa: E402
 import mirror  # noqa: E402
 from test_catalog import FIELDS, row  # noqa: E402
 
+try:
+    import numpy as np
+except ImportError:   # numpy comes with the build packages (requirements-build.txt)
+    np = None
+
 A = "arc/guides/home/a_signed_2026.pdf"
 B = "arc/guides/home/b_pending_2026.pdf"
 HTML = "2 If nothing opens.html"
@@ -1593,3 +1598,177 @@ class HeldOpenTest(unittest.TestCase):
                 self.assertEqual([p.name for p in frontdoor.held_open(site)], ["a.zim"])
             self.assertEqual(sorted(p.name for p in site.iterdir()), ["a.zim", "b.zim"])
             self.assertEqual(frontdoor.held_open(site), [])
+
+
+class LlamaUnpackTest(unittest.TestCase):
+    """llama.cpp's engine (search by meaning): each archive unpacks where the
+    launchers look, llama-server beside its libraries; links become copies."""
+
+    def test_each_llama_archive_unpacks_where_the_launchers_look(self):
+        t = assemble.unpack_target
+        for name, folder in (("llama-b12977-bin-win-cpu-x64.zip", "arc/software/windows/llama"),
+                             ("llama-b12977-bin-macos-arm64.tar.gz", "arc/software/mac/llama-arm64"),
+                             ("llama-b12977-bin-macos-x64.tar.gz", "arc/software/mac/llama-x64"),
+                             ("llama-b12977-bin-ubuntu-x64.tar.gz", "arc/software/linux/llama"),
+                             ("llama-b13500-bin-ubuntu-x64.tar.gz", "arc/software/linux/llama")):   # a later release
+            self.assertEqual(t(f"arc/software/x/{name}"), (folder, "flat"), name)
+        self.assertIsNone(t("arc/software/windows/llama-b12977-bin-win-cuda-12.4-x64.zip"), "not a build the arc carries")
+
+    def test_links_become_copies_and_links_to_nothing_are_skipped(self):
+        import tarfile
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "llama-b1-bin-ubuntu-x64.tar.gz"
+            with tarfile.open(src, "w:gz") as t:
+                def add(name, data=None, link=None):
+                    info = tarfile.TarInfo(f"llama-b1/{name}")
+                    if link:
+                        info.type, info.linkname = tarfile.SYMTYPE, link
+                        t.addfile(info)
+                    else:
+                        info.size = len(data)
+                        t.addfile(info, io.BytesIO(data))
+                add("llama-server", b"\x7fELF server")
+                add("libllama.so.1.1.1", b"\x7fELF library")
+                add("libllama.so.1", link="libllama.so.1.1.1")
+                add("libllama.so", link="libllama.so.1")   # a link to a link
+                add("libgone.so", link="libnothing.so")
+                add("libevil.so", link="../../../outside")
+            out = Path(tmp) / "unpacked"
+            assemble.unpack(src, out, "flat")
+            self.assertEqual((out / "libllama.so").read_bytes(), b"\x7fELF library")
+            self.assertEqual((out / "libllama.so.1").read_bytes(), b"\x7fELF library")
+            self.assertFalse((out / "libllama.so").is_symlink())
+            self.assertEqual(sorted(p.name for p in out.iterdir()),
+                             ["libllama.so", "libllama.so.1", "libllama.so.1.1.1", "llama-server"])
+
+    def test_a_pocket_copy_never_carries_search_by_meaning(self):
+        entries = {"arc/software/ai/embedding-model_x.gguf": "1", "arc/software/ai/www/index.html": "2",
+                   "arc/software/windows/llama-b1-bin-win-cpu-x64.zip": "3",
+                   "arc/software/windows/llama/llama-server.exe": "4", "arc/software/mac/llama-arm64/libllama.dylib": "5",
+                   "arc/software/windows/kiwix/kiwix-serve.exe": "6"}
+        self.assertEqual(assemble.pocket_entries(entries, {}), {"arc/software/windows/kiwix/kiwix-serve.exe": "6"})
+
+
+@unittest.skipUnless(np, "numpy not installed (requirements-build.txt)")
+class SearchByMeaningTest(Fixture):
+    """A core drive with search by meaning: the engine unpacked, the meaning
+    pack placed for the drive's guides, only with the model it was made with."""
+    LLAMA = "arc/software/windows/llama-b1-bin-win-cpu-x64.zip"
+    MODEL = "arc/software/ai/embedding-model_test.gguf"
+    PACK = "arc/software/ai/meaning-pack_test.zip"
+    ZIP = LibraryServerTest.ZIP
+
+    def setUp(self):
+        super().setUp()
+        add_server(self)
+        import zipfile
+        import meaning_index as mi
+        self.mi = mi
+        files = {}
+        p = self.staging / self.LLAMA
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("llama-server.exe", b"MZ fake engine")
+            z.writestr("llama.dll", b"MZ fake library")
+        files[self.LLAMA] = p
+        p = self.staging / self.MODEL
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b"GGUF fake model")
+        files[self.MODEL] = p
+        self.write_pack(hashlib.sha256(b"GGUF fake model").hexdigest())
+        files[self.PACK] = self.staging / self.PACK
+        self.stage(files)
+        with open(self.catalog, "a", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+            for rid, rel, fmt in (("T9-014", self.LLAMA, "zip"), ("T9-018", self.MODEL, "gguf"),
+                                  ("T9-020", self.PACK, "zip")):
+                w.writerow(row(id=rid, title=rid, publisher="ok", folder=rel, format=fmt, tier="9",
+                               bundle="core", reviewer="pending-owner", shelf="software", audience="all"))
+
+    def write_pack(self, model_sha):
+        mi = self.mi
+        v = mi.to_int8(np.random.default_rng(1).normal(size=(3, mi.DIMS)))
+        blocks = [{"sha256": self.sha[A], "path": A, "passages": 2},
+                  {"sha256": "c" * 64, "path": "arc/guides/home/gone.pdf", "passages": 1}]
+        lines = [{"path": A, "page": n, "item": "T2-001", "text": f"boil {n}"} for n in (1, 2)] + \
+                [{"path": "arc/guides/home/gone.pdf", "page": 1, "item": "T2-009", "text": "gone"}]
+        info = {"format": mi.FORMAT, "model": "embedding-model_test.gguf", "model_sha256": model_sha,
+                "dims": mi.DIMS, "words": mi.WORDS, "step": mi.STEP, "made": "2026-12-09", "blocks": blocks}
+        (self.staging / self.PACK).parent.mkdir(parents=True, exist_ok=True)
+        mi.write_pack(self.staging / self.PACK, info, v, lines)
+
+    def stage(self, files):
+        state_path = self.staging / ".download-state.json"
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        for rel, p in files.items():
+            state[rel] = {"size": p.stat().st_size, "mtime_ns": p.stat().st_mtime_ns,
+                          "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+        state_path.write_text(json.dumps(state), encoding="utf-8")
+
+    def test_engine_unpacked_and_index_placed_for_the_drives_guides(self):
+        code, out = self.assemble()
+        self.assertEqual(code, 0, out)
+        self.assertEqual((self.drive / "arc/software/windows/llama/llama-server.exe").read_bytes(), b"MZ fake engine")
+        info = json.loads((self.drive / self.mi.INDEX / "info.json").read_text(encoding="utf-8"))
+        self.assertEqual(info["passages"], 2, "only the blocks of guides on this drive")
+        sums = self.checksums(self.drive)
+        self.assertIn(f"{self.mi.WWW}/index.html", sums, "the page and its index are fingerprinted")
+        self.assertIn(f"{self.mi.INDEX}/vectors.i8", sums)
+
+    def test_rule_4_the_helper_page_is_the_one_narrow_exception(self):
+        """Rule 4: the search-by-meaning page (served by its engine, 8643) may
+        hold inline scripts and call the library (8642) and the embedding
+        engine (8644); no other page names the engine, and nothing loads
+        from anywhere else."""
+        code, out = self.assemble()
+        self.assertEqual(code, 0, out)
+        page = (self.drive / self.mi.WWW / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count("<script"), 2, "the colours switch and the search")
+        self.assertEqual(page.count("<script>"), 2, "inline only")
+        for bad in ("src=", "https:", "@import", "url(", "<link"):
+            self.assertNotIn(bad, page)
+        self.assertEqual(page.count("http:"), page.count("http://127.0.0.1:8642") + page.count("http://127.0.0.1:8644"))
+        self.assertIn("http://127.0.0.1:8644", page)
+        for rel in frontdoor.pages(self.drive):
+            self.assertNotIn("8644", (self.drive / rel).read_text(encoding="utf-8"), rel)
+        www = [p.relative_to(self.drive).as_posix() for p in (self.drive / self.mi.WWW).rglob("*.html")]
+        self.assertEqual(www, [f"{self.mi.WWW}/index.html"], "the exception is this one page")
+
+    def test_a_pack_made_with_another_model_is_refused_and_nothing_placed(self):
+        code, out = self.assemble()
+        self.assertEqual(code, 0, out)
+        self.write_pack("9" * 64)
+        self.stage({self.PACK: self.staging / self.PACK})
+        code, out = self.assemble()
+        self.assertEqual(code, 1, out)
+        self.assertIn("T9-020: search by meaning was not set up", out)
+        self.assertIn("another embedding model", out)
+        self.assertFalse((self.drive / self.mi.WWW).exists(), "no index or page of an earlier pack is left")
+        self.assertFalse(any(rel.startswith(self.mi.WWW) for rel in self.checksums(self.drive)))
+
+    def test_no_embedding_model_on_the_drive_is_refused(self):
+        with open(self.catalog, encoding="utf-8", newline="") as f:
+            rows = [r for r in csv.DictReader(f) if r["id"] != "T9-018"]
+        with open(self.catalog, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        code, out = self.assemble()
+        self.assertEqual(code, 1, out)
+        self.assertIn("no embedding model", out)
+        self.assertFalse((self.drive / self.mi.WWW).exists())
+
+    def test_a_pack_that_cannot_be_read_is_a_problem_not_a_crash(self):
+        (self.staging / self.PACK).write_bytes(b"PK\x03\x04 not really a zip")
+        self.stage({self.PACK: self.staging / self.PACK})
+        code, out = self.assemble()
+        self.assertEqual(code, 1, out)
+        self.assertIn("T9-020: search by meaning was not set up", out)
+        self.assertTrue((self.drive / A).exists(), "the rest of the drive is built")
+
+    def test_no_helper_leaves_it_all_out(self):
+        code, out = self.assemble("--no-helper")
+        self.assertEqual(code, 0, out)
+        for rel in (self.LLAMA, self.MODEL, self.PACK, "arc/software/windows/llama", self.mi.WWW):
+            self.assertFalse((self.drive / rel).exists(), rel)
+        self.assertTrue((self.drive / "arc/software/windows/kiwix/kiwix-serve.exe").exists())

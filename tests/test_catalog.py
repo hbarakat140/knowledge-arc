@@ -89,7 +89,7 @@ class CatalogLint(unittest.TestCase):
                 self.assertFalse(re.search(r"\.\w+$", r["folder"]), r["id"])
                 continue
             name = r["folder"].rsplit("/", 1)[-1]
-            self.assertRegex(name, r"^[A-Za-z0-9._-]+\.(pdf|zim|zip|tar\.gz|tar\.xz|apk|exe|dmg|appimage)$", r["id"])
+            self.assertRegex(name, r"^[A-Za-z0-9._-]+\.(pdf|zim|zip|tar\.gz|tar\.xz|apk|exe|dmg|appimage|gguf)$", r["id"])
 
     def test_folders_follow_the_drive_layout(self):
         """PDFs in arc/guides/<home subject>/ (one optional subfolder),
@@ -99,7 +99,8 @@ class CatalogLint(unittest.TestCase):
             parts = r["folder"].split("/")
             if r["shelf"] == "software":
                 self.assertEqual(parts[:2], ["arc", "software"], r["id"])
-                self.assertIn(parts[2], ("windows", "mac", "linux", "android"), r["id"])
+                self.assertIn(parts[2], ("windows", "mac", "linux", "android", "ai"), r["id"])
+                self.assertEqual(parts[2] == "ai", cl.is_helper(r) and not r["folder"].rsplit("/", 1)[1].startswith("llama-"), r["id"])
                 self.assertEqual(len(parts), 4, r["id"])
             elif r["format"] == "zim":
                 self.assertEqual(parts[:2], ["arc", "collections"], r["id"])
@@ -395,7 +396,7 @@ class Selection(unittest.TestCase):
         self.assertIn("T3-070", ids)
         self.assertNotIn("T3-001", ids)
         self.assertIn("T2-001", ids, "the medical encyclopedia")
-        self.assertTrue({r["id"] for r in rows if r["shelf"] == "software" and r["bundle"] != "decision"} <= ids,
+        self.assertTrue({r["id"] for r in rows if r["shelf"] == "software" and r["bundle"] != "decision" and not cl.is_helper(r)} <= ids,
                         "everything needed to run it")
         # Every single document (PDF) goes in the pocket edition: they are small.
         # Except big documents the owner placed in core and up, one by one
@@ -404,6 +405,9 @@ class Selection(unittest.TestCase):
         # cl.BIG_MARK and the reason (the mark replaced a list here, 4 Dec 2026).
         for r in rows:
             if r["format"].startswith("zim") or r["bundle"] == "decision":
+                continue
+            if cl.is_helper(r):   # search by meaning: core and up (D23)
+                self.assertEqual(r["bundle"], "core", r["id"])
                 continue
             if cl.is_big_document(r):
                 self.assertNotEqual(r["bundle"], "pocket", f"{r['id']}: marked big, yet in pocket")

@@ -6,6 +6,7 @@ write sha256 / size / date back into catalog/catalog.csv.
     python scripts/download.py --dest D:/staging --ids T1-003 T2-036
     python scripts/download.py --dest D:/staging --bundle core --dry-run
     python scripts/download.py --dest D:/staging --bundle core --update-catalog
+    python scripts/download.py --dest D:/staging --bundle core --no-helper   (without search by meaning)
 
 Kinds of source, decided from source_url:
   *.meta4            Kiwix ZIM: fastest mirror first, resumable, sha-256 checked
@@ -13,7 +14,8 @@ Kinds of source, decided from source_url:
                      from the page; fails if the count isn't N
   "(N files)" + catalog/files/<id>.csv   the N files pinned in that list
                      (e.g. the EMA herbal monographs), one at a time
-  *.zip / *.tar.gz / *.tar.xz / *.apk / *.exe / *.dmg / *.appimage   software (tier 9): signature, size_bytes,
+  *.zip / *.tar.gz / *.tar.xz / *.apk / *.exe / *.dmg / *.appimage / *.gguf   software (tier 9; .gguf:
+                     a model of search by meaning): signature, size_bytes,
                      and the publisher's .md5 file next to it when there is one
   anything else      one PDF: must start with %PDF- and match size_bytes if known
 
@@ -176,7 +178,8 @@ def stream_to(url, part, start, total=None, label=""):
 
 # .dmg has no signature at its start (its "koly" block is at the end): size only.
 MAGIC = {".pdf": b"%PDF-", ".zip": b"PK\x03\x04", ".apk": b"PK\x03\x04", ".gz": b"\x1f\x8b",
-         ".exe": b"MZ", ".dmg": b"", ".xz": b"\xfd7zXZ\x00", ".appimage": b"\x7fELF", ".html": b"<"}
+         ".exe": b"MZ", ".dmg": b"", ".xz": b"\xfd7zXZ\x00", ".appimage": b"\x7fELF", ".html": b"<",
+         ".gguf": b"GGUF"}   # a model of search by meaning (llama.cpp's file format)
 IMG_TAG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 ALT = re.compile(r"""\balt\s*=\s*("([^"]*)"|'([^']*)')""", re.IGNORECASE)
 
@@ -198,7 +201,7 @@ def clean_html_book(path):
 # Tier 9 files: signature + size, and the publisher's .md5 when there is one
 # (Kiwix publishes them; Mozilla and others publish SHA256SUMS, checked by hand
 # and recorded in the row notes).
-SOFTWARE = (".zip", ".tar.gz", ".apk", ".exe", ".dmg", ".tar.xz", ".appimage")
+SOFTWARE = (".zip", ".tar.gz", ".apk", ".exe", ".dmg", ".tar.xz", ".appimage", ".gguf")
 
 
 def magic_for(target):
@@ -621,6 +624,14 @@ def kind_of(row):
 
 # ---------------------------------------------------------------------- main
 
+NO_HELPER_HELP = "leave out search by meaning (about 1.9 GB of programs, models and its index)"
+
+
+def without_helper(rows):
+    """rows minus the AI helper's (cl.is_helper): --no-helper."""
+    return [r for r in rows if not cl.is_helper(r)]
+
+
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
@@ -634,6 +645,7 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="check sources and sizes, download nothing")
     ap.add_argument("--update-catalog", action="store_true",
                     help="write sha256, size_bytes and download_date back to the catalog")
+    ap.add_argument("--no-helper", action="store_true", help=NO_HELPER_HELP)
     args = ap.parse_args(argv)
 
     fields, rows = cl.read_csv(args.catalog)
@@ -641,6 +653,8 @@ def main(argv=None):
         chosen, kit_rows = cl.drive_rows(rows, args.bundle)
     else:
         chosen, kit_rows = cl.select(rows, None, args.ids), []
+    if args.no_helper:
+        chosen, kit_rows = without_helper(chosen), without_helper(kit_rows)
     dest = args.dest.resolve()
     dest.mkdir(parents=True, exist_ok=True)
     state = State(dest)

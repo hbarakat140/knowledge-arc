@@ -85,7 +85,8 @@ class PlaceTest(unittest.TestCase):
             "a" * 64 + "  arc/guides/health/first-aid.pdf\n"
             + "b" * 64 + "  arc/guides/food/canning.pdf\n"
             + "e" * 64 + "  arc/guides/food/newer.pdf\n"
-            + "f" * 64 + "  arc/site/knowledge-arc_en_all.zim\n", encoding="utf-8")
+            + "f" * 64 + "  arc/site/knowledge-arc_en_all.zim\n"
+            + "0" * 64 + "  arc/software/ai/embedding-model_m.gguf\n", encoding="utf-8")   # the pack's model
         rng = np.random.default_rng(1)
         self.v = mi.to_int8(rng.normal(size=(6, mi.DIMS)))
         blocks = [{"sha256": "a" * 64, "path": "arc/guides/health/first-aid.pdf", "passages": 2},
@@ -98,7 +99,7 @@ class PlaceTest(unittest.TestCase):
                 "words": mi.WORDS, "step": mi.STEP, "made": "2026-12-09", "blocks": blocks}
         self.pack = self.root / "pack.zip"
         mi.write_pack(self.pack, info, self.v, lines)
-        cat = self.root / "catalog.csv"
+        self.cat = cat = self.root / "catalog.csv"
         cat.write_text("id,title,label,folder,format\n"
                        "T9-001,First aid,First aid for all,arc/guides/health/first-aid.pdf,pdf\n"
                        "T9-002,Canning,,arc/guides/food/canning.pdf,pdf\n", encoding="utf-8")
@@ -134,6 +135,48 @@ class PlaceTest(unittest.TestCase):
         self.assertEqual(page.count("<script"), 2)   # the colour switch and the search, both inline
         self.assertNotIn("src=", page)
         self.assertIn(f"GATE = {mi.GATE}", page)
+
+    def refused(self, **kw):
+        """place on a fresh drive with the same CHECKSUMS: the error, and
+        whether anything was written."""
+        drive = self.root / "fresh"
+        (drive / "arc" / "system").mkdir(parents=True, exist_ok=True)
+        (drive / "arc" / "system" / "CHECKSUMS.sha256").write_bytes(
+            (self.drive / "arc" / "system" / "CHECKSUMS.sha256").read_bytes())
+        args = types.SimpleNamespace(pack=kw.pop("pack", self.pack), drive=drive, catalog=self.cat, **kw)
+        with self.assertRaises(ValueError) as e, contextlib.redirect_stdout(io.StringIO()):
+            mi.place(args)
+        self.assertFalse((drive / mi.WWW).exists(), "nothing written")
+        return str(e.exception)
+
+    def test_a_pack_made_with_another_model_is_refused(self):
+        self.assertIn("another embedding model", self.refused(model_sha="1" * 64))
+
+    def test_the_drives_own_model_is_checked_by_default(self):
+        sums = self.root / "fresh-sums"
+        lines = (self.drive / "arc" / "system" / "CHECKSUMS.sha256").read_text(encoding="utf-8").splitlines()
+        sums.write_text("\n".join(x for x in lines if "embedding-model" not in x) + "\n", encoding="utf-8")
+        drive = self.root / "nomodel"
+        (drive / "arc" / "system").mkdir(parents=True, exist_ok=True)
+        (drive / "arc" / "system" / "CHECKSUMS.sha256").write_bytes(sums.read_bytes())
+        with self.assertRaises(ValueError) as e, contextlib.redirect_stdout(io.StringIO()):
+            mi.place(types.SimpleNamespace(pack=self.pack, drive=drive, catalog=self.cat))
+        self.assertIn("no embedding model", str(e.exception))
+
+    def test_a_pack_it_cannot_read_is_an_error_in_plain_words(self):
+        bad = self.root / "bad.zip"
+        bad.write_bytes(b"not a zip")
+        self.assertIn("is not a meaning pack this script can read", self.refused(pack=bad))
+        import zipfile
+        with zipfile.ZipFile(bad, "w") as z:
+            z.writestr("pack.json", json.dumps({"format": 99, "dims": 8, "model_sha256": "0" * 64}))
+        self.assertIn("format 99", self.refused(pack=bad))
+
+    def test_the_command_line_says_why_it_refused(self):
+        with self.assertRaises(SystemExit) as e, contextlib.redirect_stdout(io.StringIO()):
+            mi.main(["place", "--pack", str(self.pack), "--drive", str(self.drive), "--catalog", str(self.cat),
+                     "--model-sha", "1" * 64])
+        self.assertIn("Search by meaning was not placed", str(e.exception))
 
 
 if __name__ == "__main__":

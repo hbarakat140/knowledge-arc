@@ -15,6 +15,8 @@ places on each drive the blocks of the guide files that drive holds.
     python scripts/meaning_index.py place --pack meaning-pack.zip --drive "D:\\Knowledge Arc core"
         writes arc/software/ai/www/index/ for the guide files on the drive (by
         the sha-256 in arc/system/CHECKSUMS.sha256); lists the files with no block.
+        Refuses a pack made with another embedding model than the drive's
+        (arc/software/ai/embedding-model_*, or --model-sha). assemble.py runs it.
 
 The pack (format 1):
     pack.json       model, its sha-256, numbers a passage, passage words and
@@ -225,19 +227,66 @@ A passage is {words} words of one page, a new one starting every {step} words.
 """
 
 
-def place(args):
+EMBEDDING_MODEL = f"{cl.HELPER}embedding-model_"   # the embedding model's file on a drive
+
+
+def read_info(z, pack, expected_model_sha):
+    """pack.json, checked: a format this script reads, made with the embedding
+    model the drive holds. Raises ValueError, in plain words."""
+    try:
+        info = json.loads(z.read("pack.json"))
+        made_with, dims = info.get("model_sha256"), int(info["dims"])
+    except (KeyError, ValueError, TypeError, AttributeError) as e:
+        raise ValueError(f"{Path(pack).name} is not a meaning pack this script can read ({e})") from None
+    if info.get("format") != FORMAT:
+        raise ValueError(f"{Path(pack).name} is a meaning pack of format {info.get('format')}; "
+                         f"this script reads format {FORMAT}")
+    if not expected_model_sha:
+        raise ValueError(f"no embedding model ({EMBEDDING_MODEL}...) on the drive: search by meaning needs "
+                         "the model its index was made with")
+    if made_with != expected_model_sha:
+        raise ValueError(f"{Path(pack).name} was made with another embedding model (sha-256 "
+                         f"{str(made_with)[:12]}...) than the one on the drive ({expected_model_sha[:12]}...): "
+                         "its numbers would not match the questions' numbers. Use the pack made with this model")
+    if dims <= 0 or dims % 8:
+        raise ValueError(f"{Path(pack).name}: {dims} numbers a passage is not a size this script reads")
+    info["dims"] = dims
+    return info
+
+
+def place(args, sums=None, expected_model_sha=None):
+    """Write the drive's index and page from a pack; return the guide files
+    with no block. sums: {drive path: sha-256} of the drive's files (assemble
+    passes its own, as CHECKSUMS.sha256 is written after); default the drive's
+    CHECKSUMS.sha256. expected_model_sha: the embedding model's sha-256;
+    default args.model_sha, else the drive's own model file's, from sums.
+    Raises ValueError (nothing written) for a pack it cannot read or one made
+    with another model."""
     import numpy as np
     drive = Path(args.drive)
+    sums = checksums(drive) if sums is None else sums
+    if expected_model_sha is None:
+        expected_model_sha = getattr(args, "model_sha", None) or next(
+            (sha for path, sha in sorted(sums.items()) if path.startswith(EMBEDDING_MODEL)), None)
     rows = {r["id"]: r for r in cl.read_csv(args.catalog)[1]}
     subjects = {r["id"]: r["label"] for r in cl.read_csv(cl.SUBJECTS)[1]}
-    on_drive = {sha: path for path, sha in checksums(drive).items()
+    on_drive = {sha: path for path, sha in sums.items()
                 if path.startswith(f"{cl.ARC}/guides/") and path.endswith((".pdf", ".html"))}
-    with zipfile.ZipFile(args.pack) as z:
-        info = json.loads(z.read("pack.json"))
-        if info.get("format") != FORMAT:
-            raise SystemExit(f"{args.pack}: pack format {info.get('format')}, this script reads {FORMAT}")
+    try:
+        z = zipfile.ZipFile(args.pack)
+    except (OSError, zipfile.BadZipFile) as e:
+        raise ValueError(f"{Path(args.pack).name} is not a meaning pack this script can read ({e})") from None
+    with z:
+        info = read_info(z, args.pack, expected_model_sha)
         dims = info["dims"]
-        V = np.frombuffer(z.read("vectors.i8"), np.int8).reshape(-1, dims)
+        try:
+            V = np.frombuffer(z.read("vectors.i8"), np.int8).reshape(-1, dims)
+            if len(V) != sum(b["passages"] for b in info["blocks"]):
+                raise ValueError(f"{len(V)} passages' numbers for "
+                                 f"{sum(b['passages'] for b in info['blocks'])} passages")
+            z.getinfo("passages.jsonl")
+        except (KeyError, ValueError, TypeError) as e:
+            raise ValueError(f"{Path(args.pack).name} is not a whole meaning pack ({e})") from None
         lines = io.TextIOWrapper(z.open("passages.jsonl"), encoding="utf-8")
         out = drive / INDEX
         (out / "passages").mkdir(parents=True, exist_ok=True)
@@ -264,7 +313,7 @@ def place(args):
     kept = np.concatenate(keep_v) if keep_v else np.zeros((0, dims), np.int8)
     (out / "vectors.i8").write_bytes(kept.tobytes())
     (out / "bits.bin").write_bytes(sign_bits(kept).tobytes())
-    write_json(out / "situations.json", situations_json(rows, set(on_drive.values())))
+    write_json(out / "situations.json", situations_json(rows, set(on_drive.values()), getattr(args, "frontdoor", None)))
     (drive / WWW / "index.html").write_text(page_html(), encoding="utf-8")
     write_json(out / "info.json", {"passages": count, "dims": dims, "bits_bytes": dims // 8, "shard": SHARD,
                                    "shards": n_shard, "model": info["model"], "made": info["made"]})
@@ -514,13 +563,13 @@ def page_html(book=None, gate=GATE):
             f'</main>\n<script>{script}</script>\n</body>\n</html>\n')
 
 
-def situations_json(rows, sums):
-    """The checked first-aid situations (frontdoor/situations.csv) whose guide
-    file is on the drive: [{situation, guides: [{label, path, page}],
-    match: [{path, from, to}]}]."""
+def situations_json(rows, sums, folder=None):
+    """The checked first-aid situations (frontdoor/situations.csv, or that of
+    folder) whose guide file is on the drive: [{situation, guides: [{label,
+    path, page}], match: [{path, from, to}]}]."""
     from frontdoor import FRONTDOOR, read
     by_name = {}
-    for s in read(FRONTDOOR / "situations.csv"):
+    for s in read(Path(folder or FRONTDOOR) / "situations.csv"):
         r = rows.get(s["item_id"])
         if not r or cl.is_multi_file(r) or r["folder"] not in sums or not s["pdf_page"]:
             continue
@@ -548,11 +597,16 @@ def main(argv=None):
     p.add_argument("--pack", required=True)
     p.add_argument("--drive", required=True)
     p.add_argument("--catalog", type=Path, default=cl.CATALOG)
+    p.add_argument("--model-sha", help="sha-256 of the embedding model the drive's page will use "
+                                       "(default: the drive's arc/software/ai/embedding-model_* file)")
     args = ap.parse_args(argv)
     if args.cmd == "build":
         build(args)
     else:
-        place(args)
+        try:
+            place(args)
+        except ValueError as e:
+            raise SystemExit(f"Search by meaning was not placed: {e}.")
 
 
 if __name__ == "__main__":

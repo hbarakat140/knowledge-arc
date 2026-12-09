@@ -542,5 +542,47 @@ class MacCertificatesTest(unittest.TestCase):
         self.assertIn("context=cl.ssl_context()", Path(download.__file__).read_text(encoding="utf-8"))
 
 
+
+class SearchByMeaningDownloadTest(unittest.TestCase):
+    """The AI helper's files: a model (.gguf) is checked by its signature like
+    a program; --no-helper leaves every helper row out."""
+
+    def test_a_model_is_software_checked_by_its_signature(self):
+        self.assertEqual(download.magic_for(Path("arc/software/ai/embedding-model_x.gguf")), b"GGUF")
+        kind, fn = download.kind_of({"source_url": "https://example.org/m.gguf", "folder": "arc/software/ai/m.gguf",
+                                     "format": "gguf", "id": "T9-018"})
+        self.assertEqual((kind, fn), ("archive", download.do_pdf))
+
+    def test_a_model_that_is_not_gguf_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            target = dest / "arc/software/ai/m.gguf"
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"<html>error page</html>")
+            r = {"folder": "arc/software/ai/m.gguf", "size_bytes": "", "sha256": "", "source_url": "x"}
+            with self.assertRaises(download.Failed) as e:
+                download.do_pdf(r, dest, download.State(dest), False)
+            self.assertIn("is not a .gguf file", str(e.exception))
+
+    def test_no_helper_leaves_the_helper_rows_out(self):
+        import csv
+        from test_catalog import FIELDS, row
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = Path(tmp) / "catalog.csv"
+            with open(cat, "w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+                w.writeheader()
+                for rid, folder in (("T2-001", "arc/guides/home/a.pdf"), ("T9-018", "arc/software/ai/embedding-model_x.gguf"),
+                                    ("T9-014", "arc/software/windows/llama-b1-bin-win-cpu-x64.zip")):
+                    w.writerow(row(id=rid, title=rid, publisher="ok", folder=folder, bundle="core", tier="9",
+                                   source_url=f"https://example.org/{rid}", size_bytes="10"))
+            for extra, expect in (((), {"T2-001", "T9-018", "T9-014"}), (("--no-helper",), {"T2-001"})):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    download.main(["--dest", str(Path(tmp) / "dest"), "--bundle", "core", "--catalog", str(cat),
+                                   "--dry-run", *extra])
+                seen = {rid for rid in ("T2-001", "T9-018", "T9-014") if f"[{rid}]" in out.getvalue()}
+                self.assertEqual(seen, expect, extra)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,9 @@
     python make-arc.py --drive E:\\ --archive D:\\arc-archive
                                                          keep the downloads in a separate folder
     python make-arc.py --check                           check everything, download nothing
+    python make-arc.py --no-helper                       leave out search by meaning (core and up)
+    python make-arc.py --meaning-pack D:\\meaning-pack_2026-12-09.zip
+                                                         use a meaning pack already on this computer
 
 Windows: double-click make-arc.bat. Mac: double-click make-arc.command.
 
@@ -58,6 +61,10 @@ VENV = REPO / ".venv-build"
 GB = 1000 ** 3
 FAT = {"FAT", "FAT12", "FAT16", "FAT32", "VFAT", "MSDOS"}
 EXTRA = int(1.5 * GB)   # Hesperian books (no size in the catalog) and unpacked programs
+# Search by meaning, beyond its files: llama.cpp unpacked (about 4 times its
+# archives, measured on release b12977) and the index placed from the meaning
+# pack (about twice the pack: its numbers and passages unpacked).
+LLAMA_UNPACKED, PACK_PLACED = 4, 2
 SPEED = 10 * 1000 ** 2  # bytes per second, for the time estimate (7-13 MB/s measured)
 FULL_PYTHON = (3, 11)   # libzim 4.1 (the searchable collection) has wheels for 3.11+ only
 # Written into the portable Python's folder by scripts/get-python.ps1 / .sh.
@@ -281,7 +288,13 @@ def needed_on_drive(rows):
     document, in its part books; the pocket kit's collection opens the
     drive's pocket parts, so no third copy) and EXTRA."""
     docs = sum(int(r["size_bytes"] or 0) for r in rows if r["format"] != "zim" and r["shelf"] != "software")
-    return sum(int(r["size_bytes"] or 0) for r in rows) + docs + EXTRA
+    helper = 0
+    for r in rows:
+        if cl.is_helper(r):
+            name = r["folder"].rsplit("/", 1)[-1]
+            factor = LLAMA_UNPACKED if name.startswith("llama-") else PACK_PLACED if name.startswith("meaning-pack") else 0
+            helper += factor * int(r["size_bytes"] or 0)
+    return sum(int(r["size_bytes"] or 0) for r in rows) + docs + helper + EXTRA
 
 
 def space_needed(rows, drive, staging):
@@ -348,6 +361,27 @@ def run_checks(args, rows, drive, staging, edition, edition_fits):
     return preflight.report(lines, say)
 
 
+def bring_meaning_pack(pack, rows, staging):
+    """Copy a meaning pack already on this computer to where the download
+    puts the pack, so it is checked (size, sha-256) like a file placed by hand
+    instead of fetched. Returns False if this edition has no meaning pack."""
+    import assemble
+    row = next((r for r in rows if r["folder"].startswith(assemble.MEANING_PACK)), None)
+    if row is None:
+        return False
+    src, target = Path(pack).resolve(), staging / row["folder"]
+    if not src.is_file():
+        sys.exit(f"The meaning pack {src} was not found.")
+    if target.is_file() and (target.resolve() == src or target.stat().st_size == src.stat().st_size):
+        return True   # already there (the download checks it against the catalog)
+    say(f"Copying the meaning pack to {target} ...")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_name(target.name + ".part")
+    shutil.copyfile(src, part)
+    os.replace(part, target)
+    return True
+
+
 def hide(path):
     if os.name == "nt" and path.exists():
         import ctypes
@@ -363,8 +397,15 @@ def main(argv=None):
     ap.add_argument("--no-search", action="store_true", help="skip the build packages (no searchable guides)")
     ap.add_argument("--check", action="store_true",
                     help="check the drive, the internet and every item's source, then stop (downloads nothing)")
+    ap.add_argument("--no-helper", action="store_true",
+                    help="leave out search by meaning (about 1.9 GB of programs, models and its index)")
+    ap.add_argument("--meaning-pack", metavar="FILE",
+                    help="the index of search by meaning, a file already on this computer, used instead of "
+                         "downloading it (checked against the catalog the same way)")
     ap.add_argument("--catalog", type=Path, default=cl.CATALOG, help=argparse.SUPPRESS)   # tests
     args = ap.parse_args(argv)
+    if args.no_helper and args.meaning_pack:
+        ap.error("--meaning-pack is the index of search by meaning, which --no-helper leaves out: use one of them")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
 
@@ -377,8 +418,12 @@ def main(argv=None):
     staging = Path(args.archive).resolve() if args.archive else drive
     staging.mkdir(parents=True, exist_ok=True)
     _, all_rows = cl.read_csv(args.catalog)
+    if args.no_helper:
+        all_rows = [r for r in all_rows if not cl.is_helper(r)]
     edition, edition_fits = choose_edition(args, all_rows, drive, staging)
     rows = drive_rows(all_rows, edition)
+    if args.meaning_pack and not bring_meaning_pack(args.meaning_pack, rows, staging):
+        say(f"Note: the {edition} edition has no search by meaning, so --meaning-pack is not used.")
     ready = run_checks(args, rows, drive, staging, edition, edition_fits)
     if args.check:
         return 0 if ready else 1
@@ -391,14 +436,15 @@ def main(argv=None):
         if ask(question, "y" if ready else "n").lower() not in ("y", "yes"):
             sys.exit("Stopped.")
 
+    helper = ["--no-helper"] if args.no_helper else []
     say("\n== Downloading (safe to stop with Ctrl+C and run again) ==")
     try:
-        download.main(["--dest", str(staging), "--bundle", edition, "--catalog", str(args.catalog)])
+        download.main(["--dest", str(staging), "--bundle", edition, "--catalog", str(args.catalog), *helper])
     except KeyboardInterrupt:
         sys.exit("\nStopped. Run the same command again to continue: finished files are kept.")
     say("\n== Building the drive ==")
     code = assemble.main(["--staging", str(staging), "--drive", str(drive), "--bundle", edition,
-                          "--catalog", str(args.catalog)])
+                          "--catalog", str(args.catalog), *helper])
     hide(staging / ".download-state.json")
     hide(staging / cl.KIT / ".download-state.json")
 

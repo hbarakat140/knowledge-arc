@@ -452,5 +452,45 @@ class PreflightTest(unittest.TestCase):
         self.assertIsNotNone(preflight.writable(blocker / "sub"))
 
 
+
+class SearchByMeaningOptionsTest(MakeArcTest):
+    """--no-helper reaches the download and the build; --meaning-pack puts a
+    pack already on this computer where the download checks it."""
+    test_downloads_straight_onto_the_drive = test_check_downloads_nothing = None
+    test_check_says_not_ready_without_internet = test_archive_keeps_downloads_apart = None
+    test_fat32_is_refused_with_how_to_fix = test_never_inside_the_repository = None
+    test_space_on_one_drive_counts_what_is_already_there = None
+
+    def test_no_helper_is_passed_on_and_shrinks_the_estimate(self):
+        import catalog_lib as cl
+        code, out = self.run_main("--drive", str(self.root / "drive"), "--edition", "core", "--no-helper")
+        (_, dl), (_, asm) = self.calls
+        self.assertIn("--no-helper", dl)
+        self.assertIn("--no-helper", asm)
+        rows = cl.read_csv(cl.CATALOG)[1]
+        core = make_arc.drive_rows(rows, "core")
+        self.assertTrue(any(cl.is_helper(r) for r in core))
+        without = make_arc.drive_rows([r for r in rows if not cl.is_helper(r)], "core")
+        files = sum(int(r["size_bytes"] or 0) for r in core if cl.is_helper(r))
+        self.assertGreater(make_arc.needed_on_drive(core) - make_arc.needed_on_drive(without), files,
+                           "its files, plus the engines unpacked and the index placed")
+        self.run_main("--drive", str(self.root / "drive"), "--edition", "core")
+        self.assertNotIn("--no-helper", self.calls[-1][1])
+
+    def test_meaning_pack_is_copied_where_the_download_checks_it(self):
+        import catalog_lib as cl
+        pack_row = next(r for r in cl.read_csv(cl.CATALOG)[1] if r["folder"].startswith(assemble.MEANING_PACK))
+        mine = self.root / "my-pack.zip"
+        mine.write_bytes(b"PK\x03\x04 a pack")
+        drive = self.root / "drive"
+        code, out = self.run_main("--drive", str(drive), "--edition", "core", "--meaning-pack", str(mine))
+        self.assertEqual((drive / pack_row["folder"]).read_bytes(), b"PK\x03\x04 a pack")
+        self.assertEqual(self.calls[0][0], "download", "copied before the download, which checks it")
+
+    def test_meaning_pack_and_no_helper_do_not_go_together(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.run_main("--drive", str(self.root / "drive"), "--no-helper", "--meaning-pack", "x.zip")
+
+
 if __name__ == "__main__":
     unittest.main()
