@@ -34,24 +34,11 @@ It is a helper on top of the library, never a source in it, and never the only w
 
 ## 2. How it works, in one picture
 
-RAG (retrieval-augmented generation): the page **finds** the closest passages in the arc, gives **only those** to a small language model with strict instructions (answer from these, cite each, or say you can't), then **checks** that every sentence of the answer cites a real passage.
-
-```
- The reader's browser                    On the drive, running on this computer only
- +-----------------------+   search     +--------------------------------------+
- | site/ask.html         |------------> | kiwix-serve :8642 (as today)         |
- | (in the arc's own     | <----------- |   full-text search, page text,       |
- |  collection; one      |              |   the meaning index (a file in the   |
- |  inline script does   |              |   arc's collection)                  |
- |  every step)          |  embed, ask  +--------------------------------------+
- |                       |------------> | llama-server :8643  answer model     |
- |                       | <----------- | llama-server :8644  embedding model  |
- +-----------------------+              +--------------------------------------+
-```
+RAG (retrieval-augmented generation): the page **finds** the closest passages in the arc, gives **only those** to a small language model with strict instructions (answer from these, cite each, or say you can't), then **checks** that every sentence of the answer cites a real passage. That is the full helper, held back since 9 Dec 2026; v1 is only its first half, the finding (section 1).
 
 Nothing is installed on the computer, nothing goes to the internet, and Python is never needed offline (rule 10): every step at question time runs in the page's own script.
 
-**v1 (9 Dec 2026), changed by A2:** no answer model. The engine on `:8643` runs the re-ranking model instead, and it also serves the helper's page and the meaning index from a folder of the drive (`--path`), because a page inside the arc's collection may not call another port (section 7). The page reads the library across ports (kiwix-serve allows it):
+**v1 (9 Dec 2026), as A2 left it:** no answer model. The engine on `:8643` runs the re-ranking model, and it also serves the helper's page and the meaning index from a folder of the drive (`--path`), because a page inside the arc's collection may not call another port (section 7). The page reads the library across ports (kiwix-serve allows it):
 
 ```
  The reader's browser                    On the drive, running on this computer only
@@ -65,6 +52,8 @@ Nothing is installed on the computer, nothing goes to the internet, and Python i
  |                       |  embed       | llama-server :8644  embedding model  |
  +-----------------------+              +--------------------------------------+
 ```
+
+The first design (7 Dec 2026) put the Ask page and the meaning index inside the arc's collection, served by kiwix-serve, with the answer model on `:8643`; A2 showed such a page cannot call another port. When a written answer passes section 8, the answer model needs an engine of its own next to these two; how the three share the ports is settled then.
 
 ## 3. The models: three small ones, one job each
 
@@ -85,25 +74,24 @@ v1 carries only the embedding and re-ranking models (owner, 9 Dec 2026). The res
 
 ## 4. On the drive, and how it starts
 
-### Files (core and up)
+### Files (core and up; v1, 9 Dec 2026)
 
 ```
 arc/software/windows/llama/      llama-server.exe and its libraries (llama.cpp, MIT, about 25 MB)
 arc/software/mac/llama-arm64/    Apple Silicon build
 arc/software/mac/llama-x64/      Intel Mac build
 arc/software/linux/llama/        Linux build
-arc/software/ai/                 the models, for every system, e.g.
-    answer-model_qwen3.5-4b_q4km.gguf
+arc/software/ai/                 the models, for every system
     embedding-model_qwen3-embedding-0.6b_q8.gguf
+    reranking-model_qwen3-reranker-0.6b_q8.gguf
     LICENCES.txt                 the engine's and the models' licences, in plain words
-arc/site/knowledge-arc_en_all.zim  also holds site/ask.html and the meaning index
-                                 (changed by A2: the helper's pages and index go in their
-                                 own folder, served by the engine; section 10, "A2 so far")
+arc/software/ai/www/             served by the re-ranking engine (--path): the search-by-meaning
+                                 page, the meaning index and its README
 ```
 
-About 3.5 GB more for core, standard and full: the models about 3.4 GB, the four engine builds about 0.1 GB, the index 15-60 MB.
+About 1.4 GB for core, standard and full (the two models 1.3 GB, the four engine builds about 0.1 GB), plus the meaning index. A2 keeps all 1,024 numbers a passage (about 1 KB; 266 MB for pocket's guides, more for bigger editions), so the index is far bigger than first estimated; its real size is measured on the core build, and a smaller form is being tried (section 10, "After A2").
 
-**v1 (9 Dec 2026):** the two small models (`embedding-model_qwen3-embedding-0.6b_q8.gguf`, `reranking-model_qwen3-reranker-0.6b_q8.gguf`), 1.3 GB, the four engine builds about 0.1 GB, and the meaning index with the helper's page in their own folder (`arc/software/ai/www/`, served by the engine). A2 keeps all 1,024 numbers a passage (about 1 KB; 270 MB for pocket's guides, more for bigger editions), so the index is far bigger than first estimated. About 1.4 GB plus the index for core; the index's real size is measured on the core build.
+The first design (7 Dec 2026) also carried the answer model (`answer-model_qwen3.5-4b_q4km.gguf`, about 2.7 GB, so about 3.5 GB in all) and put the Ask page and the index inside the arc's collection. Both changed with A2: the answer model is held back, and the pages and index live in `arc/software/ai/www/`.
 
 ### Getting it onto a drive (make-arc, with internet)
 
@@ -117,19 +105,19 @@ About 3.5 GB more for core, standard and full: the models about 3.4 GB, the four
 ### Starting it (the reader, offline, on demand)
 
 1. Double-click `1 Open Knowledge Arc`, as today. The library opens; nothing changes.
-2. The small Knowledge Arc window gets a third button, **"Start the AI helper"**. The Ask page says how to start it when it isn't running.
-3. The launcher checks the computer: at least 8 GB of memory and a processor the engine can use. If not: "This computer is too small for the AI helper. Everything else works: use Search."
-4. It starts two hidden engines, listening on this computer only:
-   - `llama-server -m <answer model> --host 127.0.0.1 --port 8643 -c 8192` with its chat page off
-   - `llama-server -m <embedding model> --embeddings --host 127.0.0.1 --port 8644`
+2. The small Knowledge Arc window gets a third button, **"Start search by meaning"** in v1 (no "AI helper" until it answers). The arc's search page says how to start it when it isn't running.
+3. The launcher checks the computer: at least 8 GB of memory and a processor the engine can use. If not: "This computer is too small for search by meaning. Everything else works: use Search."
+4. It starts two hidden engines, listening on this computer only (v1, as run in A2):
+   - `llama-server -m <re-ranking model> --reranking --path arc/software/ai/www --host 127.0.0.1 --port 8643 --cors-origins localhost`, **without** `--no-ui`: that switch also turns `--path` off (measured in A2); with `--path` the engine's chat page is not served at any address tried, the folder takes its place.
+   - `llama-server -m <embedding model> --embedding --no-ui --host 127.0.0.1 --port 8644 --cors-origins http://127.0.0.1:8643`: it serves no pages, and without the switch it would serve the chat page.
 
-   The engine's own chat page stays off (the switch, `--no-ui` in the engine's documentation of December 2026, is confirmed in A2): it would let people chat with the model without the arc's sources.
+   `--cors-origins` locks each engine to the helper's own page (section 7, "Other websites").
 
-   **v1 (9 Dec 2026):** `llama-server -m <re-ranking model> --reranking --path arc/software/ai/www --host 127.0.0.1 --port 8643` (**without** `--no-ui`: that switch also turns `--path` off, measured in A2; with `--path` the engine's chat page is not served at any address tried, the folder takes its place) and the embedding engine with `--no-ui` (it serves no pages, and without the switch it would serve the chat page). The button reads **"Start search by meaning"** (no "AI helper" until it answers).
-5. The Ask page shows "Warming up..." until both answer `/health`: about 10 s from a USB 3 drive, a minute or more from a slow stick.
+   The engine's own chat page must stay off: it would let people chat with a model without the arc's sources. The first design ran the answer model on `:8643` (`-c 8192`); it is held back.
+5. The helper's page shows "Warming up..." until both answer `/health`: about 10 s from a USB 3 drive, a minute or more from a slow stick (load times from a stick still to measure, section 12).
 6. Closing the small window stops the library and both engines.
 
-- **Mac and Linux:** `open-knowledge-arc.sh` starts the two engines as more background processes and adds them to its `trap`; `Start the AI helper (Mac).command` sits in `arc/`.
+- **Mac and Linux:** `open-knowledge-arc.sh` starts the two engines as more background processes and adds them to its `trap`; `Start search by meaning (Mac).command` sits in `arc/` (v1).
 - **Two processes, not llama.cpp's router mode** (one server loading several models): simpler, and router mode still has open bugs.
 - **Mac:** a program copied from a drive can be blocked by Gatekeeper. kiwix-serve has the same untested risk; both go into the Mac hardware test.
 - **Not on Wi-Fi** in v1: the engines listen on `127.0.0.1` only.
@@ -142,7 +130,7 @@ Two indexes work together:
 2. **The meaning index (new).** Finds passages that say the same thing in other words.
 
 **What goes in:**
-- **Every guide page with text**, machine-read pages included: about 37,000 pages in pocket, 67,000 in full (from the B1 measurements). A long page is cut into passages of about 300 words with a small overlap.
+- **Every guide page with text**, machine-read pages included: 78,113 pages and about 30 million words in pocket (measured in A2; the B1 estimate was 37,000). Each page is cut into passages of 150 words, one starting every 120 words (A2: 272,693 passages for pocket).
 - **Medicine and practical collections, by article section:** WikiMed (MDWiki) and the articles checked in `frontdoor/deeplinks.csv`. Other key collections join when the question set shows they are needed.
 - **Not the whole of Wikipedia:** millions of articles would mean hours of computing and gigabytes of index; the word index covers it.
 - **Not community answers** in v1 (Stack Exchange and the like), so answers rest on checked publishers.
@@ -151,12 +139,12 @@ Two indexes work together:
 1. Read the passages: guide page text as `arczim.py` already reads it, collection articles with libzim.
 2. Start the drive's own llama-server with the embedding model, for the build machine's system; Python talks to it over HTTP (no new Python package).
 3. Send passages in batches; keep one vector per passage, stored as small integers (int8). First planned shortened to 256 numbers (256 bytes a passage); **A2 keeps all 1,024** (about 1 KB a passage; 256 numbers found the fact less often, section 10), and int8 changes no question's side of the gate (largest change in the best similarity 0.007, 227 questions).
-4. Write two plain files, described in a README beside them: `meaning-index.bin` (a header, then the vectors in order) and `meaning-index.json` (for each passage: title, address such as `<pdf>#page=17` or `<book>/<path>`, collection). They go into the arc's collection, so the Ask page loads them from the library.
+4. Write two plain files, described in a README beside them: `meaning-index.bin` (a header, then the vectors in order) and `meaning-index.json` (for each passage: title, address such as `<pdf>#page=17` or `<book>/<path>`, collection). They go in `arc/software/ai/www/`, where the re-ranking engine serves them to the helper's page (A2: a page inside the arc's collection could not call the engines). The A2 trial also kept each passage's text in files beside the index (about 250 MB for pocket); reading it from the guide pages the library already serves would avoid that copy and is still to try.
 5. Keep the vectors in the builder's cache folder, by each file's sha-256, so a rebuild only embeds what changed.
 
 **Open, decided in A2-A3: built at every make-arc, or once and kept.** Building it in every make-arc run has the costs that made the owner set aside OCR at every build (B2, 3 Dec 2026): up to an hour more for each builder, results that may differ slightly between computers and engine builds, and nobody checking them. The other way is B2's: build it once, check it with the question set, and keep it where builders fetch it, pinned by sha-256. A2 measures the time and whether two computers give the same vectors; the owner decides before A3.
 
-About 100,000 to 200,000 passages make an index of 25-50 MB plus the addresses. Building it on a laptop is estimated at under an hour (measured in A2).
+**Size and time, measured in A2:** pocket's guides make 272,693 passages, an index of 266 MB at 1,024 numbers each (the first estimate, 25-50 MB, assumed 256 numbers and fewer passages). Embedding them takes about 59 hours on a laptop's processor and about 55 minutes on its graphics card (RTX 4070), which weighs for building it once and keeping it. Core's index is measured on the core build.
 
 ## 6. Answering a question, step by step
 
@@ -206,7 +194,10 @@ The other layers reuse these parts:
 - **Never the only way.** CONTRIBUTING.md rule 3 holds: start-here guides never depend on software.
 - **Privacy.** No accounts, nothing kept, nothing leaves the computer.
 - **Power.** The AI makes the processor work hard and empties a battery fast; its page says so. It is a convenience, not the main path.
-- **Rule 4, a new exception** (written into CLAUDE.md and CONTRIBUTING.md together, and enforced by the tests, in A6). **Changed by A2 (7 Dec 2026):** kiwix-serve gives every page it serves the policy `default-src 'self' ...`, so a page inside the arc's collection **cannot** call the helper's engine on another port. The helper's pages (Ask, Explain, Discussion, "Closest passages") are therefore served by llama-server itself (`--path`, a folder of the drive) and call the library across ports: kiwix-serve answers its search, suggestions and pages with `Access-Control-Allow-Origin: *`, so they may. The exception then covers those pages: inline scripts that call `http://127.0.0.1:8642` (the library) and the helper's own engines. The arc's pages only link to them. (Being confirmed in a real browser in A2.)
+- **Rule 4, a new exception** (written into CLAUDE.md and CONTRIBUTING.md together, and enforced by the tests, in A6). **Changed by A2 (7 Dec 2026):** kiwix-serve gives every page it serves the policy `default-src 'self' ...`, so a page inside the arc's collection **cannot** call the helper's engine on another port. The helper's pages (Ask, Explain, Discussion, "Closest passages") are therefore served by llama-server itself (`--path`, a folder of the drive) and call the library across ports: kiwix-serve answers its search, suggestions and pages with `Access-Control-Allow-Origin: *`, so they may. The exception then covers those pages: inline scripts that call `http://127.0.0.1:8642` (the library) and the helper's own engines. The arc's pages only link to them. (Confirmed in Chrome and the drive's Firefox ESR, A2, 9 Dec 2026.)
+- **Other websites in the same browser: locked out** (9 Dec 2026). By default llama-server answers any page open in the browser (it echoes the caller's origin back), so another website the reader has open, when there is internet, could make the engines work. Each engine is therefore started with `--cors-origins` (section 4): the re-ranking engine with `localhost` (only its own pages, i.e. the helper's page), the embedding engine with `http://127.0.0.1:8643` (only the helper's page). Checked with the A2 engine build, in Chrome and with curl (test pages and logs: `Documents\Knowledge Arc A2 trial 2026-12\after-a2\engine-lock\`): the helper's page re-ranks and reads the embedding engine across ports (200); a page from another address has every request refused by the engine itself before any work ("rejected cross-origin request"): plain posts, posts with headers, and reading the helper's page; a request posing as the engine's own address (DNS rebinding) is refused too (403). Programs on the computer itself (no browser) can still call the engines, as they can call kiwix-serve; they could do anything anyway.
+  - **An access key as well** (`--api-key`, a random one per start, handed to the page in the address after `#` and kept in the page's own storage) was tried and works (calls without it get 401 before any work), but is left out: the origin lock already refuses every case tried, and a key breaks the helper's page when it is opened in a browser that never got the key (the computer's own browser, the fallback). Kept as the next step if a hole is found.
+  - With the key, the re-ranking engine also answered a chat request (`/v1/chat/completions`, 200). Only the helper's page can reach it, and the page never asks; noted for A5's tests.
 
 ## 8. The question set: the test that picks the model
 
@@ -257,11 +248,10 @@ A setup (answer model, number and length of passages, instructions) goes on a dr
 | `scripts/assemble.py` | unpack llama.cpp per system, like kiwix-tools |
 | `tests/test_catalog.py` | the drive layout allows `arc/software/ai/` |
 | `make-arc.py` | the size estimate counts the models once; `--no-helper` |
-| `scripts/meaning_index.py` (new) | builds the meaning index |
-| `scripts/arczim.py` | puts the index and `ask.html` in the arc's collection |
-| `scripts/frontdoor.py` | the Ask page, the explain panel, "Closest passages" |
-| `launchers/` | the start button, the checks, starting and stopping (Windows, Mac, Linux, kept in step) |
-| `tests/test_build.py` | the rule 4 exception |
+| `scripts/meaning_index.py` (new) | builds the meaning index (or fetches the kept one, if the owner chooses "once and kept", section 5) |
+| `scripts/assemble.py` / `frontdoor.py` | write `arc/software/ai/www/`: the search-by-meaning page, the index and its README; a link to it from the arc's search page (v1). The Ask page and the explain panel wait for a written answer that passes |
+| `launchers/` | the start button, the checks, starting and stopping the two engines (Windows, Mac, Linux, kept in step) |
+| `tests/test_build.py` | the rule 4 exception (the helper's page: inline script, calls to the library and its two engines) |
 | docs and drive texts | edition sizes, README, MAINTENANCE.txt, the How to use page |
 
 ## 10. Phases (each starts on the owner's go)
@@ -441,6 +431,18 @@ Later: phones (a laptop sharing the helper over Wi-Fi), Vulkan builds for graphi
   - **Two things the check showed.** "my child has the runs, what do I give him" (the example of section 6) scores 0.549, **under the gate**: the meaning finder's first five were children's learning games and an epilepsy page, while the re-ranker put MSF's diarrhoea pages first. Over the whole set the gate turns away no question a guide answers (its 9 answerable refusals are collection-only questions), but it can turn away a guide question in everyday words, as here. So the owner chose (9 Dec 2026): **re-rank first and gate on the re-ranker's score**; every question waits about 18 s, and that gate's threshold is measured on the question set in A3 before it is relied on. And overlapping passages of the same page came back twice (the water question's first five held two pages twice): merged in section 6, step 4.
 - Results and scripts are kept outside the session (`Documents\Knowledge Arc A2 trial 2026-12\`), since the scratchpad may go at a reboot; the models can be fetched again (pinned by sha-256 in the trial's `models.txt`).
 
+### After A2 (9 Dec 2026): a review, and two measures for A3
+
+A review of v1 before A3 found the points below; two were measured at once (scripts in `Documents\Knowledge Arc A2 trial 2026-12\after-a2\`). Each variant was written down before its result was seen.
+
+- **A smaller meaning index, same results (`twostep.py`).** The page need not hold all 1,024 numbers of every passage. A first pass over **1 bit a number** (the sign; 128 bytes a passage, **33 MB for pocket instead of 266 MB**), scored against the question's full numbers, then the best 500 re-scored with their full int8 numbers, hands the re-ranker **exactly the same best 20 as today's full scan for all 227 questions**, and no question's best score (the first gate) moves. Other first passes for comparison (same 20 for how many of 227): 1 bit compared bit to bit, best 2,000: 227; the first 256 numbers (67 MB), best 1,000: 222; the first 512 numbers (133 MB), best 500: 226. The full numbers of the 500 come from the drive in **one request**: the re-ranking engine's file serving answers byte ranges, 500 ranges in one request (checked: 206 Partial Content, 580 KB in 0.09 s). So the page loads about 33 MB, not 266 MB, and core's index stays small in the browser; the full index stays on the drive. To build into A3, and to check on core's index.
+- **Whole questions in today's word search, no AI (`smallwords.py`, `anyword.py`, pocket drive, the 252-question set).** The search wants every word on the page, so a typed question rarely finds its guide. Dropping the small words (how, do, my...) helps little: right source 22 -> 37 of 229 (always dropped; no question lost), 25 if dropped only when fewer than 10 are found; "OR" between words is not read as "or" by the search. Searching **each pair of neighbouring words on its own and merging the lists** (reciprocal rank fusion) finds the right guide among the first 10 for **130 of 202 questions with a guide source (64%), against 8 (4%) as typed**; each word on its own, merged, 105 (52%). It needs several searches a question (one per pair, about 5-10), so the page should send them at most 2 at a time (kiwix-serve has 4 threads). Not yet measured: the right page, the collections, and what not-in-arc questions now show (they get the closest pages, as short searches do today; the page should present them as closest matches). It would help **every edition, pocket and phones included**, not only core. A change to the served search page, so the owner's go first.
+- **The re-ranker's memory:** its batch of 8,192 tokens reserves most of its 1.4-1.7 GB; try 512 and 2,048 in A3 (speed and memory).
+- **Passage text** (about 250 MB beside pocket's trial index): try reading it from the guide pages the library already serves, in A3.
+- **An instruction for the re-ranker** made for this library, as the embedding model has one: first check whether llama-server lets the page pass one.
+- **A fresh question set for the re-ranker's gate:** the 70 trial and 25 held-out questions are spent, so fresh questions are written and set aside before A3 sets the threshold.
+- **Safety without a model:** each result shows its book's name and subject plainly (the A2 held-out failure was an animal-care passage among health results); when the top results come from a first-aid situation of `frontdoor/situations.csv`, its checked guide and page go above the list.
+
 ## 11. Earlier research
 
 Project NOMAD (Ollama with a vector database over ZIM files, Linux and Docker), Survival LLM (desktop app; its library includes unvetted sources), Zimi, llm-tools-kiwix and openzim-mcp (keyword search over ZIM files with tool calls, no meaning index), zim-llm (libzim, 1,000-character chunks, a vector store, numbered citations). None fits as is: the helper must run from the drive with nothing installed and use only the arc's checked content. Their shared lesson: keyword search plus reading the page works with small models; a meaning index helps when the question's words differ from the page's.
@@ -448,9 +450,9 @@ Project NOMAD (Ollama with a vector database over ZIM files, Linux and Docker), 
 ## 12. Still to confirm (in A2, before any row is written)
 
 - ~~The exact switch that turns the engine's own chat page off~~: `--no-ui` (the page is inside the program); it also turns `--path` off, so the engine that serves the helper's page runs without it, and `--path` replaces the chat page (A2, 9 Dec 2026).
-- How to turn Qwen3.5's "thinking" off through llama-server.
-- Whether Qwen3-Embedding gives good results shortened to 256 numbers.
-- That llama-server runs from an exFAT drive on Windows, and how long a model takes to load from a stick.
+- ~~How to turn Qwen3.5's "thinking" off through llama-server~~: `chat_template_kwargs` with thinking off, checked (A2, 8 Dec 2026); Gemma needs `--reasoning off`.
+- ~~Whether Qwen3-Embedding gives good results shortened to 256 numbers~~: worse (fact in the best 5 for 51% against 58% with all 1,024), so v1 keeps 1,024 (A2, 8 Dec 2026). A short first pass with a full re-score is being tried (section 10, "After A2").
+- That llama-server runs from an exFAT drive on Windows, and how long a model takes to load from a stick: **still open** (the test drive D: is NTFS; joins the hardware tests on a real exFAT stick).
 - ~~Whether a page served by kiwix-serve may call another port~~: it may not (A2, 7 Dec 2026); the helper's pages are served by the engine instead. Confirmed on 9 Dec 2026 in Chrome and in the drive's own Firefox ESR: that page reads the library and the embedding engine across ports (section 10, "v1 measured").
-- The real speed and memory use of each candidate model on an ordinary 8 GB laptop, and the time to build the meaning index.
+- ~~The real speed and memory use of each candidate model, and the time to build the meaning index~~: measured in A2 on 4 and 2 processor threads standing in for an ordinary laptop (section 10). Still open: a real 8 GB laptop, in the hardware tests.
 - The model makers' own GGUF files and sizes (section 4, "Who publishes the files").
