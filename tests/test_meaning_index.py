@@ -30,9 +30,46 @@ class CutTest(unittest.TestCase):
         self.assertTrue(all(len(w) <= mi.WORDS for _, w in parts))
         self.assertEqual(parts[-1][1][-1], "399")
 
-    def test_page_body_drops_header_and_machine_note(self):
-        note = "Text read by machine from a scanned page."
-        self.assertEqual(mi.page_body("Book, page 3 (PDF)  " + note + "  Boil  water", note), "Boil water")
+
+
+class FilePagesTest(unittest.TestCase):
+    """Passages come from the guide file itself, whole pages (the served page
+    shows only the first 3,000 characters), with the machine-read pages."""
+
+    def setUp(self):
+        try:
+            from pypdf import PdfWriter
+        except ImportError:
+            self.skipTest("pypdf not installed (requirements-build.txt)")
+        import arczim
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.path = "arc/guides/water/scan.pdf"
+        pdf = root / self.path
+        pdf.parent.mkdir(parents=True)
+        w = PdfWriter()
+        for _ in range(3):
+            w.add_blank_page(200, 200)   # a scan: no text of its own
+        with open(pdf, "wb") as f:
+            w.write(f)
+        self.long = " ".join(f"word{i}" for i in range(900))   # about 7,000 characters
+        self.ocr = {self.path: {"sha256": arczim.sha256(pdf), "pages": {1: self.long, 3: "too short"}}}
+        self.drive = types.SimpleNamespace(root=root, rows={
+            "T9-009": {"id": "T9-009", "title": "Water", "label": "", "format": "pdf", "folder": self.path}},
+            guide_path=lambda item_id, part=None: self.path[len("arc/"):])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_whole_pages_with_machine_read_text(self):
+        self.assertEqual(mi.file_pages(self.drive, "T9-009", self.path, self.ocr), [(1, self.long)])
+        _title, ps = mi.file_passages(self.drive, "T9-009", None, self.ocr)
+        self.assertEqual(ps[-1]["text"].split()[-1], "word899")
+        self.assertEqual({p["page"] for p in ps}, {1})
+
+    def test_machine_text_of_a_changed_file_is_left_out(self):
+        self.ocr[self.path]["sha256"] = "0" * 64
+        self.assertEqual(mi.file_pages(self.drive, "T9-009", self.path, self.ocr), [])
 
 
 @unittest.skipUnless(np, "numpy not installed (requirements-build.txt)")

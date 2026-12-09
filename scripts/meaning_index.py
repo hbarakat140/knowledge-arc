@@ -32,6 +32,7 @@ On the drive (arc/software/ai/www/index/, read by the search-by-meaning page):
 import argparse
 import concurrent.futures as cf
 import datetime
+import hashlib
 import io
 import json
 import sys
@@ -62,16 +63,6 @@ def cut(words, size=WORDS, step=STEP):
         if i + size >= len(words):
             return out
         i += step
-
-
-def page_body(text, machine_note):
-    """A guide page's own words: the served page's header (up to "(PDF)") and
-    the machine-reading notice dropped, spaces made single."""
-    k = text.find("(PDF)")
-    body = " ".join((text[k + 5:] if k >= 0 else text).split())
-    if body.startswith(machine_note):
-        body = body[len(machine_note):].strip()
-    return body
 
 
 def to_int8(vectors):
@@ -108,27 +99,35 @@ def guide_files(drive):
         if not r["folder"].startswith(f"{cl.ARC}/guides/") or not drive.on_drive(item_id):
             continue
         if cl.is_multi_file(r):
-            html_book = r["format"].startswith("html")
-            files = ([f["file"] for f in cl.file_list(r)]
-                     or sorted(p.name for p in (drive.root / r["folder"]).glob("*.html" if html_book else "*.pdf")))
-            for f in files:
+            for f in cl.part_files(r, drive.root):
                 yield item_id, f, f"{cl.ARC}/{drive.guide_path(item_id, f)}"
         else:
             yield item_id, None, r["folder"]
 
 
-def file_passages(drive, item_id, part, machine_note):
+def file_pages(drive, item_id, path, ocr):
+    """[(page number or None, text)] of one guide file on the drive, read from
+    the file itself as the library indexes it (arczim.guide_pages: whole
+    pages, with the scanned pages read by machine): only the pages the
+    library has a page for. An HTML book is one page with no number."""
+    from arczim import PAGE_TEXT_MIN, guide_pages, html_text
+    src = drive.root / path
+    if drive.rows[item_id]["format"].startswith("html"):
+        return [(None, html_text(src))]
+    pages, _machine, _stale = guide_pages(src, ocr.get(path))
+    return [(n, t) for n, t in enumerate(pages, 1) if len(t) >= PAGE_TEXT_MIN]
+
+
+def file_passages(drive, item_id, part, ocr):
     """[{path, page, item, text}] of one guide file, and its title for embedding."""
     r = drive.rows[item_id]
     title = r.get("label") or r["title"]
     path = f"{cl.ARC}/{drive.guide_path(item_id, part)}"
     out = []
-    for src, text in drive.texts(item_id, part):
-        body = page_body(text, machine_note)
-        words = body.split()
+    for page, text in file_pages(drive, item_id, path, ocr):
+        words = text.split()
         if len(words) < MIN_WORDS:
             continue
-        page = int(src.rsplit("#p", 1)[1]) if "#p" in src else None
         for _start, w in cut(words):
             out.append({"path": path, "page": page, "item": item_id, "text": " ".join(w)})
     return title, out
@@ -155,9 +154,8 @@ def embed_all(port, texts, batch=16, workers=8):
 def build(args):
     import numpy as np
     import eval_helper as ev
-    from frontdoor import MACHINE_NOTE
-    note = " ".join(ev.text_of(MACHINE_NOTE.encode()).split())
     drive = ev.Drive(args.drive)
+    ocr = {rel: read for r in drive.rows.values() for rel, read in cl.ocr_text(r).items()}
     sums = checksums(args.drive)
     cache = Path(args.cache) if args.cache else None
     if cache:
@@ -169,14 +167,18 @@ def build(args):
         if sha in seen:          # the same file twice (one book in two items): one block
             continue
         seen.add(sha)
-        title, ps = file_passages(drive, item_id, part, note)
+        title, ps = file_passages(drive, item_id, part, ocr)
         if not ps:
             continue
-        hit = cache / f"{sha}.{model_sha[:12]}.npy" if cache else None
+        texts = [f"{title}\n{p['text']}"[:CAP] for p in ps]
+        # Kept by what is embedded, not only by the file: a new label, machine-read
+        # text or passage size makes new vectors.
+        said = hashlib.sha256("\0".join(texts).encode()).hexdigest()
+        hit = cache / f"{sha}.{model_sha[:12]}.{said[:16]}.npy" if cache else None
         if hit and hit.exists():
             v = np.load(hit)
         else:
-            v = embed_all(args.port, [f"{title}\n{p['text']}"[:CAP] for p in ps])
+            v = embed_all(args.port, texts)
             if hit:
                 np.save(hit, v)
         if len(v) != len(ps):
@@ -311,9 +313,11 @@ PAGE_SCRIPT = r"""
 
   function best(scores, n) {   // indices of the n highest scores, highest first
     var s = scores.slice().sort();   // a typed array: sorted natively, lowest first
-    var floor = s[Math.max(s.length - n, 0)], out = [], i;
-    for (i = 0; i < scores.length && out.length < n; i++) { if (scores[i] >= floor) { out.push(i); } }
-    return out.sort(function (a, b) { return scores[b] - scores[a]; });
+    var floor = s[Math.max(s.length - n, 0)], out = [], tied = [], i;
+    for (i = 0; i < scores.length; i++) {   // all above the floor, then ties at it to fill up
+      if (scores[i] > floor) { out.push(i); } else if (scores[i] === floor && tied.length < n) { tied.push(i); }
+    }
+    return out.concat(tied.slice(0, n - out.length)).sort(function (a, b) { return scores[b] - scores[a]; });
   }
   function find(bytes, pat, from) {   // first place of an ASCII pattern in bytes
     var i, k;
@@ -422,6 +426,8 @@ PAGE_SCRIPT = r"""
     var seen = {}, shown = [];
     ps.forEach(function (p) {   // passages overlap: one result a page
       var key = p.path + "#" + p.page;
+      // The gate: a passage under it is not shown (owner, 9 Dec 2026), so when
+      // even the best is under it, nothing is.
       if (seen[key] || shown.length >= SHOW || p.score < GATE) { return; }
       seen[key] = 1;
       shown.push(p);

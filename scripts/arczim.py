@@ -83,6 +83,23 @@ def pdf_text(path):
 PAGE_TEXT_MIN = 80
 
 
+def guide_pages(src, read=None):
+    """A PDF's text page by page, the way the library indexes it: its own text,
+    with the scanned pages read by machine (catalog/ocr; read = {"sha256",
+    "pages"}) filling the pages that have none. Returns (pages, page numbers
+    read by machine, stale); stale: the file no longer matches the
+    machine-read text, which is then left out."""
+    pages, machine = pdf_pages(src), set()
+    if read and sha256(src) != read["sha256"]:
+        return pages, machine, True
+    for n, text in sorted((read or {}).get("pages", {}).items()):
+        pages += [""] * (n - len(pages))
+        if len(pages[n - 1]) < PAGE_TEXT_MIN:   # the PDF's own text wins
+            pages[n - 1] = text
+            machine.add(n)
+    return pages, machine, False
+
+
 def html_text(path):
     """An HTML book's words for the search index (tags, styles and scripts removed)."""
     import html as html_lib
@@ -343,17 +360,11 @@ def build(out, pages, files, title, description, date, guide_page=None, part_pag
             super().__init__()
             self.path, self.src, self.title = path, Path(src), title
             self.mime = MIMETYPES.get(self.src.suffix.lower(), "application/octet-stream")
-            self.pages = pdf_pages(self.src) if self.mime == "application/pdf" else []
-            self.machine = set()   # page numbers whose text was read by machine
-            read = ocr.get(path) if self.mime == "application/pdf" else None
-            if read and sha256(self.src) != read["sha256"]:
-                changed.append(path)
-            elif read:
-                for n, text in sorted(read["pages"].items()):
-                    self.pages += [""] * (n - len(self.pages))
-                    if len(self.pages[n - 1]) < PAGE_TEXT_MIN:   # the PDF's own text wins
-                        self.pages[n - 1] = text
-                        self.machine.add(n)
+            self.pages, self.machine = [], set()   # machine: page numbers whose text was read by machine
+            if self.mime == "application/pdf":
+                self.pages, self.machine, stale = guide_pages(self.src, ocr.get(path))
+                if stale:
+                    changed.append(path)
             if self.mime == "application/pdf" and not any(len(t) >= PAGE_TEXT_MIN for t in self.pages):
                 no_text.append(path)
             self.text = " ".join(self.pages)

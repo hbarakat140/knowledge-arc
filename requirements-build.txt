@@ -13,5 +13,7 @@ pypdf==7.1.1
 # e.g. the USDA Wood Handbook; without it their text is silently missing.
 cryptography==51.0.0
 # The AI helper's meaning index (scripts/meaning_index.py, core and up): its
-# numbers are read, cut to the drive's guides and packed with it.
-numpy==2.5.5
+# numbers are read, cut to the drive's guides and packed with it. numpy 2.5
+# has no Python 3.11 build, so 3.11 gets the last 2.4.
+numpy==2.5.5; python_version >= "3.12"
+numpy==2.4.6; python_version < "3.12"

@@ -161,8 +161,7 @@ class Drive:
         if part or not cl.is_multi_file(r):
             files = [part]
         else:   # every file of a multi-file item: its pinned list, else the drive's folder
-            files = ([f["file"] for f in cl.file_list(r)]
-                     or sorted(p.name for p in (self.root / r["folder"]).glob("*.html" if html_book else "*.pdf")))
+            files = cl.part_files(r, self.root)
         for f in files:
             path = self.guide_path(item_id, f)
             source = item_id + (f"/{f}" if f and cl.is_multi_file(r) else "")

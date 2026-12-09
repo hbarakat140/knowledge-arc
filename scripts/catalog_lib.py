@@ -262,6 +262,14 @@ def file_list(row, folder=None):
     return read_csv(path)[1] if path.is_file() else []
 
 
+def part_files(row, drive):
+    """The file names of a multi-file item: its pinned list, else the PDFs (an
+    HTML book: the HTML files) in its folder on the drive, sorted."""
+    return ([f["file"] for f in file_list(row)]
+            or sorted(p.name for p in (Path(drive) / row["folder"]).glob(
+                "*.html" if row["format"].startswith("html") else "*.pdf")))
+
+
 def part_labels(row, folder=None):
     """{file name: label} for a row with a pinned file list (else {})."""
     return {f["file"]: f["label"] for f in file_list(row, folder)}
