@@ -537,7 +537,7 @@ class Site:
         home = self.page_link(page, "home")
         top = (f'<header class="topbar"><a class="brand" href="{home}"><span class="mark">{LOGO}</span>'
                f'Knowledge Arc</a>' + (self.find_form(page) if page not in (HTML_NAME, self.page_path("search")) else "")
-               + '</header>\n')
+               + (THEME_SWITCH if self.served else "") + '</header>\n')
         nav = ""
         if page != HTML_NAME:
             trail = [f'<a href="{home}">Home</a>'] + \
@@ -552,6 +552,7 @@ class Site:
         return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                 '<meta name="color-scheme" content="light dark">\n'
+                + (THEME_SCRIPT if self.served else "") +
                 f'<title>{esc(title)} · Knowledge Arc</title>\n<style>\n{CSS}{css}</style>\n</head>\n<body>\n'
                 f'{top}{nav}{test}{body}'
                 f'<footer>{emergency}<p><a href="{home}">Home</a> · '
@@ -846,6 +847,7 @@ class Site:
         self.pages[page] = (
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<meta name="color-scheme" content="light dark">\n' + THEME_SCRIPT +
             f'<title>Reading · Knowledge Arc</title>\n<style>\n{CSS}{READER_CSS}</style>\n</head>\n'
             '<body class="reader">\n'
             f'<header class="topbar rbar"><a class="brand" href="{home}"><span class="mark">{LOGO}</span>'
@@ -1770,6 +1772,52 @@ SERVED_SEARCH_SCRIPT = r"""
 })();
 """
 
+def night(selectors, rules):
+    """CSS for night colours (owner, 9 Dec 2026: the reader chooses Auto, Day
+    or Night). Night always when the reader chose it (served pages set
+    data-theme on <html>), and when the device is dark unless they chose Day.
+    Pages with no script (the drive's own) have no data-theme, so they follow
+    the device, as before."""
+    def under(prefix):
+        parts = [s.strip() for s in selectors.split(",")]
+        return ", ".join(f":root{prefix}" if s == ":root" else f":root{prefix} {s}" for s in parts)
+    return (f"{under('[data-theme=dark]')} {{ {rules} }}\n"
+            f"@media (prefers-color-scheme: dark) {{ {under(':not([data-theme=light])')} {{ {rules} }} }}\n")
+
+
+# Served pages only (rule 4: inline, in the arc's own collection): apply the
+# reader's choice before the page is drawn, wire the Auto / Day / Night switch
+# (THEME_SWITCH) and follow a change made in another tab. The choice is kept
+# in this browser for the library's address; "Auto" keeps nothing.
+THEME_SCRIPT = (
+    '<script>(function () {\n'
+    '  var d = document.documentElement, K = "arc-theme";\n'
+    '  function get() { try { return localStorage.getItem(K) || "auto"; } catch (e) { return "auto"; } }\n'
+    '  function apply(t) {\n'
+    '    if (t === "light" || t === "dark") { d.setAttribute("data-theme", t); } else { d.removeAttribute("data-theme"); }\n'
+    '    var g = document.querySelectorAll(".theme"), b = document.querySelectorAll(".theme button"), i;\n'
+    '    for (i = 0; i < g.length; i++) { g[i].hidden = false; }\n'
+    '    for (i = 0; i < b.length; i++) { b[i].setAttribute("aria-pressed", String(b[i].getAttribute("data-t") === t)); }\n'
+    '  }\n'
+    '  apply(get());\n'
+    '  document.addEventListener("DOMContentLoaded", function () { apply(get()); });\n'
+    '  window.addEventListener("storage", function (e) { if (e.key === K) { apply(get()); } });\n'
+    '  document.addEventListener("click", function (e) {\n'
+    '    var b = e.target.closest ? e.target.closest(".theme button") : null;\n'
+    '    if (!b) { return; }\n'
+    '    var t = b.getAttribute("data-t");\n'
+    '    try { if (t === "auto") { localStorage.removeItem(K); } else { localStorage.setItem(K, t); } } catch (x) {}\n'
+    '    apply(t);\n'
+    '  });\n'
+    '})();</script>\n')
+
+# Hidden until the script shows it: without the script it could do nothing.
+THEME_SWITCH = ('<div class="theme" role="group" aria-label="Colours" hidden>'
+                '<button type="button" data-t="auto" title="Follow this device\'s own setting">Auto</button>'
+                '<button type="button" data-t="light" title="Light colours">Day</button>'
+                '<button type="button" data-t="dark" title="Dark colours, easier at night">Night</button></div>')
+
+
 SERVED_SEARCH_CSS = """
 .topichits { display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: .8em; margin: 1em 0; }
 .topichits .tcard .kind { font-size: .72em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); margin: 0; }
@@ -1786,8 +1834,7 @@ SERVED_SEARCH_CSS = """
 .results .late { color: var(--soft); font-style: italic; }
 .more { font: inherit; font-size: .9em; font-weight: 600; margin-top: .6em; padding: .4em 1em; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .community { border: 2px solid #b58900; background: #fffaf0; border-radius: 18px; padding: .2em 1.2em 1.1em; }
-@media (prefers-color-scheme: dark) { .community { background: #2a2310; } }
-"""
+""" + night(".community", "background: #2a2310;")
 
 # The reader page (site/read.html in the arc's own collection): a collection's
 # page in a frame under the arc's bar. Plain ES5. It reads the frame's address
@@ -1957,10 +2004,14 @@ table.paper td.tick::before { content: ""; display: inline-block; width: .9em; h
 CSS = """
 :root { --bg:#f4f6fb; --card:#fff; --ink:#1b1f2a; --soft:#565e73; --line:#dde2ee; --accent:#2b4fd8;
   --accent-ink:#fff; --red:#b42318; --green:#15803d; --panel:#eef1f8; --shadow:0 2px 8px rgba(20,30,60,.08); }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#12151c; --card:#1c212b; --ink:#e8ebf2; --soft:#a9b1c3; --line:#2c3342; --accent:#8fa8ff;
-    --accent-ink:#0d1330; --red:#ff8a80; --green:#6fd394; --panel:#232937; --shadow:none; }
-}
+""" + night(":root", "--bg:#12151c; --card:#1c212b; --ink:#e8ebf2; --soft:#a9b1c3; --line:#2c3342; --accent:#8fa8ff; "
+                     "--accent-ink:#0d1330; --red:#ff8a80; --green:#6fd394; --panel:#232937; --shadow:none;") + """
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+.theme { display: inline-flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.theme[hidden] { display: none; }
+.theme button { font: inherit; font-size: .8em; padding: .3em .85em; border: 0; background: var(--card); color: var(--ink); cursor: pointer; }
+.theme button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0 auto; max-width: 70em; padding: 0 1.2em 1.5em; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
@@ -1980,8 +2031,7 @@ code { background: var(--panel); padding: 0 .3em; border-radius: 4px; }
 .find.big button { background: var(--ink); color: var(--bg); padding: .7em 1.4em; }
 .emergency { background: var(--red); color: #fff; border-radius: 0 0 14px 14px; padding: .45em 1em; font-size: .9em; margin: 0 0 .2em; }
 .emergency a { color: #fff; font-weight: 700; }
-@media (prefers-color-scheme: dark) { .emergency { background: #8c1d18; } }
-.hero { background: var(--accent); color: var(--accent-ink); border-radius: 24px; padding: 1.6em 1.8em 1.4em; margin-top: .4em; }
+""" + night(".emergency", "background: #8c1d18;") + """.hero { background: var(--accent); color: var(--accent-ink); border-radius: 24px; padding: 1.6em 1.8em 1.4em; margin-top: .4em; }
 .hero h1 { font-size: 2.3em; margin: 0 0 .25em; }
 .hero p { font-size: 1.1em; margin: 0; }
 .quick { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .9em; }
@@ -2022,8 +2072,7 @@ code { background: var(--panel); padding: 0 .3em; border-radius: 4px; }
 .tag.kids { background: #f5c211; color: #111; }
 .tag.adv { background: #475569; color: #fff; }
 .tag.comm { background: #8a5a00; color: #fff; }
-@media (prefers-color-scheme: dark) { .tag.start { background: #15803d; } }
-.comm-box { border-left: 6px solid #b58900; padding-left: .8em; }
+""" + night(".tag.start", "background: #15803d;") + """.comm-box { border-left: 6px solid #b58900; padding-left: .8em; }
 .intro { background: var(--panel); border-radius: 14px; padding: .7em 1.1em; }
 .numbers { background: var(--card); border: 3px solid var(--red); border-radius: 18px; padding: .4em 1.2em; margin: 1em 0; }
 .numbers table { border-collapse: collapse; }
@@ -2156,6 +2205,7 @@ def guide_part_page(title, pdf_name, n, text, machine=False):
     there, and that page's text (machine: read from a scan by OCR, said so)."""
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<meta name="color-scheme" content="light dark">\n' + THEME_SCRIPT +
             f'<title>{esc(title)}, page {n} · Knowledge Arc</title>\n<style>\n{CSS}</style>\n</head>\n<body>\n'
             '<nav class="crumbs"><a href="/">Home</a></nav>\n'
             f'<h1>{esc(title)}</h1>\n<p><b>Page {n}</b></p>\n'
@@ -2171,6 +2221,7 @@ def guide_page(title, pdf_name, text, machine=False):
     excerpt = " ".join(text.split()[:120])
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<meta name="color-scheme" content="light dark">\n' + THEME_SCRIPT +
             f'<title>{esc(title)} · Knowledge Arc</title>\n<style>\n{CSS}</style>\n</head>\n<body>\n'
             '<nav class="crumbs"><a href="/">Home</a></nav>\n'
             f'<h1>{esc(title)}</h1>\n<p><a class="chip" href="{quote(pdf_name)}">Open the guide (PDF)</a></p>\n'

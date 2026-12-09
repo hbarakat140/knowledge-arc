@@ -999,7 +999,8 @@ class ArcCollectionTest(LibraryServerTest):
                                                            unquote(h.split("#")[0].split("?")[0])))
                 self.assertTrue(zim.has_entry_by_path(target), f"{entry_path} -> {target}")
         home = bytes(zim.get_entry_by_path("index.html").get_item().content).decode("utf-8")
-        self.assertEqual(home.count("<script"), 1)
+        self.assertEqual(home.count("<script"), 2, "the colours switch and the library check")
+        self.assertEqual(home.count("<script>"), 2, "inline only (rule 4)")
         self.assertIn('href="read.html?from=topic-H2.html#medicine_en_all_2026-01"', bytes(
             zim.get_entry_by_path("site/topic-H2.html").get_item().content).decode("utf-8"))
 
@@ -1184,8 +1185,8 @@ class ArcCollectionTest(LibraryServerTest):
         import re
         zim = self.build()
         page = bytes(zim.get_entry_by_path("site/read.html").get_item().content).decode("utf-8")
-        self.assertEqual(page.count("<script"), 1)
-        self.assertEqual(page.count("<script>"), 1, "inline only (rule 4)")
+        self.assertEqual(page.count("<script"), 2, "the colours switch and the page's own")
+        self.assertEqual(page.count("<script>"), 2, "inline only (rule 4)")
         for bad in ("src=", "https:", "http:", "@import"):
             self.assertNotIn(bad, page)
         self.assertIn('<iframe id="page"', page)
@@ -1219,8 +1220,8 @@ class ArcCollectionTest(LibraryServerTest):
         self.assertIn('action="search.html"', topic)
         self.assertIn('href="search.html?q=', topic, "a topic's search words open the search page")
         page = bytes(zim.get_entry_by_path("site/search.html").get_item().content).decode("utf-8")
-        self.assertEqual(page.count("<script"), 1)
-        self.assertEqual(page.count("<script>"), 1, "inline only (rule 4)")
+        self.assertEqual(page.count("<script"), 2, "the colours switch and the page's own")
+        self.assertEqual(page.count("<script>"), 2, "inline only (rule 4)")
         for bad in ("src=", "https:", "http:", "@import"):
             self.assertNotIn(bad, page)
         data = json.loads(page.split("var ARC_SEARCH = ", 1)[1].split(";\n(function", 1)[0])
@@ -1241,6 +1242,29 @@ class ArcCollectionTest(LibraryServerTest):
         self.assertIn(f'var ARC_BOOK = "{arczim.BOOK}"', lib_home)
         self.assertIn("/site/search.html?q=", lib_home, "the library home sends searches to the arc's page")
         self.assertTrue(re.search(r'<form class="search" action="/search"', lib_home), "Kiwix's own page: fallback")
+
+    def test_colours_switch_on_served_pages_only(self):
+        """Owner, 9 Dec 2026: the reader chooses Auto, Day or Night. Served
+        pages apply the choice before they are drawn and carry the switch; the
+        drive's own pages (no script, rule 4) follow the device, as before."""
+        zim = self.build()
+        auto_dark = "@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {"
+        for path in ("index.html", "site/topic-S2.html", "site/search.html", "site/read.html"):
+            page = bytes(zim.get_entry_by_path(path).get_item().content).decode("utf-8")
+            head = page.split("</head>", 1)[0]
+            self.assertEqual(head.count(frontdoor.THEME_SCRIPT), 1, path)
+            self.assertIn(":root[data-theme=dark] {", page, path)
+            self.assertIn(auto_dark, page, path)
+        topic = bytes(zim.get_entry_by_path("site/topic-S2.html").get_item().content).decode("utf-8")
+        self.assertEqual(topic.count(frontdoor.THEME_SWITCH), 1)
+        for button in ('data-t="auto"', 'data-t="light"', 'data-t="dark"'):
+            self.assertIn(button, frontdoor.THEME_SWITCH)
+        self.assertIn(" hidden>", frontdoor.THEME_SWITCH.split("<button", 1)[0], "hidden until the script runs")
+        for rel in (HTML, "arc/site/topic-S2.html", SEARCH):
+            text = (self.drive / rel).read_text(encoding="utf-8")
+            self.assertNotIn("arc-theme", text, rel)
+            self.assertNotIn('class="theme"', text, rel)
+            self.assertIn(auto_dark, text, rel)
 
     def test_if_nothing_opens_never_switches_by_itself(self):
         zim = self.build()
