@@ -88,6 +88,7 @@ def has_build_packages():
         import libzim  # noqa: F401
         import pypdf  # noqa: F401
         import cryptography  # noqa: F401  (pypdf: PDFs encrypted with AES)
+        import numpy  # noqa: F401  (the meaning index of search by meaning)
         return True
     except ImportError:
         return False
@@ -123,7 +124,7 @@ def install_into_portable(args):
     """The portable Python is this arc's own, in the computer's cache folder:
     the build packages go straight into it, no .venv-build needed."""
     try:
-        say("Setting up the build packages (about 20 MB, once) ...")
+        say("Setting up the build packages (about 35 MB, once) ...")
         pip_install(sys.executable)
     except (subprocess.CalledProcessError, OSError) as e:
         return without_search(args, f"they could not be installed ({e}).")
@@ -148,7 +149,7 @@ def ensure_build_packages(args):
         if not venv_python().exists():
             say("Setting up the build packages (a few MB, once) in .venv-build ...")
             subprocess.run([sys.executable, "-m", "venv", str(VENV)], check=True)
-        check = [str(venv_python()), "-c", "import libzim, pypdf, cryptography"]
+        check = [str(venv_python()), "-c", "import libzim, pypdf, cryptography, numpy"]
         if subprocess.run(check, capture_output=True).returncode:
             pip_install(venv_python())
             subprocess.run(check, check=True)

@@ -1879,7 +1879,8 @@ SERVED_SEARCH_CSS = """
 .results .snip { font-size: .92em; margin-top: .2em; overflow-wrap: anywhere; }
 .results .where { font-size: .8em; color: var(--soft); margin-top: .2em; }
 .results .late { color: var(--soft); font-style: italic; }
-.results li.parts { list-style: none; margin: 1em 0 .2em; color: var(--soft); font-size: .9em; font-weight: 700; }
+.results li.parts { list-style: none; margin: 1em 0 .2em; color: var(--soft); font-size: .9em; font-weight: 700;
+  background: none; box-shadow: none; border-radius: 0; padding: 0 .2em; }   /* a heading, not a result card */
 .more { font: inherit; font-size: .9em; font-weight: 600; margin-top: .6em; padding: .4em 1em; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .community { border: 2px solid #b58900; background: #fffaf0; border-radius: 18px; padding: .2em 1.2em 1.1em; }
 """ + night(".community", "background: #2a2310;")

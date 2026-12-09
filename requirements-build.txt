@@ -12,3 +12,6 @@ pypdf==7.1.1
 # pypdf needs it to read PDFs encrypted with AES (with an empty password),
 # e.g. the USDA Wood Handbook; without it their text is silently missing.
 cryptography==51.0.0
+# The AI helper's meaning index (scripts/meaning_index.py, core and up): its
+# numbers are read, cut to the drive's guides and packed with it.
+numpy==2.5.5
