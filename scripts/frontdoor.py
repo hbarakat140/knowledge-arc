@@ -2219,6 +2219,10 @@ def build(drive, placed, all_ids, include_drafts=False, version_line="", folder=
         dropped.update(site.dropped_deeplinks)
     drive = Path(out or drive)
     if (drive / SITE).exists():
+        busy = held_open(drive / SITE)
+        if busy:   # the library still runs from this drive: stop before deleting anything
+            sys.exit(f"The library is still running from this drive ({busy[0].name} is in use). "
+                     "Close the small Knowledge Arc window, then run this again.")
         shutil.rmtree(drive / SITE)   # generated: no stale pages
     for rel, text in site.pages.items():
         out = drive / rel
@@ -2228,6 +2232,23 @@ def build(drive, placed, all_ids, include_drafts=False, version_line="", folder=
     with open(drive / TXT_NAME, "w", encoding="utf-8-sig", newline="") as f:
         f.write(site.render_text())
     return sorted(site.linked)
+
+
+def held_open(folder):
+    """The collections (.zim) in folder that another program holds open: the
+    library server, when it still runs from this drive. Windows refuses to
+    rename a file held open, so each is renamed and put back; elsewhere a
+    rename always works and nothing is reported."""
+    busy = []
+    for f in sorted(folder.rglob("*.zim")):
+        probe = f.with_name(f.name + ".in-use-check")
+        try:
+            f.rename(probe)
+        except OSError:
+            busy.append(f)
+            continue
+        probe.rename(f)
+    return busy
 
 
 def build_served(drive, placed, all_ids, arc_zim, version_line="", folder=FRONTDOOR, publishers=None,

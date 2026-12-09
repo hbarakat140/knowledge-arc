@@ -1575,3 +1575,21 @@ class WithoutCollectionPackagesTest(Fixture):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeldOpenTest(unittest.TestCase):
+    """make-arc stops before clearing arc/site when the library still runs
+    from the drive (a rebuild on 9 Dec 2026 failed halfway: Windows refused
+    to delete the served collection after other pages were gone)."""
+
+    @unittest.skipUnless(os.name == "nt", "Windows refuses to rename a file held open")
+    def test_a_collection_held_open_is_reported_and_nothing_moves(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            site.mkdir()
+            (site / "a.zim").write_bytes(b"x")
+            (site / "b.zim").write_bytes(b"y")
+            with open(site / "a.zim", "rb"):
+                self.assertEqual([p.name for p in frontdoor.held_open(site)], ["a.zim"])
+            self.assertEqual(sorted(p.name for p in site.iterdir()), ["a.zim", "b.zim"])
+            self.assertEqual(frontdoor.held_open(site), [])
