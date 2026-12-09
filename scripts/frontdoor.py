@@ -1587,9 +1587,56 @@ SERVED_SEARCH_SCRIPT = r"""
     if (link.indexOf("/content/") !== 0) { return link; }
     return "read.html?from=" + encodeURIComponent("search.html?q=" + q) + "#" + link.slice(9);
   }
-  function searchUrl(book, n, start) {
-    return "/search?format=xml&books.name=" + encodeURIComponent(book) + "&pattern=" + encodeURIComponent(q) +
+  function searchUrl(book, n, start, words) {
+    return "/search?format=xml&books.name=" + encodeURIComponent(book) + "&pattern=" + encodeURIComponent(words || q) +
       "&pageLength=" + n + "&start=" + start;
+  }
+  // Whole questions (owner, 9 Dec 2026). The search wants every word on the
+  // page, so a question typed in full rarely finds its guide. After today's
+  // results, each pair of neighbouring words (small words left out) is also
+  // searched on its own, at most 2 at a time, and the lists are merged by
+  // reciprocal rank fusion; their guides come after today's. On the question
+  // set: whole questions 10% -> 43%, short searches 76% -> 81%, none lost
+  // (docs/ai-helper.md section 10).
+  var SMALL = " a an the this that these those there here i me my mine we us our you your he him his she her " +
+    "it its they them their am is are was were be been being do does did doing done have has had having can " +
+    "could should would will shall may might must what whats which who whom whose when where why how and or " +
+    "but if then so than as of in on at to for from by with about into over under up down out off not no yes " +
+    "very just also too more most some any please get got make makes made way ways thing things there's it's i'm ";
+  function pairsOf(text) {
+    var w = (text.match(/[A-Za-z0-9][A-Za-z0-9'\-]*/g) || []).filter(function (x) {
+      return SMALL.indexOf(" " + x.toLowerCase().replace(/’/g, "'") + " ") < 0;
+    }), out = [], k;
+    for (k = 0; k + 1 < w.length; k++) { out.push(w[k] + " " + w[k + 1]); }
+    return out.length ? out : w;   // one word left: that word
+  }
+  function byParts(done) {
+    var P = pairsOf(q), left = P.slice(), running = 0, back = 0, score = {}, seen = {}, k;
+    if (!P.length || (P.length === 1 && P[0].toLowerCase() === q.trim().toLowerCase())) { done(); return; }
+    function next() { while (running < 2 && left.length) { one(left.shift()); } }
+    function one(words) {
+      running++;
+      get(searchUrl(D.arc, 10, 0, words), 20000, function (code, text) {
+        var r = code === 200 ? parse(text) : null, i;
+        for (i = 0; r && i < r.items.length; i++) {
+          score[r.items[i].link] = (score[r.items[i].link] || 0) + 1 / (61 + i);
+          seen[r.items[i].link] = r.items[i];
+        }
+        running--;
+        back++;
+        if (back === P.length) { end(); } else { next(); }
+      });
+    }
+    function end() {
+      var links = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; }), items = [];
+      for (k = 0; k < links.length; k++) { items.push(seen[links[k]]); }
+      var before = guides.list.children.length, note = el("li", "parts", "Pages that match parts of your question:");
+      guides.list.appendChild(note);
+      renderGuides(items);
+      if (guides.list.children.length === before + 1) { guides.list.removeChild(note); }
+      done();
+    }
+    next();
   }
   function more(g, book, title, n, render) {
     // "More from ...": the next page of this collection's results.
@@ -1670,7 +1717,7 @@ SERVED_SEARCH_SCRIPT = r"""
     guides.next = r.items.length;
     renderGuides(r.items);
     if (guides.next < r.total) { more(guides, D.arc, "the guides", 10, renderGuides); }
-    collections();
+    byParts(collections);
   });
 
   function collections() {
@@ -1832,6 +1879,7 @@ SERVED_SEARCH_CSS = """
 .results .snip { font-size: .92em; margin-top: .2em; overflow-wrap: anywhere; }
 .results .where { font-size: .8em; color: var(--soft); margin-top: .2em; }
 .results .late { color: var(--soft); font-style: italic; }
+.results li.parts { list-style: none; margin: 1em 0 .2em; color: var(--soft); font-size: .9em; font-weight: 700; }
 .more { font: inherit; font-size: .9em; font-weight: 600; margin-top: .6em; padding: .4em 1em; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .community { border: 2px solid #b58900; background: #fffaf0; border-radius: 18px; padding: .2em 1.2em 1.1em; }
 """ + night(".community", "background: #2a2310;")
