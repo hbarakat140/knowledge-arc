@@ -89,7 +89,7 @@ arc/software/ai/www/             served by the re-ranking engine (--path): the s
                                  page, the meaning index and its README
 ```
 
-About 1.4 GB for core, standard and full (the two models 1.3 GB, the four engine builds about 0.1 GB), plus the meaning index. A2 keeps all 1,024 numbers a passage (about 1 KB; 266 MB for pocket's guides, more for bigger editions), so the index is far bigger than first estimated; its real size is measured on the core build, and a smaller form is being tried (section 10, "After A2").
+About 1.4 GB for core, standard and full (the two models 1.3 GB, the four engine builds about 0.1 GB), plus the meaning index. A2 keeps all 1,024 numbers a passage (about 1 KB), so the index is far bigger than first estimated. **Measured on pocket's guides with whole pages (9 Dec 2026):** 281,134 passages, **556 MB on the drive**: `vectors.i8` 288 MB, `bits.bin` 36 MB (all the browser loads at first), `passages/` 232 MB; the kept pack 350 MB. Core and full (the big documents add about 41,500 pages): about 500,000 passages, about 1.1 GB on the drive, a pack of about 600 MB (an estimate until the core build).
 
 The first design (7 Dec 2026) also carried the answer model (`answer-model_qwen3.5-4b_q4km.gguf`, about 2.7 GB, so about 3.5 GB in all) and put the Ask page and the index inside the arc's collection. Both changed with A2: the answer model is held back, and the pages and index live in `arc/software/ai/www/`.
 
@@ -150,7 +150,7 @@ Two indexes work together:
 - **A guide with no block** (added to the catalog after the pack was made, or a new edition of a file) gets no search by meaning until the pack is rebuilt; make-arc lists such guides in a NOTE, as it lists guides with no searchable text. Its word search is unchanged.
 - **Passage text** stays beside the index (the A2 form): the re-ranker reads `title + ". " + text` exactly as the gate was tuned on (A3, `Documents\Knowledge Arc A2 trial 2026-12\a3\PLAN.md`); reading it from the library's pages is not done in v1.
 
-**Size and time, measured in A2:** pocket's guides make 272,693 passages, an index of 266 MB at 1,024 numbers each (the first estimate, 25-50 MB, assumed 256 numbers and fewer passages). Embedding them takes about 59 hours on a laptop's processor and about 55 minutes on its graphics card (RTX 4070), which weighs for building it once and keeping it. Core's index is measured on the core build.
+**Size and time, measured in A2:** pocket's guides make 272,693 passages, an index of 266 MB at 1,024 numbers each (the first estimate, 25-50 MB, assumed 256 numbers and fewer passages). Embedding them takes about 59 hours on a laptop's processor and about 55 minutes on its graphics card (RTX 4070), which weighs for building it once and keeping it. **`meaning_index.py build`, whole pages (9 Dec 2026):** 2,486 files, 281,134 passages in about 2 h 30 on the same graphics card (the card about 40% busy: each PDF is read on the processor before it is embedded); the cache (283 MB, by file and embedded text) makes a rebuild embed only what changed. Before it, a pilot on 7 files gave the A2 index's passages and numbers on pages under 3,000 characters (cosine 0.9973, the int8 rounding). Core's index is measured on the core build.
 
 ## 6. Answering a question, step by step
 
