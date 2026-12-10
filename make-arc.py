@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Make your own Knowledge Arc: download everything and build it onto a drive.
 
-    python make-arc.py                                   asks which drive and which edition
-    python make-arc.py --drive E:\\ --edition full        no questions (add --yes to skip the last one)
+    python make-arc.py                                   asks which drive, which edition and (core
+                                                         and up) whether to add search by meaning
+    python make-arc.py --drive E:\\ --edition full        no questions (add --yes to skip the last one);
+                                                         search by meaning is added
     python make-arc.py --drive E:\\ --archive D:\\arc-archive
                                                          keep the downloads in a separate folder
     python make-arc.py --check                           check everything, download nothing
@@ -335,6 +337,25 @@ def choose_edition(args, all_rows, drive, staging):
     return edition, fits_ed[edition]
 
 
+def choose_helper(args, all_rows, edition):
+    """Whether this drive gets search by meaning (core and up). Asked right
+    after the edition when the edition was asked too; --no-helper,
+    --meaning-pack, --edition or --yes decide it without a question (kept,
+    unless --no-helper)."""
+    rows = drive_rows(all_rows, edition)
+    if args.no_helper or not any(cl.is_helper(r) for r in rows):
+        return False
+    if args.meaning_pack or args.edition or args.yes:
+        return True
+    without = drive_rows([r for r in all_rows if not cl.is_helper(r)], edition)
+    extra = (needed_on_drive(rows) - needed_on_drive(without)) / GB
+    say("\nAdd search by meaning? It finds the guides' pages that answer a question asked in\n"
+        "your own words, even with none of the same words (\"my child is burning hot\" finds\n"
+        "pages on fever). It runs from the drive, needs a computer with 8 GB of memory or\n"
+        f"more, and adds about {extra:.1f} GB. Without it, everything else works the same.")
+    return ask("Add it? [Y/n]", "y").lower() not in ("n", "no")
+
+
 # ---------------------------------------------------------------------- main
 
 def run_checks(args, rows, drive, staging, edition, edition_fits):
@@ -421,6 +442,10 @@ def main(argv=None):
     if args.no_helper:
         all_rows = [r for r in all_rows if not cl.is_helper(r)]
     edition, edition_fits = choose_edition(args, all_rows, drive, staging)
+    if not args.no_helper and not choose_helper(args, all_rows, edition):
+        args.no_helper = True
+        all_rows = [r for r in all_rows if not cl.is_helper(r)]
+        edition_fits = fits(drive_rows(all_rows, edition), drive, staging)
     rows = drive_rows(all_rows, edition)
     if args.meaning_pack and not bring_meaning_pack(args.meaning_pack, rows, staging):
         say(f"Note: the {edition} edition has no search by meaning, so --meaning-pack is not used.")

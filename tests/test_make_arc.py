@@ -487,6 +487,42 @@ class SearchByMeaningOptionsTest(MakeArcTest):
         self.assertEqual((drive / pack_row["folder"]).read_bytes(), b"PK\x03\x04 a pack")
         self.assertEqual(self.calls[0][0], "download", "copied before the download, which checks it")
 
+    def test_asked_with_the_edition_when_the_edition_is_asked(self):
+        import catalog_lib as cl
+        rows = cl.read_csv(cl.CATALOG)[1]
+        saved, asked = make_arc.ask, []
+        try:
+            def args(*argv):
+                ns = make_arc.argparse.Namespace(no_helper=False, meaning_pack=None, edition=None, yes=False)
+                for a in argv:
+                    setattr(ns, a, True)
+                return ns
+            for answer, kept in (("", True), ("y", True), ("n", False), ("No", False)):
+                make_arc.ask = lambda q, d="", a=answer: asked.append(q) or a or d
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(make_arc.choose_helper(args(), rows, "core"), kept, answer)
+                self.assertIn("8 GB of memory", out.getvalue())
+            self.assertEqual(len(asked), 4)
+            for given, kept in (("edition", True), ("yes", True), ("meaning_pack", True), ("no_helper", False)):
+                self.assertEqual(make_arc.choose_helper(args(given), rows, "core"), kept, given)
+            self.assertFalse(make_arc.choose_helper(args(), rows, "pocket"), "pocket has none")
+            self.assertEqual(len(asked), 4, "asked only when the edition was asked")
+        finally:
+            make_arc.ask = saved
+
+    def test_saying_no_leaves_it_out_of_download_and_build(self):
+        saved = (make_arc.ask, make_arc.choose_edition)
+        make_arc.ask = lambda q, d="": "n" if "Add it?" in q else "y"
+        make_arc.choose_edition = lambda args, all_rows, drive, staging: ("core", True)   # as if asked
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                make_arc.main(["--no-search", "--drive", str(self.root / "drive")])
+        finally:
+            make_arc.ask, make_arc.choose_edition = saved
+        (_, dl), (_, asm) = self.calls
+        self.assertIn("--no-helper", dl)
+        self.assertIn("--no-helper", asm)
+
     def test_meaning_pack_and_no_helper_do_not_go_together(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             self.run_main("--drive", str(self.root / "drive"), "--no-helper", "--meaning-pack", "x.zip")

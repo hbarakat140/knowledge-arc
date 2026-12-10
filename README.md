@@ -6,7 +6,7 @@ The Knowledge Arc is a website that lives on a USB drive or memory card. It hold
 
 It is made to be **copied and passed on**. Anyone who has a copy can use it, learn from it and make copies for others, years from now, with nobody there to explain it.
 
-> **Status: work in progress (November 2026).** Everything described here works, and you can make your own drive today. A first official release will follow tests on real drives, Macs and Android phones.
+> **Status: work in progress (December 2026).** Everything described here works, and you can make your own drive today. The first real drives are built: a pocket drive, and core and full drives under way. A first official release will follow tests on real drives, Macs and Android phones.
 
 ---
 
@@ -42,7 +42,18 @@ Every item comes from a **trusted publisher**: the World Health Organization, un
 
 **iPhone and iPad:** not designed for, but the guides (PDFs) open from the *Files* app.
 
-Inside the drive, *Keep it alive* explains how to check the drive, copy it, print its small card, and share it over Wi-Fi.
+Inside the drive, *Keep it alive* explains how to check the drive, copy it, print its small card, and share it over Wi-Fi. The pages have a **Day / Night** switch for reading in the dark.
+
+### Search by meaning (optional, Core and up)
+
+Ordinary search finds pages that contain your words. **Search by meaning** finds the pages of the guides that answer a question asked in your own words, even with none of the same words: *"my child is burning hot"* finds pages on fever.
+
+- **On Windows:** in the small window, click **Start search by meaning**. After a short warm-up it opens in the same browser. The library's search page also links to it under its results.
+- **On a Mac:** double-click **Start search by meaning (Mac)** in the `arc` folder, and keep its window open while you search. On Linux: `sh arc/start-search-by-meaning.sh`.
+- **It runs from the drive**, on your computer only, with no internet. It needs a computer with **8 GB of memory** or more; a smaller one gets a plain message, and the normal search still works.
+- **It finds, it does not answer.** It shows the guides' own passages, best first, each linked to its page; it never writes an answer of its own. An AI that writes answers was tested and held back: it does not yet meet our bar for safety.
+
+It is a choice made when the drive is built: the drive works the same without it.
 
 ---
 
@@ -55,7 +66,7 @@ You can build a Knowledge Arc yourself, while you still have internet. The scrip
 | Edition | Space needed | Good for | What it adds |
 |---|---|---|---|
 | **Pocket** | about 25 GB | a phone, or a 32 GB stick or memory card | All the guides, a medical encyclopedia, repair guides, Wikipedia's 50,000 most important articles in full (and the opening of a million more), 79 classic books, Shakespeare, world literature, short films, and the programs to open them |
-| **Core** | about 261 GB | a 500 GB drive | Adds the complete Wikipedia with pictures, the map of France, children's books, English and European literature, textbooks, educational videos |
+| **Core** | about 261 GB | a 500 GB drive | Adds the complete Wikipedia with pictures, the map of France, children's books, English and European literature, textbooks, educational videos, and (if you choose it) search by meaning |
 | **Standard** | about 371 GB | a 500 GB drive | Adds courses, more textbooks, trades textbooks and technical briefs, picture books, and question-and-answer sites |
 | **Full** | about 730 GB | a 1 TB or 2 TB drive | Adds all of Project Gutenberg (about 60,000 books in English), Khan Academy, Wikisource, maps of Europe |
 
@@ -75,7 +86,7 @@ Each edition contains everything in the smaller ones. Every drive bigger than *P
 3. In the unzipped folder, **double-click**:
    - **`make-arc.bat`** on Windows
    - **`make-arc.command`** on a Mac or Linux. *(If a Mac says it cannot open it: right-click the file, choose Open, then Open again.)*
-4. **Answer its questions:** which drive, and which edition. It suggests the largest edition that fits.
+4. **Answer its questions:** which drive, and which edition. It suggests the largest edition that fits. For Core and up it then asks whether to add **search by meaning** (about 3 GB more; press Enter to add it, or type `n` to leave it out).
 5. **Read its checks, then let it run.** It tells you in plain words if anything is wrong (drive format, space, internet) before it downloads anything.
 
 **It is safe to stop** at any time (close the window). Run it again and it carries on where it stopped. Running it again months later also adds anything new to the drive.
@@ -105,9 +116,11 @@ Each edition contains everything in the smaller ones. Every drive bigger than *P
 
 `make-arc` uses the computer's own Python 3.11 or newer if there is one. Otherwise it fetches a pinned, checked portable Python once (25-36 MB) into the user's cache folder (`%LOCALAPPDATA%\knowledge-arc` on Windows, `~/Library/Caches/knowledge-arc` on a Mac, `~/.cache/knowledge-arc` on Linux), never onto the drive. Delete that folder afterwards to remove it. The searchable guides need macOS 13 or newer, or a Linux from 2018 or later.
 
-- `python make-arc.py --drive E:\ --edition core --yes`: no questions asked
+- `python make-arc.py --drive E:\ --edition core --yes`: no questions asked (search by meaning included)
 - `--archive D:\arc-archive`: keep the downloads in a separate folder (to build several drives)
 - `--no-search`: skip the packages that make the guides searchable
+- `--no-helper`: leave out search by meaning
+- `--meaning-pack <file>`: use a meaning pack (the index of search by meaning) already on this computer instead of downloading it from this repository's releases
 - `--check`: check every source and download nothing (`make-arc.bat --check`, or `sh make-arc.command --check`)
 
 The step-by-step build behind it is described in [`scripts/README.md`](scripts/README.md).
@@ -115,6 +128,10 @@ The step-by-step build behind it is described in [`scripts/README.md`](scripts/R
 ### How a drive is laid out
 
 The top of a drive holds only the two `1 Open Knowledge Arc` launchers (Windows and Mac), `2 If nothing opens.html`, and a folder `arc/` with everything else: the website, the guides (PDF and HTML), the collections (ZIM files, read by the Kiwix engine that runs from the drive), the programs for each system, and a copy of this recipe. Design and decisions: [`docs/architecture.md`](docs/architecture.md).
+
+### How search by meaning works
+
+Two small open models (Qwen3-Embedding-0.6B and Qwen3-Reranker-0.6B, Apache-2.0) run in llama.cpp's `llama-server` (MIT) from the drive, on `127.0.0.1` only. The guides are cut into passages and turned into numbers once, on a machine with a graphics card; that index (the *meaning pack*) is published as a release of this repository, pinned by sha-256 in the catalog, and make-arc keeps only the parts for the guides on the drive it builds. A question finds its nearest passages, the re-ranker sorts the best 20, and anything below a measured score is hidden rather than shown as a weak match. Design, measurements and the question set it was tested on: [`docs/ai-helper.md`](docs/ai-helper.md).
 
 ### What is in this repository
 
@@ -128,7 +145,7 @@ This repository is the **recipe**, not the content. The books, collections and p
 | `launchers/` | Open the full library on Windows, Mac and Linux |
 | `frontdoor/` | Inputs for the website: emergency numbers, notes, learning paths |
 | `hosted/` | The few documents whose publishers' sites refuse downloads by script (sources and licences in `hosted/README.md`) |
-| `docs/` | Architecture, how sources are chosen, the content review |
+| `docs/` | Architecture, search by meaning (`ai-helper.md`), how sources are chosen, the content review |
 | `tests/` | The checks every change must pass (`python -m pytest -q`) |
 | `CONTRIBUTING.md` | The rules every change follows |
 
@@ -142,7 +159,8 @@ This repository is the **recipe**, not the content. The books, collections and p
 
 ### Still to do before a first release
 
-- A first real build of each edition, and tests on real drives, a Mac and Android phones.
+- A first real build of each edition (pocket done; core and full under way), and tests on real drives, a Mac and Android phones.
+- Search by meaning: tested on Windows; its Mac and Linux starters still to test on real machines.
 - The fingerprint (sha-256) of every downloaded document recorded in the catalog.
 - Planned additions: recordings and films, the audio for the language courses, and tools to run code offline.
 
