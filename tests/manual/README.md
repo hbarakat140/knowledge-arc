@@ -27,6 +27,7 @@ A full `assemble.py` scratch build works too.
 | `launcher-windows-count.ps1 -Bat <D>\1 Open...bat [-Wait 8] [-Keep]` | Starts the launcher the way a double-click does, lists the **new visible windows** at 1, 2, 4 and 8 seconds (pass: only `powershell|Knowledge Arc`), checks the library answers, closes the small window and checks the library stopped. Sets `ARC_NO_BROWSER=1`. |
 | `launcher-windows-cases.ps1 -Repo <repo> -D <D>` | A: double-clicking twice (one window, one server). B: a library left running without its window (replaced cleanly). C: a broken script (falls back to the plain black window, library still opens). D: an error inside the script (a Knowledge Arc message window, not silence). |
 | `launcher-windows-firefox.ps1 -D <D>` | With the drive's Firefox installer: first open (unpacks, about 20 s), "Open the library again" while Firefox is open (still one window), after Firefox is closed (opens again), closing the small window stops the library. |
+| `launcher-windows-meaning.ps1 -D <D> [-Browser] [-Hold 20]` | Search by meaning (A5, 10 Dec 2026): presses "Start search by meaning" in the small window, waits for both engines, checks the page, the switches, that the embedding engine refuses another site (403), closes the window and checks the library and both engines stopped. Needs the engine, both models and a placed `arc\software\ai\www` on `<D>`. |
 
 ## A whole test drive without downloading (25 Nov 2026)
 
@@ -41,3 +42,7 @@ All passed: one visible window (the small Knowledge Arc window) after the start;
 Re-run after the launcher cleanup (25 Nov 2026, afternoon): all pass; Firefox's first open now 14 s (unpacked while the library starts). The Firefox test presses "Open the library again" with a `BM_CLICK` message: UI Automation often shows the WinForms buttons as a plain Pane without the Invoke pattern.
 
 Not yet tested: sharing over Wi-Fi (`-Share`, raises the Windows firewall question), the Mac and Linux launchers, a real exFAT drive.
+
+## Results on 10 Dec 2026 (A5, search by meaning)
+
+On a scratch drive with a space in its path (the real kiwix-tools 3.8.1, llama.cpp b12977 win-cpu-x64, both models, the whole-page index of pocket's guides, the drive's Firefox ESR 153.7): the button shows only with the engine on the drive; both engines answer in about 2 s from an SSD; the embedding engine answers the page (allow-origin `http://127.0.0.1:8643`) and refuses another site (403); a re-rank of 2 passages 0.8 s; the page opens as a second tab in the drive's Firefox (read from its session file); closing the small window stops the library and both engines; port 8644 held by another program gives the plain message and starts nothing. Found: Firefox drops an address handed to it in its first seconds (lost at 1 s, and once at 3 s), so the launcher waits until the drive's Firefox has run 10 s.

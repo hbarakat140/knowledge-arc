@@ -933,6 +933,8 @@ class ArcCollectionTest(LibraryServerTest):
         self.assertEqual((book, path), (arczim.PART_PREFIX + "home-more", "guides/home/a_signed_2026.pdf"))
         self.assertEqual(self.part_bytes(book, path), (self.drive / A).read_bytes())
         self.assertTrue(zim.has_fulltext_index)
+        search = bytes(zim.get_entry_by_path("site/search.html").get_item().content).decode("utf-8")
+        self.assertNotIn("8643", search, "no search by meaning on this drive: no link to it")
         guide = bytes(zim.get_entry_by_path("guides/home/a_signed_2026.pdf.html").get_item().content).decode("utf-8")
         self.assertIn('href="a_signed_2026.pdf"', guide, "the guide page opens its PDF")
 
@@ -1645,7 +1647,8 @@ class LlamaUnpackTest(unittest.TestCase):
         entries = {"arc/software/ai/embedding-model_x.gguf": "1", "arc/software/ai/www/index.html": "2",
                    "arc/software/windows/llama-b1-bin-win-cpu-x64.zip": "3",
                    "arc/software/windows/llama/llama-server.exe": "4", "arc/software/mac/llama-arm64/libllama.dylib": "5",
-                   "arc/software/windows/kiwix/kiwix-serve.exe": "6"}
+                   "arc/software/windows/kiwix/kiwix-serve.exe": "6",
+                   "arc/start-search-by-meaning.sh": "7", "arc/Start search by meaning (Mac).command": "8"}
         self.assertEqual(assemble.pocket_entries(entries, {}), {"arc/software/windows/kiwix/kiwix-serve.exe": "6"})
 
 
@@ -1730,9 +1733,51 @@ class SearchByMeaningTest(Fixture):
         self.assertEqual(page.count("http:"), page.count("http://127.0.0.1:8642") + page.count("http://127.0.0.1:8644"))
         self.assertIn("http://127.0.0.1:8644", page)
         for rel in frontdoor.pages(self.drive):
-            self.assertNotIn("8644", (self.drive / rel).read_text(encoding="utf-8"), rel)
+            text = (self.drive / rel).read_text(encoding="utf-8")
+            self.assertNotIn("8644", text, rel)
+            self.assertNotIn("8643", text, f"{rel}: only the served search page links to the meaning page")
         www = [p.relative_to(self.drive).as_posix() for p in (self.drive / self.mi.WWW).rglob("*.html")]
         self.assertEqual(www, [f"{self.mi.WWW}/index.html"], "the exception is this one page")
+
+    def test_mac_and_linux_launchers_only_where_search_by_meaning_is_set_up(self):
+        code, out = self.assemble()
+        self.assertEqual(code, 0, out)
+        sums = self.checksums(self.drive)
+        for dest in assemble.MEANING_DEST.values():
+            self.assertTrue((self.drive / dest).is_file(), dest)
+            self.assertIn(dest, sums, "fingerprinted like the other launchers")
+            self.assertNotIn(b"\r\n", (self.drive / dest).read_bytes(), "shell scripts keep LF")
+        sh = (self.drive / "arc/start-search-by-meaning.sh").read_text(encoding="ascii")
+        for switch in ("--host 127.0.0.1", "--port \"$RERANK_PORT\" --cors-origins localhost",
+                       '--no-ui --port "$EMBED_PORT" --cors-origins "http://127.0.0.1:$RERANK_PORT"',
+                       "software/mac/llama-arm64/llama-server", "software/mac/llama-x64/llama-server",
+                       "software/linux/llama/llama-server"):
+            self.assertIn(switch, sh)
+        self.assertNotIn("--no-ui --host 127.0.0.1 --path", sh, "--no-ui would turn --path off")
+        self.assertFalse(any(rel in assemble.MEANING_DEST.values() for rel in assemble.pocket_entries(sums, {})),
+                         "a pocket copy never offers search by meaning")
+        # A pack that cannot be placed: the launchers go too.
+        self.write_pack("9" * 64)
+        self.stage({self.PACK: self.staging / self.PACK})
+        code, out = self.assemble()
+        self.assertEqual(code, 1, out)
+        for dest in assemble.MEANING_DEST.values():
+            self.assertFalse((self.drive / dest).exists(), dest)
+
+    @unittest.skipUnless(arczim.available()[0], "libzim and pypdf not installed (requirements-build.txt)")
+    def test_the_served_search_page_links_to_search_by_meaning(self):
+        """Rule 4: the served search page may link (a plain link, no call) to
+        the meaning page on 127.0.0.1:8643, only on a drive that has it."""
+        from libzim.reader import Archive
+        code, out = self.assemble()
+        self.assertEqual(code, 0, out)
+        page = bytes(Archive(str(self.drive / ARC_ZIM)).get_entry_by_path("site/search.html")
+                     .get_item().content).decode("utf-8")
+        self.assertIn(f'<a id="meaning-link" href="{frontdoor.MEANING}/">', page)
+        self.assertEqual(page.count("http:"), page.count("http://127.0.0.1:8643/"), "no other address")
+        self.assertIn("Start search by meaning", page)
+        # A pocket copy's pages never link to it: the kit's pages are built from the
+        # pocket rows, and the pack is a core row (test_catalog: helper rows are core).
 
     def test_a_pack_made_with_another_model_is_refused_and_nothing_placed(self):
         code, out = self.assemble()

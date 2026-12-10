@@ -36,6 +36,13 @@ PART 1: WITHOUT INTERNET
      subject, the guides, the big collections (encyclopedias, repairs,
      books, courses, maps) and one search.
      Linux: in a terminal, run  sh arc/open-knowledge-arc.sh
+   - Search by meaning (the core, standard and full editions; a computer
+     with 8 GB of memory or more): it also finds pages that say it in
+     other words, in about 20 seconds. Windows: click "Start search by
+     meaning" in the small window. Mac: open the folder arc and
+     double-click "Start search by meaning (Mac)". Linux: in a terminal,
+     run  sh arc/start-search-by-meaning.sh . It opens in the web browser
+     after a short warm-up. It shows passages to read, not answers.
    - If nothing opens: double-click "2 If nothing opens". It opens in the
      web browser with no program at all, lists everything by subject, and
      the guides open right there. It also says what else to try.

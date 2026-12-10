@@ -9,7 +9,8 @@ rem closes by itself.
 rem
 rem If PowerShell cannot run that script (missing, or blocked by a policy on
 rem this computer), the plain way below runs instead: the library starts in
-rem this window, which must then stay open while you read.
+rem this window, which must then stay open while you read. The plain way
+rem has no search by meaning (core and up): that needs the small window.
 setlocal EnableDelayedExpansion
 set "PORT=8642"
 set "URL=http://127.0.0.1:%PORT%/"

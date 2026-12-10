@@ -263,6 +263,7 @@ def file_list(row, folder=None):
 
 
 HELPER = f"{ARC}/software/ai/"   # the AI helper's models and meaning pack (D23)
+MEANING_PACK = f"{HELPER}meaning-pack_"   # the meaning pack's file on a drive
 
 
 def is_helper(row):

@@ -466,8 +466,9 @@ PAGE_SCRIPT = r"""
     });
   })
   .catch(function (err) {
-    say("Search by meaning is not running, or could not read its index. Start it from the small Knowledge Arc window " +
-        "(\"Start search by meaning\"), or search by words instead (below). (" + err.message + ")");
+    say("Search by meaning is not running, or could not read its index. Start it again: \"Start search by meaning\" " +
+        "in the small Knowledge Arc window (on a Mac, \"Start search by meaning (Mac)\" in the arc folder), " +
+        "or search by words instead (below). (" + err.message + ")");
   });
 
   function show(ps, situations) {

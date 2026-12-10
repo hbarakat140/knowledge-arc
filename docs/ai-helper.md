@@ -105,20 +105,23 @@ The first design (7 Dec 2026) also carried the answer model (`answer-model_qwen3
 
 ### Starting it (the reader, offline, on demand)
 
-1. Double-click `1 Open Knowledge Arc`, as today. The library opens; nothing changes.
-2. The small Knowledge Arc window gets a third button, **"Start search by meaning"** in v1 (no "AI helper" until it answers). The arc's search page says how to start it when it isn't running.
-3. The launcher checks the computer: at least 8 GB of memory and a processor the engine can use. If not: "This computer is too small for search by meaning. Everything else works: use Search."
-4. It starts two hidden engines, listening on this computer only (v1, as run in A2):
-   - `llama-server -m <re-ranking model> --reranking --path arc/software/ai/www --host 127.0.0.1 --port 8643 --cors-origins localhost`, **without** `--no-ui`: that switch also turns `--path` off (measured in A2); with `--path` the engine's chat page is not served at any address tried, the folder takes its place.
-   - `llama-server -m <embedding model> --embedding --no-ui --host 127.0.0.1 --port 8644 --cors-origins http://127.0.0.1:8643`: it serves no pages, and without the switch it would serve the chat page.
+Built in A5 (10 Dec 2026): `launchers/open-knowledge-arc.ps1` (Windows), `launchers/start-search-by-meaning.sh` and `.command` (Mac and Linux).
 
-   `--cors-origins` locks each engine to the helper's own page (section 7, "Other websites").
+1. Double-click `1 Open Knowledge Arc`, as today. The library opens; nothing changes.
+2. **Windows:** the small Knowledge Arc window has a third button, **"Start search by meaning"** (v1; no "AI helper" until it answers), only on a drive that carries the engine, both models and the placed page, and only once the library answers. **Mac and Linux:** `arc/Start search by meaning (Mac).command`, or `sh arc/start-search-by-meaning.sh`, in its own Terminal window; assemble adds both only when the page is placed (never on pocket, never in a pocket copy). The served search page links to the meaning page under its results ("Not what you were looking for? Search the guides by meaning"), with the question, and says how to start it: kiwix-serve's pages may not call another port, so it cannot tell whether it runs.
+3. The launcher checks the memory: at least 7.5 billion bytes (every "8 GB" computer passes; Windows reads the larger of installed and usable memory). If not: "This computer is too small for search by meaning: it has N GB of memory, and it needs 8 GB. Everything else works: use Search." The Windows engine picks its own processor variant (SSE4.2 up), so there is no processor check. It also stops engines from this drive left running without their window, and says so plainly if another program holds 8643 or 8644.
+4. It starts two hidden engines, listening on this computer only (also when the library is shared over Wi-Fi), at most 4 threads, `-ngl 0` (the processor only: the gate was measured on processor scores; the Mac builds would otherwise use the graphics chip):
+   - `llama-server -m <re-ranking model> --reranking -c 8192 -b 8192 -ub 8192 -np 1 -t 4 --cache-ram 0 -ngl 0 --host 127.0.0.1 --path arc/software/ai/www --port 8643 --cors-origins localhost`, **without** `--no-ui`: that switch also turns `--path` off (measured in A2); with `--path` the engine's chat page is not served at any address tried, the folder takes its place.
+   - `llama-server -m <embedding model> --embedding -c 2048 -np 1 -t 4 --cache-ram 0 -ngl 0 --host 127.0.0.1 --no-ui --port 8644 --cors-origins http://127.0.0.1:8643`: it serves no pages, and without the switch it would serve the chat page.
+
+   `--cors-origins` locks each engine to the helper's own page (section 7, "Other websites"), so the page must be opened as exactly `http://127.0.0.1:8643/`, never `localhost`.
 
    The engine's own chat page must stay off: it would let people chat with a model without the arc's sources. The first design ran the answer model on `:8643` (`-c 8192`); it is held back.
-5. The helper's page shows "Warming up..." until both answer `/health`: about 10 s from a USB 3 drive, a minute or more from a slow stick (load times from a stick still to measure, section 12).
-6. Closing the small window stops the library and both engines.
+5. **"Warming up..." is said by the launcher, not the page** (the page is served by the engine it waits for): the button reads "Warming up search by meaning..." until both engines answer `/health` with 200 (503 while loading), after a minute "Still warming up: a slow drive can take a few minutes...". Then the page opens in the same browser: on Windows a new tab in the drive's Firefox (called again with the same profile and without `-no-remote`, Firefox hands the address to the running one; checked with Firefox ESR 153.7), else the computer's browser; on a Mac or Linux the computer's browser. The button then reads "Open search by meaning". About 10 s from a USB 3 drive, a minute or more from a slow stick (load times from a stick still to measure, section 12). An engine that stops by itself: a plain message with its log (`%TEMP%\knowledge-arc-reranker.log`, `knowledge-arc-embedding.log`), and the button starts it afresh.
+6. Closing the small window stops the library and both engines (on a Mac or Linux, closing the search-by-meaning window stops the engines).
 
-- **Mac and Linux:** `open-knowledge-arc.sh` starts the two engines as more background processes and adds them to its `trap`; `Start search by meaning (Mac).command` sits in `arc/` (v1).
+- **The plain way** (the black window `1 Open Knowledge Arc (Windows).bat` falls back to when PowerShell cannot run the script) has no search by meaning.
+- **The Mac and Linux engines** find their libraries beside themselves (`@loader_path`, `$ORIGIN`, read from the b12977 archives): no library path to set.
 - **Two processes, not llama.cpp's router mode** (one server loading several models): simpler, and router mode still has open bugs.
 - **Mac:** a program copied from a drive can be blocked by Gatekeeper. kiwix-serve has the same untested risk; both go into the Mac hardware test.
 - **Not on Wi-Fi** in v1: the engines listen on `127.0.0.1` only.
@@ -270,7 +273,7 @@ A setup (answer model, number and length of passages, instructions) goes on a dr
 | A2 | A trial run, outside the recipe, on the Windows test drive: llama-server from exFAT; calls from a served page in Chrome and the drive's Firefox; speed, memory and load time of the candidate models; a retrieval trial on 20 questions; embedding speed. **Go or no-go, with numbers.** | started 7 Dec 2026, see below |
 | A3 | The meaning index in make-arc; the search-by-meaning page with the re-ranker and its label (v1) | 2 sessions |
 | A4 | The Ask, Explain and Discussion pages; the checks; the labels. **Held back** (owner, 9 Dec 2026) until a setup passes section 8 on fresh questions | 2-3 sessions |
-| A5 | The launchers: start button, computer check, warming up | 1-2 sessions |
+| A5 | The launchers: start button, computer check, warming up | done 10 Dec 2026 (Windows tested on a scratch drive; Mac and Linux untested; section 4) |
 | A6 | Catalog rows, download, editions, docs, the rule 4 exception, tests, licences | 1-2 sessions; **started 9 Dec 2026** (rows, download, unpack, place with the model check, --no-helper, --meaning-pack; section 4) |
 | A7 | The question set against a real core drive, every first-aid answer read by a person, then the owner tries it | 1 session |
 

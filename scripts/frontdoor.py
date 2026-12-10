@@ -48,6 +48,10 @@ HTML_NAME = "2 If nothing opens.html"     # at the drive root: the pages with no
 TXT_NAME = f"{cl.ARC}/START-HERE.txt"      # plain-text twin, inside arc/
 SITE = f"{cl.ARC}/site"                    # every other page
 LIBRARY = "http://127.0.0.1:8642"          # the full library, once it runs
+# Search by meaning (core and up): its page, served by its own engine once
+# started from the small window (docs/ai-helper.md section 4). Only the
+# served search page links to it, on a drive that has it (rule 4).
+MEANING = "http://127.0.0.1:8643"
 
 JOB_ORDER = ["primary", "depth", "cross-check", "gap-filler", "copy"]
 SHELF_ORDER = [s for s in cl.SHELVES if s != "software"]
@@ -234,6 +238,8 @@ class Site:
         # Items people can open: not software, and present on the drive.
         self.items = [r for r in placed if r.get("shelf") != "software" and self.present(r)]
         self.software = [r for r in placed if r.get("shelf") == "software" and self.exists(r["folder"])]
+        # Search by meaning is on this drive: its pack is (placed after the pages are built).
+        self.meaning = any(r["folder"].startswith(cl.MEANING_PACK) and self.exists(r["folder"]) for r in placed)
         self.linked = set()   # drive paths the pages link to
         self.pages = {}       # drive path -> html
 
@@ -824,7 +830,14 @@ class Site:
             cls = ' class="community"' if key == "com" else ""
             o.append(f'<section id="sec-{key}" data-g="{key}"{cls} hidden><h2>{esc(title)}</h2>\n{intro}'
                      '<div class="groups"></div></section>\n')
-        o.append('</div>\n<p id="offline" class="panel" hidden>Searching inside the encyclopedias and the other '
+        o.append('</div>\n')
+        if self.meaning:
+            o.append('<p id="meaning" class="small" hidden>Not what you were looking for? '
+                     f'<a id="meaning-link" href="{MEANING}/">Search the guides by meaning</a>: it also finds '
+                     'pages that say it in other words, and takes about 20 seconds. On a computer, start it '
+                     'first: <b>Start search by meaning</b> in the small Knowledge Arc window (on a Mac, '
+                     '<b>Start search by meaning (Mac)</b> in the arc folder).</p>\n')
+        o.append('<p id="offline" class="panel" hidden>Searching inside the encyclopedias and the other '
                  'collections needs the library open on a computer: double-click <b>1 Open Knowledge Arc</b> at '
                  'the top of the drive. In the Kiwix app, open a collection and use its own search.</p>\n'
                  f'<noscript><p>Search needs JavaScript, which this browser has turned off. Use the '
@@ -1476,6 +1489,8 @@ SERVED_SEARCH_SCRIPT = r"""
   // matching of names and descriptions below needs letters a-z or digits.
   if (!q.replace(/\s+/g, "")) { return; }
   function say(text) { status.textContent = text; }
+  var meaning = byId("meaning-link");   // search by meaning, on a drive that has it
+  if (meaning) { meaning.href = meaning.href.split("?")[0] + "?q=" + encodeURIComponent(q); byId("meaning").hidden = false; }
 
   // 1. Names and descriptions on this drive: at once, and all the Kiwix app
   //    or reader can do (they have no /search for a page to ask).

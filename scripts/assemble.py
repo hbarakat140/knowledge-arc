@@ -78,7 +78,13 @@ LLAMA_UNPACK = {
     "macos-x64": f"{cl.ARC}/software/mac/llama-x64",
     "ubuntu-x64": f"{cl.ARC}/software/linux/llama",
 }
-MEANING_PACK = f"{cl.HELPER}meaning-pack_"   # the meaning pack's file on a drive
+MEANING_PACK = cl.MEANING_PACK
+# Search by meaning's launchers for Mac and Linux, only on a drive where it
+# is set up (Windows: a button in the small window, open-knowledge-arc.ps1).
+MEANING_DEST = {
+    "start-search-by-meaning.sh": f"{cl.ARC}/start-search-by-meaning.sh",
+    "start-search-by-meaning.command": f"{cl.ARC}/Start search by meaning (Mac).command",
+}
 # Folders that hold only catalog items' files (fingerprinted with the hash
 # taken at download time; anything else in them is a stray file), on the drive
 # and in the pocket kit.
@@ -563,8 +569,9 @@ def write_checksums(drive, content_hashes, stray_top=()):
 def is_helper_file(rel):
     """A file of search by meaning (core and up), never in a pocket copy: its
     models, pack and page (arc/software/ai/), the llama.cpp archives and the
-    folders they unpack into."""
-    if rel.startswith(cl.HELPER) or any(rel.startswith(d + "/") for d in LLAMA_UNPACK.values()):
+    folders they unpack into, and its launchers for Mac and Linux."""
+    if rel.startswith(cl.HELPER) or any(rel.startswith(d + "/") for d in LLAMA_UNPACK.values()) \
+            or rel in MEANING_DEST.values():
         return True
     return rel.startswith(f"{cl.ARC}/software/") and rel.rsplit("/", 1)[-1].startswith("llama-") \
         and unpack_target(rel) is not None
@@ -575,10 +582,18 @@ def place_helper(drive, placed, row_files, content_hashes, args):
     the meaning pack on the drive, for the guides the drive holds. Refused,
     with nothing left in www, when the pack was made with another embedding
     model than the drive's, or none is on the drive, or the pack cannot be
-    read. Returns a list of problems."""
+    read. Its launchers for Mac and Linux (MEANING_DEST) are added when it
+    is set up, and removed when not, so no drive offers a search that is not
+    there. Returns a list of problems."""
     import meaning_index as mi
+
+    def no_launchers():
+        for dest in MEANING_DEST.values():
+            (drive / dest).unlink(missing_ok=True)
+
     pack = next((r for r in placed if r["folder"].startswith(MEANING_PACK)), None)
     if not pack:
+        no_launchers()
         return []
     model = next((r for r in placed if r["folder"].startswith(mi.EMBEDDING_MODEL)), None)
     expected = row_files[model["id"]][0][1] if model else ""
@@ -589,10 +604,12 @@ def place_helper(drive, placed, row_files, content_hashes, args):
         mi.place(types.SimpleNamespace(pack=drive / pack["folder"], drive=drive, catalog=args.catalog,
                                        frontdoor=args.frontdoor),
                  sums=content_hashes, expected_model_sha=expected)
-        return []
     except Exception as e:   # the rest of the drive is still good
         shutil.rmtree(www, ignore_errors=True)
+        no_launchers()
         return [(pack["id"], f"search by meaning was not set up: {e}")]
+    print(f"Search by meaning: {', '.join(copy_launchers(drive, MEANING_DEST))}")
+    return []
 
 
 def pocket_entries(entries, pocket_files, kit_parts=()):

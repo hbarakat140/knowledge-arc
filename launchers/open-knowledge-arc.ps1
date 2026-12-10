@@ -15,15 +15,22 @@
 #    computer's own browser.
 # 4. Closing the small window stops the library. Nothing is left on the computer.
 #
-# Room for a second program later (the AI helper, docs/architecture.md
-# section 13): start it next to the library in Start-Library and stop it in
-# Stop-Library.
+# Search by meaning (core and up, docs/ai-helper.md section 4): on a drive
+# that carries it, a third button "Start search by meaning" checks the
+# computer (8 GB of memory), starts two hidden llama-server engines from
+# arc\software\windows\llama (the re-ranker, which also serves the page in
+# arc\software\ai\www, on 127.0.0.1:8643; the embedding engine on
+# 127.0.0.1:8644), says "Warming up..." until both answer /health, then opens
+# http://127.0.0.1:8643/ in the same browser. Closing the window stops them too.
+# They listen on this computer only, even when the library is shared.
 #
 # Keep this file plain ASCII: Windows PowerShell 5.1 reads a file without a
 # byte-order mark in the computer's own code page.
 #
 # The plain way in "1 Open Knowledge Arc (Windows).bat" (used when PowerShell
 # cannot run this script) does the same steps: keep the two in step.
+#
+# The plain way has no search by meaning: it needs this small window.
 #
 # Test hook (never needed by a reader): ARC_NO_BROWSER=1 opens no browser and
 # writes what it would open to the log.
@@ -104,6 +111,17 @@ $script:FirefoxLooked = $false
 $script:Unpacking = $null
 $script:Zims = @()               # the collections given to the library
 
+# Search by meaning: two engines, each on its own port, this computer only.
+$RerankPort = 8643               # the re-ranker; it also serves the page and its index
+$EmbedPort = 8644                # turns the question into numbers
+$MeaningUrl = "http://127.0.0.1:$RerankPort/"   # exactly this: the embedding engine answers only this page
+$Llama = Join-Path $Root 'arc\software\windows\llama\llama-server.exe'
+$AiDir = Join-Path $Root 'arc\software\ai'
+$RerankLog = Join-Path $env:TEMP 'knowledge-arc-reranker.log'
+$EmbedLog = Join-Path $env:TEMP 'knowledge-arc-embedding.log'
+$script:Engines = @()
+$script:MeaningReady = $false
+
 # ---- one library at a time ----------------------------------------------
 
 if (-not $created) {
@@ -115,11 +133,12 @@ if (-not $created) {
     exit 0
 }
 
-function Test-Listening {
-    # Something listens on the library's port. Instant: no connection is made
-    # (a connection to a closed port takes about a second to fail on Windows).
+function Test-Listening($on = $Port) {
+    # Something listens on this port (the library's, unless given). Instant:
+    # no connection is made (a connection to a closed port takes about a
+    # second to fail on Windows).
     $ln = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
-    return [bool]($ln | Where-Object { $_.Port -eq $Port } | Select-Object -First 1)
+    return [bool]($ln | Where-Object { $_.Port -eq $on } | Select-Object -First 1)
 }
 
 function Get-Feed($query, $ms) {
@@ -218,25 +237,29 @@ function Remove-OldProfiles {
     }
 }
 
-function Test-FirefoxOpen {
-    # Is the Firefox this window started still running? Then bring it to the front.
-    $p = Get-ArcFirefox
-    if ($p) {
-        try { [Microsoft.VisualBasic.Interaction]::AppActivate([int]$p.ProcessId) } catch {}
-        return $true
-    }
-    return $false
-}
-
-function Open-Browser {
+function Open-Browser($url = $Local) {
     if ($env:ARC_NO_BROWSER -eq '1') {
         $ff = Find-Firefox
-        Write-Log ("TEST: would open " + $(if ($ff) { "$ff" } else { 'the computer''s browser' }) + " at $Local")
+        Write-Log ("TEST: would open " + $(if ($ff) { "$ff" } else { 'the computer''s browser' }) + " at $url")
         return
     }
     if (-not $script:FirefoxLooked) { $script:Firefox = Find-Firefox; $script:FirefoxLooked = $true }
     if ($script:Firefox) {
-        if (Test-FirefoxOpen) { return }   # already open: brought to the front
+        $p = Get-ArcFirefox
+        if ($p) {
+            # Already open. The library: bring it to the front. Another page
+            # (search by meaning): a new tab in it; called again with the same
+            # profile and without -no-remote, Firefox hands the address to the
+            # running one (checked with Firefox ESR 153.7, 10 Dec 2026).
+            if ($url -eq $Local) {
+                try { [Microsoft.VisualBasic.Interaction]::AppActivate([int]$p.ProcessId) } catch {}
+                return
+            }
+            try {
+                Start-Process -FilePath $script:Firefox -ArgumentList @('-profile', ('"' + $script:FfProfile + '"'), $url)
+                return
+            } catch { Write-Log "The drive's Firefox did not take $url : $_" }
+        }
         if (-not $script:FfProfile) {
             # One fresh profile for this session: nothing is written to the drive.
             $script:FfProfile = Join-Path $env:TEMP ('knowledge-arc-firefox-' + [guid]::NewGuid().ToString('N').Substring(0, 12))
@@ -245,11 +268,11 @@ function Open-Browser {
             if (Test-Path -LiteralPath $userjs) { Copy-Item -LiteralPath $userjs -Destination (Join-Path $script:FfProfile 'user.js') }
         }
         try {
-            Start-Process -FilePath $script:Firefox -ArgumentList @('-no-remote', '-profile', ('"' + $script:FfProfile + '"'), $Local)
+            Start-Process -FilePath $script:Firefox -ArgumentList @('-no-remote', '-profile', ('"' + $script:FfProfile + '"'), $url)
             return
         } catch { Write-Log "The drive's Firefox did not start: $_" }
     }
-    Start-Process $Local   # the computer's own browser
+    Start-Process $url   # the computer's own browser
 }
 
 # ---- the library ----------------------------------------------------------
@@ -272,6 +295,14 @@ function Stop-Leftover {
     # was killed): stop it, so this one starts clean.
     Get-Process -Name 'kiwix-serve' -ErrorAction SilentlyContinue |
         Where-Object { $_.Path -and ($_.Path -ieq $Kiwix) } |
+        ForEach-Object { try { $_.Kill(); $_.WaitForExit(5000) | Out-Null } catch {} }
+    Stop-LeftoverEngines
+}
+
+function Stop-LeftoverEngines {
+    # The same for the engines of search by meaning (about 3 GB of memory).
+    Get-Process -Name 'llama-server' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Path -and ($_.Path -ieq $Llama) } |
         ForEach-Object { try { $_.Kill(); $_.WaitForExit(5000) | Out-Null } catch {} }
 }
 
@@ -331,6 +362,98 @@ function Stop-Library {
     }
 }
 
+# ---- search by meaning ----------------------------------------------------
+
+function Get-Helper {
+    # The engine and both models, and the page placed for this drive's guides:
+    # @{ Rerank; Embed } (full paths of the models), or $null when this drive
+    # has no search by meaning (a pocket drive, or one built without it).
+    if (-not (Test-Path -LiteralPath $Llama)) { return $null }
+    if (-not (Test-Path -LiteralPath (Join-Path $AiDir 'www\index.html'))) { return $null }
+    $r = Get-ChildItem -LiteralPath $AiDir -Filter 'reranking-model_*.gguf' -ErrorAction SilentlyContinue | Select-Object -First 1
+    $e = Get-ChildItem -LiteralPath $AiDir -Filter 'embedding-model_*.gguf' -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $r -or -not $e) { return $null }
+    return @{ Rerank = $r.FullName; Embed = $e.FullName }
+}
+
+function Get-MemoryBytes {
+    # The memory this computer has: the larger of what is installed and what
+    # Windows can use (an "8 GB" computer shows Windows a little less, some
+    # kept for graphics). 0 when Windows will not say.
+    $n = 0
+    try { $n = [double](Get-CimInstance Win32_PhysicalMemory -ErrorAction Stop | Measure-Object Capacity -Sum).Sum } catch {}
+    try { $n = [Math]::Max($n, [double](Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).TotalPhysicalMemory) } catch {}
+    return $n
+}
+
+function Test-Health($on) {
+    # The engine on this port has loaded its model: /health answers 200 (503
+    # while it is still loading).
+    if (-not (Test-Listening $on)) { return $false }
+    try {
+        $req = [System.Net.HttpWebRequest]::Create("http://127.0.0.1:$on/health")
+        $req.Timeout = 700
+        $req.ReadWriteTimeout = 700
+        $req.Proxy = $null
+        $resp = $req.GetResponse()
+        try { return ([int]$resp.StatusCode -eq 200) } finally { $resp.Close() }
+    } catch { return $false }
+}
+
+function Start-Meaning {
+    # Start both engines, hidden. Returns $null, or why they cannot start.
+    $h = Get-Helper
+    if (-not $h) { return 'Search by meaning is not on this drive. Everything else works: use Search.' }
+    $mem = Get-MemoryBytes
+    # 7.5 billion bytes: every "8 GB" computer passes (8 GB is 8.6 billion).
+    if ($mem -gt 0 -and $mem -lt 7.5e9) {
+        return ('This computer is too small for search by meaning: it has ' + [Math]::Round($mem / 1GB, 1) +
+            ' GB of memory, and it needs 8 GB. Everything else works: use Search.')
+    }
+    Stop-LeftoverEngines
+    foreach ($p in @($RerankPort, $EmbedPort)) {
+        if (Test-Listening $p) {
+            return "Another program on this computer is already using an address search by meaning needs (127.0.0.1:$p). Close it, or restart the computer, and try again. Everything else works: use Search."
+        }
+    }
+    # Four threads at most (measured: about 18 s for a question); fewer on a
+    # smaller processor. -ngl 0: the processor only, as the gate was measured.
+    $threads = [Math]::Max(1, [Math]::Min(4, [Environment]::ProcessorCount))
+    $both = @('-np', '1', '-t', "$threads", '--cache-ram', '0', '-ngl', '0', '--host', '127.0.0.1')
+    # The re-ranker serves the page (--path). Not --no-ui: it turns --path off.
+    $rargs = @('-m', ('"' + $h.Rerank + '"'), '--reranking', '-c', '8192', '-b', '8192', '-ub', '8192') + $both +
+        @('--path', ('"' + (Join-Path $AiDir 'www') + '"'), '--port', "$RerankPort", '--cors-origins', 'localhost')
+    # The embedding engine answers only the page (--cors-origins) and serves no page of its own (--no-ui).
+    $eargs = @('-m', ('"' + $h.Embed + '"'), '--embedding', '-c', '2048') + $both +
+        @('--no-ui', '--port', "$EmbedPort", '--cors-origins', $MeaningUrl.TrimEnd('/'))
+    Write-Log "Starting search by meaning ($threads threads, memory $mem bytes)"
+    try {
+        $script:Engines = @(
+            (Start-Process -FilePath $Llama -ArgumentList $rargs -WorkingDirectory $Root -WindowStyle Hidden -PassThru `
+                -RedirectStandardOutput $RerankLog -RedirectStandardError ($RerankLog + '.err')),
+            (Start-Process -FilePath $Llama -ArgumentList $eargs -WorkingDirectory $Root -WindowStyle Hidden -PassThru `
+                -RedirectStandardOutput $EmbedLog -RedirectStandardError ($EmbedLog + '.err')))
+    } catch {
+        Stop-Meaning
+        return "Windows did not let search by meaning start ($_). Everything else works: use Search."
+    }
+    return $null
+}
+
+function Test-EnginesRunning {
+    return ($script:Engines.Count -eq 2) -and -not ($script:Engines | Where-Object { $_.HasExited })
+}
+
+function Stop-Meaning {
+    foreach ($e in $script:Engines) {
+        if ($e -and -not $e.HasExited) {
+            try { $e.Kill(); $e.WaitForExit(5000) | Out-Null } catch {}
+        }
+    }
+    $script:Engines = @()
+    $script:MeaningReady = $false
+}
+
 function Get-ShareAddresses {
     [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces() |
         Where-Object { $_.OperationalStatus -eq 'Up' -and $_.NetworkInterfaceType -ne 'Loopback' } |
@@ -360,6 +483,65 @@ $close.Size = New-Object System.Drawing.Size(200, 36)
 $close.Text = 'Close the library'
 $close.Add_Click({ $form.Close() })
 $form.Controls.Add($close)
+
+# Search by meaning: a third button, only on a drive that carries it.
+$script:HasMeaning = [bool](Get-Helper)
+$meaning = New-Object System.Windows.Forms.Button
+$meaning.Location = New-Object System.Drawing.Point(20, 224)
+$meaning.Size = New-Object System.Drawing.Size(420, 36)
+$meaning.Text = 'Start search by meaning'
+$meaning.Enabled = $false
+if ($script:HasMeaning) {
+    $form.ClientSize = New-Object System.Drawing.Size($form.ClientSize.Width, ($form.ClientSize.Height + 46))
+    $form.Controls.Add($meaning)
+}
+
+$mtimer = New-Object System.Windows.Forms.Timer
+$mtimer.Interval = 500
+$script:MeaningStarted = $null
+$script:MeaningSlowSaid = $false
+$mtimer.Add_Tick({
+    # Until both engines answer; then the page opens and the timer stops.
+    if (-not (Test-EnginesRunning)) {
+        $mtimer.Stop()
+        Stop-Meaning
+        $meaning.Text = 'Start search by meaning'
+        $meaning.Enabled = $true
+        Show-Problem "Search by meaning did not start. Everything else works: use Search.`r`n`r`nDetails for a helper: $RerankLog and $EmbedLog (and their .err files)"
+        return
+    }
+    if ((Test-Health $RerankPort) -and (Test-Health $EmbedPort)) {
+        # The drive's Firefox ignores an address handed to it in its first
+        # seconds (measured: lost at 1 s and once at 3 s, 10 Dec 2026): give
+        # it 10 s from its start before the page goes to it as a new tab.
+        $ff = Get-ArcFirefox
+        if ($ff -and $ff.CreationDate -and ((Get-Date) - $ff.CreationDate).TotalSeconds -lt 10) { return }
+        $mtimer.Stop()
+        $script:MeaningReady = $true
+        Write-Log ('Search by meaning answers, after ' + [int]((Get-Date) - $script:MeaningStarted).TotalSeconds + ' s.')
+        $meaning.Text = 'Open search by meaning'
+        $meaning.Enabled = $true
+        $form.Refresh()
+        Open-Browser $MeaningUrl
+        return
+    }
+    if (-not $script:MeaningSlowSaid -and ((Get-Date) - $script:MeaningStarted).TotalSeconds -ge 60) {
+        $script:MeaningSlowSaid = $true
+        $meaning.Text = 'Still warming up: a slow drive can take a few minutes...'
+    }
+})
+
+$meaning.Add_Click({
+    if ($script:MeaningReady -and (Test-EnginesRunning)) { Open-Browser $MeaningUrl; return }
+    Stop-Meaning   # stopped by itself since: start afresh
+    $why = Start-Meaning
+    if ($why) { Show-Problem $why; return }
+    $meaning.Enabled = $false
+    $meaning.Text = 'Warming up search by meaning...'
+    $script:MeaningStarted = Get-Date
+    $script:MeaningSlowSaid = $false
+    $mtimer.Start()
+})
 
 $script:Started = $null
 $script:SlowSaid = $false
@@ -408,11 +590,13 @@ $timer.Add_Tick({
             $body.Height += $grow
             $again.Top += $grow
             $close.Top += $grow
+            $meaning.Top += $grow
         } else {
             Write-Log "All $started collections opened."
         }
         $body.Text = $text
         $again.Enabled = $true
+        $meaning.Enabled = $true
         $form.Refresh()   # the first time, the drive's Firefox may still be unpacking
         Open-Browser
         return
@@ -437,15 +621,17 @@ $form.Add_Shown({
     $timer.Start()
     Remove-OldProfiles
 })
-$form.Add_FormClosed({ $timer.Stop(); Remove-FirefoxProfile; Write-Log 'Closed.' })
+$form.Add_FormClosed({ $timer.Stop(); $mtimer.Stop(); Remove-FirefoxProfile; Write-Log 'Closed.' })
 
 try {
-    Remove-Item -LiteralPath $Log, $ServerLog, ($ServerLog + '.err') -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $Log, $ServerLog, ($ServerLog + '.err'), $RerankLog, ($RerankLog + '.err'),
+        $EmbedLog, ($EmbedLog + '.err') -ErrorAction SilentlyContinue
     Write-Log "Knowledge Arc on $Root"
     [void]$form.ShowDialog()
 } catch {
     Show-Problem "Something went wrong while opening the library: $_`r`n`r`n$Fallback"
 } finally {
+    Stop-Meaning
     Stop-Library
     $mutex.ReleaseMutex()
 }
