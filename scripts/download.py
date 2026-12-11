@@ -388,25 +388,34 @@ def do_zim(row, dest, state, dry_run):
     if len(urls) > 1 and meta["size"] - have > PROBE_ABOVE:
         urls, speeds = fastest_first(urls)
         print(f"    fastest mirror: {urls[0].split('/')[2]} ({human(speeds[urls[0]])}/s)", flush=True)
+    sha = None
     for url in urls:
+        host = url.split("/")[2]
         start = part.stat().st_size if part.exists() else 0
         if start > meta["size"]:
             part.unlink()
             start = 0
-        if start == meta["size"]:
+        if start < meta["size"]:
+            print(f"    from {host}" + (f", resuming at {human(start)}" if start else ""), flush=True)
+            try:
+                stream_to(url, part, start, meta["size"], target.name)
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+                errors.append(f"{host}: {e}")
+                continue
+        if not part.exists() or part.stat().st_size != meta["size"]:
+            continue
+        sha = sha256_file(part)
+        if sha == meta["sha256"]:
             break
-        print(f"    from {url.split('/')[2]}" + (f", resuming at {human(start)}" if start else ""), flush=True)
-        try:
-            if stream_to(url, part, start, meta["size"], target.name) == meta["size"]:
-                break
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
-            errors.append(f"{url.split('/')[2]}: {e}")
-    if not part.exists() or part.stat().st_size != meta["size"]:
-        raise Failed("all mirrors failed: " + "; ".join(errors[-3:]))
-    sha = sha256_file(part)
-    if sha != meta["sha256"]:
+        # A mirror can hold a broken or stale copy (seen 10-11 Dec 2026): start
+        # again from the next one rather than give up.
         part.unlink()
-        raise Failed("sha-256 does not match the meta4; partial file deleted, run again")
+        sha = None
+        errors.append(f"{host}: its copy does not match the meta4's sha-256")
+        print(f"    {host} sent a copy that does not match the meta4's sha-256: trying the next mirror",
+              flush=True)
+    if sha is None:
+        raise Failed("all mirrors failed: " + "; ".join(errors[-3:]))
     os.replace(part, target)
     state.put(dest, target, sha, source)
     return "downloaded", meta["size"], sha, True

@@ -21,12 +21,13 @@ import download  # noqa: E402
 
 PAYLOAD = os.urandom(300 * 1024)
 NAME = "test_en_all_2026-01.zim"
+BAD = PAYLOAD[:-1000] + b"X" * 1000   # a mirror's broken copy: right size, wrong bytes
 
 
 class Mirror:
     """A tiny HTTP server that serves PAYLOAD with Range support.
-    mode: 'fast', 'slow' (sleeps between blocks) or 'drop' (closes the
-    connection after 100 KB)."""
+    mode: 'fast', 'slow' (sleeps between blocks), 'drop' (closes the
+    connection after 100 KB) or 'bad' (serves BAD, a broken copy)."""
 
     def __init__(self, mode):
         self.mode, self.ranges = mode, []
@@ -50,7 +51,7 @@ class Mirror:
                     a, _, b = rng.split("=", 1)[1].partition("-")
                     start, end = int(a), int(b) if b else end
                 outer.ranges.append(start)
-                chunk = PAYLOAD[start:end + 1]
+                chunk = (BAD if outer.mode == "bad" else PAYLOAD)[start:end + 1]
                 self.send_response(206 if rng else 200)
                 self.send_header("Content-Length", str(len(chunk)))
                 if rng:
@@ -146,6 +147,21 @@ class DownloadTest(unittest.TestCase):
             self.fetch(["fast"])
         self.assertFalse(part.exists())
         self.assertFalse(self.target().exists())
+
+    def test_a_mirror_with_a_broken_copy_is_passed_over(self):
+        """Seen 10-11 Dec 2026: one mirror's copy failed the meta4's sha-256
+        twice; the next mirror's was right."""
+        download.PROBE_ABOVE = 10 ** 12
+        self.mirror("bad"), self.mirror("fast")
+        (status, *_), out = self.fetch(["bad", "fast"])
+        self.assertEqual(status, "downloaded")
+        self.assertIn("trying the next mirror", out)
+        self.assertEqual(self.mirrors["fast"].ranges, [0], "starts again from the first byte")
+        self.assertEqual(self.target().read_bytes(), PAYLOAD)
+        self.target().unlink()
+        with self.assertRaisesRegex(download.Failed, "all mirrors failed: .*sha-256"):
+            self.fetch(["bad"])
+        self.assertFalse(self.target().with_name(NAME + ".part").exists())
 
     def test_fastest_mirror_is_tried_first(self):
         download.PROBE_ABOVE, download.PROBE_BYTES, download.PROBE_SECONDS = 0, 64 * 1024, 3
