@@ -214,13 +214,13 @@ def sha256_url(url, limit=WAYBACK_MAX_BYTES):
 
 def identical_copy(url, sha):
     """(the Internet Archive's raw address of a capture whose sha-256 is sha,
-    or None; how many captures it has)."""
+    or None; how many captures it has, None if it did not answer)."""
     if not sha or url.startswith(WAYBACK):
         return None, 0
     try:
         caps = wayback_captures(url)
     except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException):
-        return None, 0
+        return None, None
     for ts, original in reversed(caps[-WAYBACK_TRIES:]):
         raw = f"{WAYBACK}/web/{ts}id_/{original}"
         try:
@@ -237,13 +237,16 @@ def check_links(rows, state):
     print(f"  {len(items)} files on {len({preflight.site_of(t.url) for t in items})} websites", flush=True)
     for t, (problem, size) in probe_all(items):
         label = t.row["title"] + (f": {t.name}" if t.name != t.row["folder"] else "")
-        if isinstance(problem, preflight.Busy):
+        if isinstance(problem, (preflight.Busy, preflight.NoAnswer)):   # the site, or our internet
             findings.append(Finding("busy", t.row["id"], f"{label}: {problem}"))
         elif problem:
             # Only a row's single file or a file-list line can point to a
             # capture: a Hesperian chapter's address comes from the book page.
             raw, n = identical_copy(t.url, t.sha) if t.list_file or t.url == t.row["source_url"] else (None, 0)
-            if raw:
+            if n is None:
+                findings.append(Finding("busy", t.row["id"], f"{label}: {problem} ({t.url}); the Internet "
+                                        "Archive did not answer, so its copy could not be checked"))
+            elif raw:
                 findings.append(Finding("fixable", t.row["id"], f"{label}: {problem}. The Internet Archive kept the "
                                         f"identical file: {raw}", {"kind": "wayback", "target": t, "url": raw}))
             else:

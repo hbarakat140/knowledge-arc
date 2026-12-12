@@ -163,6 +163,21 @@ class LinksTest(unittest.TestCase):
         self.assertEqual(found[0].section, "person")
         self.assertEqual(self.ia.asked, [], "no Internet Archive lookup for a chapter")
 
+    def test_no_answer_is_try_again_not_for_a_person(self):
+        """Seen 12 Dec 2026: the internet dropped mid-run and 2,029 files went to 'a person'."""
+        closed = Site()
+        closed.close()   # nothing listens there now: no answer at all
+        found = self.check([row(source_url=closed.url + "/a.pdf", folder="arc/guides/health/a.pdf", sha256=SHA)])
+        self.assertEqual([f.section for f in found], ["busy"])
+        self.assertIsInstance(preflight.probe_url(closed.url + "/a.pdf", "a.pdf")[0], preflight.NoAnswer)
+        # a broken link while the Internet Archive does not answer: its copy is unknown, try again
+        uc.WAYBACK = closed.url
+        self.site.files["/gone.pdf"] = (500, b"error")
+        found = self.check([row(source_url=self.site.url + "/gone.pdf", folder="arc/guides/health/a.pdf",
+                                sha256=SHA)])
+        self.assertEqual([f.section for f in found], ["busy"])
+        self.assertIn("Internet Archive did not answer", found[0].text)
+
     def test_a_file_with_junk_before_its_signature_is_not_the_file(self):
         """download.py checks the first bytes exactly; preflight must agree."""
         self.site.files["/bom.pdf"] = (200, b"\r\n" + PDF)

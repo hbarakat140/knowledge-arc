@@ -92,6 +92,12 @@ class Busy(str):
     waits and retries, so it is not a failure."""
 
 
+class NoAnswer(str):
+    """The website did not answer at all (no name, timeout, connection cut):
+    the site may be down, or this computer's internet. Still a problem here;
+    update_check reports it as 'try again'."""
+
+
 def why(err):
     if isinstance(err, urllib.error.HTTPError):
         if err.code == 429:
@@ -101,7 +107,7 @@ def why(err):
         return ItemOnly(f"file not found (HTTP {err.code})") if err.code in (404, 410) else f"HTTP {err.code}"
     if isinstance(err, download.Failed):
         return ItemOnly(err)
-    return f"no answer ({getattr(err, 'reason', None) or str(err) or type(err).__name__})"
+    return NoAnswer(f"no answer ({getattr(err, 'reason', None) or str(err) or type(err).__name__})")
 
 
 def total_size(response):
