@@ -74,8 +74,12 @@ def to_fetch(rows, staging):
     return [r for r in rows if not fetched(r, staging) and not hosted(r)]
 
 
+def site_of(url):
+    return urllib.parse.urlsplit(url).netloc.lower()
+
+
 def site(row):
-    return urllib.parse.urlsplit(row["source_url"]).netloc.lower()
+    return site_of(row["source_url"])
 
 
 class ItemOnly(str):
@@ -83,14 +87,46 @@ class ItemOnly(str):
     not of its website: quick mode doesn't count it for the site's others."""
 
 
+class Busy(str):
+    """The website is there but asked us to wait (HTTP 429): download.py
+    waits and retries, so it is not a failure."""
+
+
 def why(err):
     if isinstance(err, urllib.error.HTTPError):
+        if err.code == 429:
+            return Busy("busy (HTTP 429)")
         if err.code in (401, 403):
             return f"refuses downloads by script (HTTP {err.code})"
-        return ItemOnly("file not found (HTTP 404)") if err.code == 404 else f"HTTP {err.code}"
+        return ItemOnly(f"file not found (HTTP {err.code})") if err.code in (404, 410) else f"HTTP {err.code}"
     if isinstance(err, download.Failed):
         return ItemOnly(err)
     return f"no answer ({getattr(err, 'reason', None) or str(err) or type(err).__name__})"
+
+
+def total_size(response):
+    """The whole file's size from a reply to a range request, else None."""
+    headers = getattr(response, "headers", None) or {}
+    rng = headers.get("Content-Range", "")
+    if "/" in rng and rng.rsplit("/", 1)[1].isdigit():
+        return int(rng.rsplit("/", 1)[1])
+    length = headers.get("Content-Length")
+    return int(length) if getattr(response, "status", None) == 200 and length and length.isdigit() else None
+
+
+def probe_url(url, name, timeout=PROBE_TIMEOUT):
+    """(None or why not, the whole file's size or None). Asks for the first
+    kilobyte the way download.py asks for the file, and checks its signature
+    (the suffix of name says which)."""
+    try:
+        with download.open_url(url, 0, 1023, timeout=timeout) as r:
+            head, size = r.read(1024), total_size(r)
+    except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as e:
+        return why(e), None
+    magic = download.magic_for(Path(name))
+    if magic and not head.startswith(magic):   # as strict as download.py
+        return "answers with a web page, not the file", None
+    return None, size
 
 
 def probe(row):
@@ -123,14 +159,11 @@ def probe(row):
             url, name = first["url"], first["file"]
         else:
             url, name = row["source_url"], row["folder"]
-        with download.open_url(url, 0, 1023, timeout=PROBE_TIMEOUT) as r:
-            head = r.read(1024)
-        magic = download.magic_for(Path(name))
-        return "answers with a web page, not the file" if magic and not head.startswith(magic) else None
-    except urllib.error.HTTPError as e:
-        return None if e.code == 429 else why(e)   # 429: there, busy; download.py waits and retries
+        problem, _ = probe_url(url, name)
+        return None if isinstance(problem, Busy) else problem
     except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException, download.Failed) as e:
-        return why(e)
+        problem = why(e)
+        return None if isinstance(problem, Busy) else problem   # download.py waits and retries
 
 
 def check_sources(rows, staging, thorough=False):

@@ -7,6 +7,7 @@
 /build/
 /drive/
 /cache/
+/update-report-*.md
 /.venv-build/
 /.venv-ocr/
 *.part

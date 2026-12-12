@@ -133,6 +133,17 @@ def classify(e, catalog_keys, rejected, domains, today):
     }
 
 
+def candidate_rows(feed_bytes):
+    """The candidates table (one row per package, best flavour), sorted."""
+    _, catalog = cl.read_csv(cl.CATALOG)
+    catalog_keys = {book_key(r["source_url"]) for r in catalog if r["source_url"].endswith(".meta4")}
+    domains = compile_domains(cl.read_csv(COVERAGE)[1])
+    rejected = [(re.compile(r["pattern"], re.I), r["reason"]) for r in cl.read_csv(REJECTED)[1]]
+    today = dt.date.today()
+    return sorted((classify(e, catalog_keys, rejected, domains, today) for e in best_flavours(parse_feed(feed_bytes))),
+                  key=lambda r: (r["status"], -r["score"], r["name"]))
+
+
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
@@ -142,23 +153,14 @@ def main(argv=None):
     ap.add_argument("--top", type=int, default=6, help="candidates to show per domain")
     args = ap.parse_args(argv)
 
-    data = args.feed.read_bytes() if args.feed else fetch(FEED)
-    entries = best_flavours(parse_feed(data))
-    _, catalog = cl.read_csv(cl.CATALOG)
-    catalog_keys = {book_key(r["source_url"]) for r in catalog if r["source_url"].endswith(".meta4")}
+    rows = candidate_rows(args.feed.read_bytes() if args.feed else fetch(FEED))
     _, cov = cl.read_csv(COVERAGE)
-    domains = compile_domains(cov)
-    rejected = [(re.compile(r["pattern"], re.I), r["reason"]) for r in cl.read_csv(REJECTED)[1]]
-    today = dt.date.today()
-
-    rows = sorted((classify(e, catalog_keys, rejected, domains, today) for e in entries),
-                  key=lambda r: (r["status"], -r["score"], r["name"]))
     cl.write_csv_atomic(args.out, list(rows[0].keys()), rows)
 
     counts = {}
     for r in rows:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    print(f"{len(entries)} Kiwix packages (best flavour each): "
+    print(f"{len(rows)} Kiwix packages (best flavour each): "
           + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + f"\nWritten to {args.out}\n")
 
     for key, _, label in FAMILIES:

@@ -299,6 +299,47 @@ def needed_on_drive(rows):
     return sum(int(r["size_bytes"] or 0) for r in rows) + docs + helper + EXTRA
 
 
+# Every text that states an edition's size on the drive: (file, pattern,
+# editions its numbers stand for, in order). They follow needed_on_drive:
+# tests/test_make_arc.py keeps each within 1 GB of it, and
+# scripts/update_check.py --apply rewrites them when a catalog change moves one.
+SIZE_PLACES = [
+    ("README.md", r"\*\*Pocket\*\* \| about (\d+) GB", ["pocket"]),
+    ("README.md", r"\*\*Core\*\* \| about (\d+) GB", ["core"]),
+    ("README.md", r"\*\*Standard\*\* \| about (\d+) GB", ["standard"]),
+    ("README.md", r"\*\*Full\*\* \| about (\d+) GB", ["full"]),
+    ("docs/architecture.md", r"\| \*\*pocket\*\* \| ~(\d+) GB", ["pocket"]),
+    ("docs/architecture.md", r"\| \*\*core\*\* \| ~(\d+) GB", ["core"]),
+    ("docs/architecture.md", r"\| \*\*standard\*\* \| ~(\d+) GB", ["standard"]),
+    ("docs/architecture.md", r"\| \*\*full\*\* \| ~(\d+) GB", ["full"]),
+    ("catalog/README.md", r"about ([\d.]+) GB on the drive; limit", ["pocket"]),
+    ("catalog/README.md", r"so about (\d+), (\d+) and (\d+) GB on the drive", ["core", "standard", "full"]),
+    ("scripts/drive/MAINTENANCE.txt", r"the pocket edition, about (\d+) GB", ["pocket"]),
+    ("scripts/frontdoor.py", r'"core": \("Core edition", "about (\d+) GB', ["core"]),
+    ("scripts/frontdoor.py", r'"standard": \("Standard edition", "about (\d+) GB', ["standard"]),
+    ("scripts/frontdoor.py", r'"full": \("Full edition", "about (\d+) GB', ["full"]),
+    ("scripts/frontdoor.py", r"smallest edition \(about (\d+) GB", ["pocket"]),
+]
+
+
+# The pocket edition fits a "32 GB" stick (about 31 GB once formatted exFAT):
+# under 29 GB on the drive (owner, 23 Nov 2026), and under 27 GB of catalog
+# files, leaving room for guides without a size and the unpacked programs.
+POCKET_DRIVE_LIMIT, POCKET_CATALOG_LIMIT = 29e9, 27e9
+
+
+def pocket_fits(rows):
+    """(fits, GB on the drive, GB of catalog files) for the pocket edition."""
+    on_drive = needed_on_drive(drive_rows(rows, "pocket"))
+    files = sum(int(r["size_bytes"] or 0) for r in cl.select(rows, "pocket"))
+    return on_drive < POCKET_DRIVE_LIMIT and files < POCKET_CATALOG_LIMIT, on_drive / 1e9, files / 1e9
+
+
+def edition_sizes(rows):
+    """{edition: GB needed on the drive} (needed_on_drive), for SIZE_PLACES."""
+    return {e: needed_on_drive(drive_rows(rows, e)) / 1e9 for e in cl.BUNDLES}
+
+
 def space_needed(rows, drive, staging):
     """{folder: bytes still needed there} for building rows onto drive."""
     todo = still_to_fetch(rows, staging)

@@ -35,7 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog_lib as cl  # noqa: E402
-from download import NO_HELPER_HELP, sha256_file, human, without_helper  # noqa: E402
+from download import NO_HELPER_HELP, ZIM_NAME, sha256_file, human, without_helper  # noqa: E402
 import arczim  # noqa: E402
 import frontdoor  # noqa: E402
 import libraryhome  # noqa: E402
@@ -151,6 +151,43 @@ def staged_files(row, staging):
         if not (staging / rel).exists():
             raise FileNotFoundError(f"{rel} is in the state file but missing from staging")
     return files
+
+
+def collection_books(paths):
+    """{folder/collection name without its date: that date} for the dated
+    ZIM files among paths (e.g. arc/collections/mdwiki_en_all_maxi: 2026-12)."""
+    held = {}
+    for rel in paths:
+        m = ZIM_NAME.match(rel)
+        if m:
+            held[m["book"]] = max(m["date"], held.get(m["book"], ""))
+    return held
+
+
+def is_superseded(rel, held):
+    """True for a ZIM file whose collection the drive holds under a newer
+    date in the same folder: the version the catalog has moved on from."""
+    m = ZIM_NAME.match(rel)
+    return bool(m) and held.get(m["book"], "") > m["date"]
+
+
+def remove_superseded(drive, staging, chosen, kit_rows, publishers):
+    """Before placing: delete the older versions of collections whose newer
+    version is staged (the catalog moved on: scripts/update_check.py), so a
+    nearly full drive has room for the new one. Returns the paths removed."""
+    coming = []
+    for prefix, rows, roots in (("", chosen, (staging,)), (f"{cl.KIT}/", kit_rows, (staging / cl.KIT, staging))):
+        coming += [prefix + r["folder"] for r in rows
+                   if not gate(r, publishers) and any((root / r["folder"]).is_file() for root in roots)]
+    held, gone = collection_books(coming), []
+    for top in CONTENT_DIRS:
+        folder = drive / top.rstrip("/")
+        for p in sorted(folder.rglob("*.zim")) if "/collections/" in top and folder.is_dir() else []:
+            rel = p.relative_to(drive).as_posix()
+            if is_superseded(rel, held):
+                p.unlink()
+                gone.append(rel)
+    return gone
 
 
 def newer_versions(staging, placed):
@@ -768,6 +805,9 @@ def main(argv=None):
     content_hashes = {}   # drive path -> staged sha, for placed items only
     row_files = {}        # row id -> [(path on a drive of its edition, staged sha)]
     kit_placed, kit_notes = [], []
+    # Older versions of updated collections go first, for room (the pass
+    # after placing catches any left).
+    superseded = remove_superseded(drive, staging, chosen, kit_rows, publishers)
 
     def report(row, actions, where=""):
         summary = ", ".join(f"{actions.count(a)} {a}" for a in ("copied", "repaired", "kept") if a in actions)
@@ -820,8 +860,11 @@ def main(argv=None):
             problems.append((row["id"], f"pocket kit: {missing}"))
 
     # Files in the content folders that no placed catalog item accounts for.
-    # They are never fingerprinted, so mirror.py never copies them.
+    # They are never fingerprinted, so mirror.py never copies them. An older
+    # version of a collection the drive now holds under a newer date (the
+    # catalog moved on: scripts/update_check.py) is removed without --prune.
     extras = []
+    held = collection_books(content_hashes)
     for top in CONTENT_DIRS:
         top = top.rstrip("/")
         for p in (drive / top).rglob("*") if (drive / top).exists() else []:
@@ -829,8 +872,13 @@ def main(argv=None):
             if p.is_file() and rel not in content_hashes:
                 if args.prune:
                     p.unlink()
+                elif is_superseded(rel, held):
+                    p.unlink()
+                    superseded.append(rel)
                 else:
                     extras.append(rel)
+    if superseded:
+        print(f"Older versions of updated collections removed ({len(superseded)}): " + ", ".join(superseded))
 
     # Library server: unpack each placed kiwix-tools archive next to itself,
     # then add the launchers. No server on the drive, no launchers.

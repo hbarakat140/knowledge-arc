@@ -112,13 +112,13 @@ class PocketBudgetTest(unittest.TestCase):
         import catalog_lib as cl
         rows = make_arc.drive_rows(cl.read_csv(cl.CATALOG)[1], "pocket")
         size = make_arc.needed_on_drive(rows)
-        if FIT_PASS_PENDING and size >= 29e9:
+        if FIT_PASS_PENDING and size >= make_arc.POCKET_DRIVE_LIMIT:
             # Owner, 23 Nov 2026: during the content review, gather everything
             # first and cut pocket to fit at the end. Until that pass, an
             # overflow is reported, not a failure. Set FIT_PASS_PENDING to
             # False when the fitting pass is done.
             self.skipTest(f"pocket is {size / 1e9:.1f} GB on the drive, over 29 GB: fitting pass pending")
-        self.assertLess(size, 29e9)
+        self.assertLess(size, make_arc.POCKET_DRIVE_LIMIT)
 
 
 class EditionSizesInTheDocsTest(unittest.TestCase):
@@ -127,31 +127,12 @@ class EditionSizesInTheDocsTest(unittest.TestCase):
     text that states a size must stay within 1 GB of it, so a catalog change
     that moves an edition shows up here, not in a stranger's full drive."""
 
-    # (file, pattern, editions its numbers stand for, in order)
-    PLACES = [
-        ("README.md", r"\*\*Pocket\*\* \| about (\d+) GB", ["pocket"]),
-        ("README.md", r"\*\*Core\*\* \| about (\d+) GB", ["core"]),
-        ("README.md", r"\*\*Standard\*\* \| about (\d+) GB", ["standard"]),
-        ("README.md", r"\*\*Full\*\* \| about (\d+) GB", ["full"]),
-        ("docs/architecture.md", r"\| \*\*pocket\*\* \| ~(\d+) GB", ["pocket"]),
-        ("docs/architecture.md", r"\| \*\*core\*\* \| ~(\d+) GB", ["core"]),
-        ("docs/architecture.md", r"\| \*\*standard\*\* \| ~(\d+) GB", ["standard"]),
-        ("docs/architecture.md", r"\| \*\*full\*\* \| ~(\d+) GB", ["full"]),
-        ("catalog/README.md", r"about ([\d.]+) GB on the drive; limit", ["pocket"]),
-        ("catalog/README.md", r"so about (\d+), (\d+) and (\d+) GB on the drive", ["core", "standard", "full"]),
-        ("scripts/drive/MAINTENANCE.txt", r"the pocket edition, about (\d+) GB", ["pocket"]),
-        ("scripts/frontdoor.py", r'"core": \("Core edition", "about (\d+) GB', ["core"]),
-        ("scripts/frontdoor.py", r'"standard": \("Standard edition", "about (\d+) GB', ["standard"]),
-        ("scripts/frontdoor.py", r'"full": \("Full edition", "about (\d+) GB', ["full"]),
-        ("scripts/frontdoor.py", r"smallest edition \(about (\d+) GB", ["pocket"]),
-    ]
-
     def test_every_stated_size_follows_make_arc(self):
         import re
         import catalog_lib as cl
         rows = cl.read_csv(cl.CATALOG)[1]
-        need = {e: make_arc.needed_on_drive(make_arc.drive_rows(rows, e)) / 1e9 for e in cl.BUNDLES}
-        for name, pattern, editions in self.PLACES:
+        need = make_arc.edition_sizes(rows)
+        for name, pattern, editions in make_arc.SIZE_PLACES:
             text = (REPO / name).read_text(encoding="utf-8")
             found = re.findall(pattern, text)
             self.assertEqual(len(found), 1, f"{name}: expected one match for {pattern!r}")

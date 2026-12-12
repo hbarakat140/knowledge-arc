@@ -81,6 +81,21 @@ The catalog is the gate (owner, 21 Nov 2026). `assemble.py` puts every row of th
 
 Bundles are cumulative: `pocket` < `core` < `standard` < `full`, each including the ones before. A pocket copy (for a phone or a 32 GB stick) is built from the same archive: `--bundle pocket` onto its own drive or folder. Because a bigger edition's item can replace a smaller one's (the full Wikipedia replaces the pocket's short one; Europe maps replace France), fill the archive with `download.py --bundle all`, which fetches every row any edition needs; `--bundle full` alone would miss the replaced ones. `decision` rows are never picked by bundle. A row whose notes say `REPLACES T3-030..T3-035` (or `REPLACES T3-040`) removes those rows from the selection.
 
+## Keeping the sources current: update_check.py
+
+Run it now and then, while the internet works (no fixed timetable: whenever the maintainers decide):
+
+```
+python scripts/update_check.py --archive "E:/Knowledge Arc archive"           # check, change nothing
+python scripts/update_check.py --archive "E:/Knowledge Arc archive" --apply   # also make the safe fixes
+```
+
+It asks every file of every item (each file of a pinned list, each Hesperian chapter, about 2,300 files; websites in parallel, each website's files one after another) whether it still answers with the file and whether its size changed; looks for newer versions of the Kiwix collections (the Kiwix catalogue, else the folder listing) and of the programs (Kiwix's folder listings, Mozilla's Firefox ESR version, SumatraPDF's and MuPDF's release pages, llama.cpp's latest release); runs `scan_kiwix.py` for new candidates; and with `--archive` lists old files in the archive no row uses. `--archive` matters: the archive's download records give each file's size and sha-256, which the catalog holds only for single files.
+
+`--apply` makes only the fixes that can't let an unread file in (rule 1): a newer version of a Kiwix collection (owner, 11 Dec 2026; address, file name, date, size and sha-256 change together; skipped when the pocket edition would pass 29 GB on the drive or 27 GB of files); a broken link whose identical file (same sha-256) the Internet Archive kept; the edition sizes in the docs (`make-arc.py` `SIZE_PLACES`); `catalog/candidates-kiwix.csv`. A new edition of a document, a link with no identical copy, a newer program (test it on a drive, rule 6) and a new collection are listed for a person. It then runs the catalog and size tests and stops; it never commits. The report goes to `update-report-<date>.md` (not kept in git), with the article links of updated collections to re-check.
+
+Then: look at the changes, run all the tests, commit, and run make-arc with `--archive`: it fetches only what changed, and the build removes the older version of an updated collection from the drive before copying the new one (`assemble.is_superseded`; other stray files still need `--prune`), and `mirror.py` does the same on each copy.
+
 ## Finding new collections
 
 ```

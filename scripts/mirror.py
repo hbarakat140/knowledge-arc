@@ -6,7 +6,8 @@ file on the copy against the master's CHECKSUMS.sha256.
 Only files listed in the master's CHECKSUMS.sha256 are copied, so stray files
 on the master never spread. Files already on the copy with the same size and
 date are not copied again, but every file is still hashed.
-Files on the copy that the master doesn't list are reported, not deleted.
+Files on the copy that the master doesn't list are reported, not deleted,
+except an older version of a collection the master holds under a newer date.
 """
 
 import argparse
@@ -17,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from download import sha256_file  # noqa: E402
-from assemble import CHECKSUMS  # noqa: E402
+from assemble import CHECKSUMS, collection_books, is_superseded  # noqa: E402
 
 
 def read_checksums(drive):
@@ -42,6 +43,15 @@ def main(argv=None):
 
     entries = read_checksums(master)
     listed = {rel for _, rel in entries} | {CHECKSUMS}
+    # An older version of a collection the master now holds under a newer
+    # date (scripts/update_check.py) goes first, so the copy has room.
+    held = collection_books(listed)
+    superseded = [p for p in sorted(copy.rglob("*.zim")) if is_superseded(p.relative_to(copy).as_posix(), held)]
+    for p in superseded:
+        p.unlink()
+    if superseded:
+        print(f"Older versions of updated collections removed ({len(superseded)}): "
+              + ", ".join(p.relative_to(copy).as_posix() for p in superseded))
     bad, copied = [], 0
     for i, (sha, rel) in enumerate(entries + [(None, CHECKSUMS)], 1):
         src, dst = master / rel, copy / rel

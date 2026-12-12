@@ -28,3 +28,4 @@ The arc is an offline learning website on a drive, for anyone who has a copy (se
 - CSV files are UTF-8 with LF line endings. Write them with `catalog_lib.write_csv_atomic`, and re-read the file just before writing it.
 - After a change, run the tests (`python -m pytest -q`) and regenerate the review table (`python scripts/review_table.py`).
 - `catalog/README.md` explains every column; `scripts/README.md` explains the build.
+- Now and then, run `python scripts/update_check.py --archive <archive>`: it finds broken links, changed files and newer versions, and with `--apply` makes only the safe fixes (newer Kiwix collections, identical Internet Archive copies, the edition sizes in the docs). Everything else in its report is read and decided by a person, as for a new row (rule 1).

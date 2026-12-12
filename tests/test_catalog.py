@@ -421,7 +421,8 @@ class Selection(unittest.TestCase):
         # (tests/test_make_arc.py FIT_PASS_PENDING); until then this is not checked.
         from test_make_arc import FIT_PASS_PENDING
         if not FIT_PASS_PENDING:
-            self.assertLess(sum(int(r["size_bytes"] or 0) for r in pocket), 27e9)
+            from test_make_arc import make_arc
+            self.assertLess(sum(int(r["size_bytes"] or 0) for r in pocket), make_arc.POCKET_CATALOG_LIMIT)
 
     def test_all_keeps_replaced_rows_for_the_archive(self):
         self.assertEqual(self.ids(bundle="all"), ["T1-001", "T3-030", "T3-031", "T3-036", "T3-040", "T3-041"])
