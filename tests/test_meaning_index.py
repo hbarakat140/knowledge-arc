@@ -71,6 +71,27 @@ class FilePagesTest(unittest.TestCase):
         self.ocr[self.path]["sha256"] = "0" * 64
         self.assertEqual(mi.file_pages(self.drive, "T9-009", self.path, self.ocr), [])
 
+    def test_kept_passages_are_not_read_again(self):
+        cache = Path(self.tmp.name) / "cache"
+        cache.mkdir()
+        first = mi.cached_passages(self.drive, "T9-009", None, self.path, "a" * 64, self.ocr, cache)
+        self.assertEqual(first, mi.file_passages(self.drive, "T9-009", None, self.ocr))
+        real = mi.file_passages
+        mi.file_passages = lambda *a: self.fail("read again")
+        try:
+            self.assertEqual(mi.cached_passages(self.drive, "T9-009", None, self.path, "a" * 64,
+                                                self.ocr, cache), first)
+        finally:
+            mi.file_passages = real
+
+    def test_a_new_label_or_machine_text_reads_the_file_again(self):
+        key = mi.text_key(self.drive, "T9-009", self.path, "a" * 64, self.ocr)
+        self.drive.rows["T9-009"]["label"] = "Clean water"
+        self.assertNotEqual(mi.text_key(self.drive, "T9-009", self.path, "a" * 64, self.ocr), key)
+        self.drive.rows["T9-009"]["label"] = ""
+        self.ocr[self.path]["pages"][2] = "another machine-read page"
+        self.assertNotEqual(mi.text_key(self.drive, "T9-009", self.path, "a" * 64, self.ocr), key)
+
 
 @unittest.skipUnless(np, "numpy not installed (requirements-build.txt)")
 class PlaceTest(unittest.TestCase):

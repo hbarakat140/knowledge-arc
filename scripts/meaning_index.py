@@ -11,7 +11,8 @@ places on each drive the blocks of the guide files that drive holds.
         into numbers by a running llama-server (--embedding, on --port; a
         graphics card makes it about an hour instead of days), written as a pack.
         --cache keeps each file's vectors by its sha-256, so a rebuild only
-        embeds the files that changed.
+        embeds the files that changed, and each file's passages, so a stopped
+        build run again passes the files it finished without reading them.
     python scripts/meaning_index.py place --pack meaning-pack.zip --drive "D:\\Knowledge Arc core"
         writes arc/software/ai/www/index/ for the guide files on the drive (by
         the sha-256 in arc/system/CHECKSUMS.sha256); lists the files with no block.
@@ -34,6 +35,7 @@ On the drive (arc/software/ai/www/index/, read by the search-by-meaning page):
 import argparse
 import concurrent.futures as cf
 import datetime
+import functools
 import hashlib
 import io
 import json
@@ -135,6 +137,47 @@ def file_passages(drive, item_id, part, ocr):
     return title, out
 
 
+TEXT_VERSION = 1   # raise when the way a guide's text is read or cut changes
+
+
+@functools.lru_cache(maxsize=None)
+def pypdf_version():
+    try:
+        from importlib.metadata import version
+        return version("pypdf")
+    except Exception:
+        return ""
+
+
+def text_key(drive, item_id, path, sha, ocr):
+    """A fingerprint of everything that shapes a file's passages, read without
+    opening the file: the file, its item, label and format, its machine-read
+    pages, the passage sizes and the PDF reader's version."""
+    from arczim import PAGE_TEXT_MIN
+    r = drive.rows[item_id]
+    said = json.dumps([TEXT_VERSION, sha, item_id, path, r.get("label") or r["title"], r["format"],
+                       ocr.get(path), WORDS, STEP, MIN_WORDS, PAGE_TEXT_MIN, pypdf_version()],
+                      sort_keys=True)
+    return hashlib.sha256(said.encode()).hexdigest()
+
+
+def cached_passages(drive, item_id, part, path, sha, ocr, cache=None):
+    """file_passages, kept in the cache folder by text_key, so a build that is
+    stopped and run again passes the files it finished in seconds (reading
+    every PDF again took hours)."""
+    if not cache:
+        return file_passages(drive, item_id, part, ocr)
+    hit = cache / f"{sha}.text.{text_key(drive, item_id, path, sha, ocr)[:16]}.json"
+    if hit.exists():
+        d = json.loads(hit.read_text(encoding="utf-8"))
+        return d["title"], d["passages"]
+    title, ps = file_passages(drive, item_id, part, ocr)
+    tmp = hit.with_name(hit.name + ".part")
+    tmp.write_text(json.dumps({"title": title, "passages": ps}), encoding="utf-8")   # ASCII: any odd character round-trips
+    tmp.replace(hit)
+    return title, ps
+
+
 def embed(port, texts):
     req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/embeddings",
                                  json.dumps({"input": texts, "model": "e"}).encode(),
@@ -169,7 +212,7 @@ def build(args):
         if sha in seen:          # the same file twice (one book in two items): one block
             continue
         seen.add(sha)
-        title, ps = file_passages(drive, item_id, part, ocr)
+        title, ps = cached_passages(drive, item_id, part, path, sha, ocr, cache)
         if not ps:
             continue
         texts = [f"{title}\n{p['text']}"[:CAP] for p in ps]
